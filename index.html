@@ -6,30 +6,51 @@
   <title>X 一周创作实验 ｜ 2026.12.21 — 12.27</title>
   <style>
     /* =========================================================
-       视觉设计 Token：深蓝底色、细蓝连线、克制的薄荷绿引导
+       视觉设计 Token：暖炭黑墨底、羊皮纸柔白字、克制的暖琥珀行动色
        ========================================================= */
     :root {
-      --bg-deep: #081226;
-      --bg-mid: #0f1d38;
-      --card-bg: rgba(16, 32, 61, 0.86);
-      --card-bg-hover: rgba(22, 43, 82, 0.94);
-      --card-border: rgba(96, 165, 250, 0.22);
-      --card-border-strong: rgba(147, 197, 253, 0.5);
-      --line-blue: rgba(96, 165, 250, 0.48);
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --text-muted: #64748b;
-      --mint: #3ef0b4;
-      --mint-dim: rgba(62, 240, 180, 0.14);
-      --mint-border: rgba(62, 240, 180, 0.45);
-      --amber: #fbbf24;
-      --amber-dim: rgba(251, 191, 36, 0.14);
-      --danger: #f87171;
-      --danger-dim: rgba(248, 113, 113, 0.14);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-soft: 0 12px 32px rgba(3, 8, 20, 0.45);
+      --bg-canvas: #111110;
+      --bg-surface: #191816;
+      --bg-surface-hover: #21201D;
+      --bg-inset: #131211;
+      --bg-card-alt: #1C1A17;
+
+      --border-subtle: rgba(244, 238, 228, 0.08);
+      --border-medium: rgba(244, 238, 228, 0.16);
+      --border-strong: rgba(244, 238, 228, 0.28);
+      --line-flow: rgba(242, 236, 226, 0.22);
+
+      --text-main: #F2EFE9;
+      --text-sub: #A8A298;
+      --text-muted: #868077;
+
+      --accent: #E2AE6E;
+      --accent-hover: #EBC088;
+      --accent-ink: #17130E;
+      --accent-soft: rgba(226, 174, 110, 0.11);
+      --accent-border: rgba(226, 174, 110, 0.42);
+
+      --sage: #87B99B;
+      --sage-soft: rgba(135, 185, 155, 0.12);
+      --sage-border: rgba(135, 185, 155, 0.34);
+
+      --danger: #E07B7B;
+      --danger-soft: rgba(224, 123, 123, 0.12);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+
+      --fs-lg: 18px;
+      --fs-base: 14.5px;
+      --fs-sm: 13px;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.34);
+      --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.48);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -38,13 +59,21 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at 20% 0%, #12254a 0%, var(--bg-mid) 35%, var(--bg-deep) 100%);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(ellipse 80% 420px at 50% -120px, rgba(226, 174, 110, 0.065), transparent 72%);
+      background-repeat: no-repeat;
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     button, input, textarea, select {
@@ -58,7 +87,13 @@
       background: none;
     }
 
-    /* 顶部极简导航栏 */
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================
+       顶部极简导航栏
+       ========================================================= */
     .topbar {
       position: sticky;
       top: 0;
@@ -66,123 +101,181 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 20px;
-      background: rgba(8, 18, 38, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(96, 165, 250, 0.14);
+      gap: 16px;
+      padding: 13px 24px;
+      background: rgba(17, 17, 16, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .topbar-left {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: baseline;
+      gap: 14px;
+      min-width: 0;
       flex-wrap: wrap;
     }
 
     .brand-title {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--text-main);
+      white-space: nowrap;
     }
 
-    .local-badge {
-      font-size: 12px;
+    .brand-date {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .local-note {
+      font-size: var(--fs-sm);
       color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(100, 116, 139, 0.28);
+      white-space: nowrap;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
-    .btn-ghost {
-      font-size: 13px;
+    .nav-link {
+      font-size: var(--fs-sm);
       font-weight: 500;
-      color: #cbd5e1;
-      padding: 6px 12px;
+      color: var(--text-sub);
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(96, 165, 250, 0.22);
-      background: rgba(16, 32, 61, 0.55);
-      transition: all 0.18s ease;
+      transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+      white-space: nowrap;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--card-border-strong);
-      color: #ffffff;
-      background: rgba(24, 48, 92, 0.8);
+    .nav-link:hover {
+      color: var(--text-main);
+      background: rgba(244, 238, 228, 0.06);
     }
 
-    /* 薄荷绿：仅用于当下可做的行动按钮 */
-    .btn-mint {
-      font-size: 13px;
-      font-weight: 700;
-      color: #052219;
-      background: var(--mint);
+    .nav-link-accent {
+      color: var(--accent);
+    }
+
+    .nav-link-accent:hover {
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+    }
+
+    /* =========================================================
+       按钮系统（克制的暖琥珀仅用于当前主要行动）
+       ========================================================= */
+    .btn-primary {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent);
       padding: 8px 16px;
       border-radius: var(--radius-sm);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
 
-    .btn-mint:hover {
+    .btn-primary:hover {
+      background: var(--accent-hover);
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(62, 240, 180, 0.28);
     }
 
-    .btn-mint:active {
+    .btn-primary:active {
       transform: translateY(0);
     }
 
-    .btn-outline-mint {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--mint);
-      background: var(--mint-dim);
-      border: 1px solid var(--mint-border);
+    .btn-outline-accent {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 7px 14px;
       border-radius: var(--radius-sm);
-      transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
     }
 
-    .btn-outline-mint:hover {
-      background: rgba(62, 240, 180, 0.22);
+    .btn-outline-accent:hover {
+      background: rgba(226, 174, 110, 0.18);
+      border-color: rgba(226, 174, 110, 0.62);
+    }
+
+    .btn-ghost {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(244, 238, 228, 0.025);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--border-medium);
+      background: rgba(244, 238, 228, 0.055);
     }
 
     .btn-subtle {
-      font-size: 12px;
+      font-size: var(--fs-sm);
       color: var(--text-sub);
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(15, 29, 56, 0.6);
-      transition: all 0.16s ease;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
 
     .btn-subtle:hover {
       color: var(--text-main);
-      border-color: rgba(148, 163, 184, 0.45);
+      border-color: var(--border-medium);
+      background: rgba(244, 238, 228, 0.04);
+    }
+
+    .btn-danger-text {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-danger-text:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
     }
 
     /* 存储异常警告条 */
     .storage-alert {
       display: none;
-      background: var(--danger-dim);
-      border-bottom: 1px solid rgba(248, 113, 113, 0.4);
-      color: #fecaca;
-      font-size: 13px;
+      background: var(--danger-soft);
+      border-bottom: 1px solid rgba(224, 123, 123, 0.35);
+      color: #F7C7C7;
+      font-size: var(--fs-sm);
       padding: 10px 20px;
       text-align: center;
     }
@@ -191,14 +284,19 @@
       display: block;
     }
 
-    /* 主布局：桌面双栏，首屏完整流程图一眼可见 */
-    .app-layout {
-      max-width: 1240px;
+    /* =========================================================
+       主工作台布局：左侧流程图 + 右侧操作面板
+       ========================================================= */
+    .page-container {
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 24px 20px 84px;
+      padding: 28px 24px 96px;
+    }
+
+    .app-layout {
       display: grid;
-      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
-      gap: 28px;
+      grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+      gap: 32px;
       align-items: start;
     }
 
@@ -207,7 +305,7 @@
        ========================================================= */
     .flow-column {
       position: sticky;
-      top: 72px;
+      top: 76px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -223,90 +321,80 @@
     .flow-node {
       position: relative;
       width: 100%;
-      max-width: 340px;
+      max-width: 344px;
       text-align: center;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: var(--radius-md);
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--shadow-soft);
-      transition: all 0.2s ease;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
     }
 
     .flow-node:hover {
-      background: var(--card-bg-hover);
-      border-color: var(--card-border-strong);
+      background: var(--bg-surface-hover);
+      border-color: var(--border-medium);
       transform: translateY(-1px);
     }
 
-    /* 当前选中的节点 */
     .flow-node.is-active {
-      border-color: var(--mint);
-      box-shadow: 0 0 0 1px rgba(62, 240, 180, 0.35), 0 10px 28px rgba(6, 20, 42, 0.6);
-      background: rgba(18, 40, 74, 0.96);
+      background: #1F1C17;
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px rgba(226, 174, 110, 0.18), var(--shadow-card);
     }
 
-    /* 上次停在这里的柔和描边与标签 */
     .flow-node.is-last-stopped {
-      border-color: rgba(147, 197, 253, 0.78);
-      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.22), var(--shadow-soft);
+      border-color: var(--border-strong);
     }
 
     .flow-node.is-active.is-last-stopped {
-      border-color: var(--mint);
-      box-shadow: 0 0 0 2px rgba(62, 240, 180, 0.28), var(--shadow-soft);
+      border-color: var(--accent);
     }
 
     .stop-tag {
-      position: absolute;
-      top: -10px;
-      right: 12px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #dbeafe;
-      background: #1d3a6e;
-      border: 1px solid rgba(147, 197, 253, 0.55);
-      padding: 1px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-      pointer-events: none;
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.01em;
     }
 
     .node-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: var(--fs-base);
+      font-weight: 600;
       color: var(--text-main);
-      line-height: 1.35;
+      line-height: 1.4;
+    }
+
+    .flow-node.is-active .node-title {
+      color: var(--accent-hover);
     }
 
     .node-sub {
       margin-top: 4px;
-      font-size: 12px;
+      font-size: var(--fs-sm);
       color: var(--text-sub);
       line-height: 1.45;
     }
 
     .node-hint {
       margin-top: 5px;
-      font-size: 11px;
-      color: #7dd3fc;
-      opacity: 0.85;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
     }
 
-    /* 左右并行分支 */
     .flow-branch-row {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .flow-branch-row .flow-node {
       max-width: none;
-      padding: 14px 12px;
+      padding: 13px 10px;
     }
 
-    /* SVG 细蓝连线容器 */
     .flow-svg {
       width: 100%;
       display: block;
@@ -314,22 +402,22 @@
     }
 
     .flow-svg-branch {
-      height: 36px;
+      height: 32px;
     }
 
     .flow-svg-v {
-      height: 26px;
+      height: 22px;
     }
 
     .flow-line {
       fill: none;
-      stroke: var(--line-blue);
-      stroke-width: 1.5;
+      stroke: var(--line-flow);
+      stroke-width: 1.25;
       stroke-linecap: round;
     }
 
     .flow-arrow {
-      fill: var(--line-blue);
+      fill: var(--line-flow);
     }
 
     /* =========================================================
@@ -338,16 +426,16 @@
     .workspace-column {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
       min-width: 0;
+      scroll-margin-top: 84px;
     }
 
-    /* 重开时的「上次停在这里」轻提示卡 */
     .resume-card {
-      background: rgba(16, 36, 70, 0.85);
-      border: 1px solid rgba(147, 197, 253, 0.35);
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -361,14 +449,14 @@
     }
 
     .resume-label {
-      font-size: 12px;
-      color: #93c5fd;
+      font-size: var(--fs-sm);
+      color: var(--accent);
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .resume-snippet {
-      font-size: 14px;
+      font-size: var(--fs-base);
       color: var(--text-main);
       white-space: nowrap;
       overflow: hidden;
@@ -381,45 +469,46 @@
       flex-shrink: 0;
     }
 
-    /* 通用面板卡片 */
     .panel-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-soft);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
     }
 
     .panel-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .panel-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--text-main);
+      line-height: 1.35;
     }
 
     .panel-desc {
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--text-sub);
       margin-top: 4px;
     }
 
-    /* 原话引用块 */
+    /* 原话引用块：平静的阅读纸感 */
     .quote-box {
-      background: rgba(8, 18, 38, 0.55);
-      border-left: 3px solid rgba(96, 165, 250, 0.6);
+      background: var(--bg-inset);
+      border-left: 2px solid var(--accent-border);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 14px 16px;
-      font-size: 14px;
-      color: #e2e8f0;
-      line-height: 1.75;
+      padding: 16px 18px;
+      font-size: var(--fs-base);
+      color: #DDD8CE;
+      line-height: 1.8;
     }
 
     .quote-box p + p {
@@ -427,10 +516,10 @@
     }
 
     .quote-subtitle {
-      font-size: 13px;
-      font-weight: 700;
-      color: #93c5fd;
-      margin: 14px 0 6px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent);
+      margin: 16px 0 6px;
     }
 
     .quote-subtitle:first-child {
@@ -441,20 +530,17 @@
     .question-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .question-item {
-      border: 1px solid rgba(96, 165, 250, 0.2);
-      border-radius: var(--radius-md);
-      background: rgba(10, 22, 46, 0.65);
-      overflow: hidden;
-      transition: border-color 0.18s ease;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 160ms var(--ease-out);
     }
 
     .question-item.is-open {
-      border-color: rgba(147, 197, 253, 0.48);
+      background: rgba(244, 238, 228, 0.02);
     }
 
     .question-trigger {
@@ -462,27 +548,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
+      gap: 14px;
+      padding: 14px 4px;
       text-align: left;
     }
 
+    .question-trigger:hover .question-text {
+      color: var(--accent-hover);
+    }
+
     .question-text {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: var(--fs-base);
+      font-weight: 500;
       color: var(--text-main);
+      transition: color 160ms var(--ease-out);
     }
 
     .question-meta {
-      font-size: 12px;
-      color: var(--text-sub);
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .question-body {
       display: none;
-      padding: 0 15px 15px;
-      border-top: 1px solid rgba(96, 165, 250, 0.12);
+      padding: 2px 4px 16px;
     }
 
     .question-item.is-open .question-body {
@@ -493,21 +584,22 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin: 12px 0;
+      margin: 6px 0 12px;
     }
 
     .mini-record {
-      padding: 10px 12px;
+      padding: 11px 14px;
       border-radius: var(--radius-sm);
-      background: rgba(16, 32, 61, 0.72);
-      border: 1px solid rgba(96, 165, 250, 0.15);
-      font-size: 13px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      font-size: var(--fs-base);
       cursor: pointer;
-      transition: border-color 0.15s ease;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
 
     .mini-record:hover {
-      border-color: rgba(147, 197, 253, 0.45);
+      border-color: var(--border-medium);
+      background: #171614;
     }
 
     .mini-record-top {
@@ -516,56 +608,62 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 4px;
-      font-size: 11px;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
 
     /* 表单与随手记 */
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .form-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 6px;
+      gap: 8px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-bottom: 7px;
     }
 
     .form-label span.opt {
       font-weight: 400;
-      font-size: 12px;
       color: var(--text-muted);
     }
 
     .input-field, .textarea-field, .select-field {
       width: 100%;
-      background: rgba(8, 18, 38, 0.72);
-      border: 1px solid rgba(96, 165, 250, 0.24);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 14px;
+      padding: 10px 13px;
+      font-size: var(--fs-base);
       color: var(--text-main);
       outline: none;
-      transition: border-color 0.16s ease;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .input-field::placeholder, .textarea-field::placeholder {
+      color: var(--text-muted);
     }
 
     .input-field:focus, .textarea-field:focus, .select-field:focus {
-      border-color: var(--mint);
+      border-color: var(--accent-border);
+      background: #151412;
     }
 
     .textarea-field {
       resize: vertical;
-      min-height: 82px;
-      line-height: 1.6;
+      min-height: 86px;
+      line-height: 1.7;
     }
 
     .select-field option {
-      background: #0f1d38;
-      color: #f8fafc;
+      background: #191816;
+      color: var(--text-main);
     }
 
     .action-row {
@@ -576,87 +674,79 @@
       margin-top: 12px;
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
+    .status-text {
+      font-size: var(--fs-sm);
+      font-weight: 500;
     }
 
     .status-draft {
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
+      color: var(--text-sub);
     }
 
-    .status-published {
-      background: var(--mint-dim);
-      color: var(--mint);
+    .status-published, .status-replied {
+      color: var(--sage);
     }
 
     .status-unfilled {
-      background: rgba(100, 116, 139, 0.2);
-      color: #94a3b8;
+      color: var(--text-muted);
     }
 
     .status-none {
-      background: var(--amber-dim);
-      color: var(--amber);
-    }
-
-    .status-replied {
-      background: var(--mint-dim);
-      color: var(--mint);
+      color: var(--accent);
     }
 
     .divider {
       height: 1px;
-      background: rgba(96, 165, 250, 0.14);
-      margin: 18px 0;
+      background: var(--border-subtle);
+      margin: 20px 0;
     }
 
-    /* 反馈卡片 & 复盘分组 */
-    .record-card {
-      background: rgba(9, 20, 42, 0.66);
-      border: 1px solid rgba(96, 165, 250, 0.2);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 14px;
+    /* 反馈 & 复盘条目 */
+    .record-item {
+      padding: 18px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .record-item:first-child {
+      border-top: none;
+      padding-top: 4px;
     }
 
     .record-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 10px;
-      font-size: 12px;
+      font-size: var(--fs-sm);
       color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
     }
 
     .record-quote {
-      font-size: 13px;
-      color: #cbd5e1;
-      padding: 8px 10px;
-      background: rgba(16, 32, 61, 0.65);
-      border-left: 2px solid rgba(96, 165, 250, 0.45);
-      border-radius: 0 6px 6px 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--text-main);
+      padding: 10px 14px;
+      background: var(--bg-inset);
+      border-left: 2px solid var(--accent-border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       margin-bottom: 10px;
       white-space: pre-wrap;
+      line-height: 1.75;
     }
 
     .record-draft {
-      font-size: 14px;
-      color: var(--text-main);
+      font-size: var(--fs-base);
+      color: #DDD8CE;
       white-space: pre-wrap;
       margin-bottom: 10px;
     }
 
     .record-link {
-      font-size: 12px;
-      color: #7dd3fc;
+      font-size: var(--fs-sm);
+      color: var(--accent);
       text-decoration: none;
       word-break: break-all;
     }
@@ -666,58 +756,435 @@
     }
 
     .empty-hint {
-      font-size: 13px;
+      font-size: var(--fs-sm);
       color: var(--text-muted);
-      padding: 16px 0;
+      padding: 18px 0;
       text-align: center;
     }
 
     .review-group {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(96, 165, 250, 0.14);
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .review-group-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #93c5fd;
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--accent);
       margin-bottom: 10px;
     }
 
-    /* 角落「哪里不顺手？」入口 */
+    /* =========================================================
+       下方全宽区域：停下来的话（浮卡灵感墙 / 时间线）
+       ========================================================= */
+    .quotes-section {
+      margin-top: 52px;
+      padding-top: 38px;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 76px;
+    }
+
+    .quotes-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .quotes-heading {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .quotes-sub {
+      margin-top: 6px;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+    }
+
+    .quotes-count {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-left: 8px;
+      font-family: var(--font-sans);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+    }
+
+    /* 分段切换控件（非按钮墙） */
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .segmented-option {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 6px 14px;
+      border-radius: 5px;
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .segmented-option:hover {
+      color: var(--text-main);
+    }
+
+    .segmented-option.is-active {
+      color: var(--text-main);
+      background: #282622;
+    }
+
+    /* 随时再记一句：轻量随手收进墙中 */
+    .quote-composer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .quote-composer:focus-within {
+      border-color: var(--accent-border);
+    }
+
+    .quote-composer-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      min-height: 54px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    .quote-composer-input::placeholder {
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+    }
+
+    .quote-composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .quote-composer-url {
+      flex: 1;
+      min-width: 200px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+    }
+
+    .quote-composer-url::placeholder {
+      color: var(--text-muted);
+    }
+
+    .quote-composer-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .kbd-hint {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    /* 视图一：浮卡灵感墙（错落瀑布流） */
+    .quotes-masonry {
+      column-count: 3;
+      column-gap: 18px;
+    }
+
+    .quote-card {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      margin-bottom: 18px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(244, 238, 228, 0.028) 0%, rgba(244, 238, 228, 0) 48%), var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+      animation: quoteFadeIn 280ms var(--ease-out) both;
+    }
+
+    .quote-card:nth-child(3n+2) {
+      background: linear-gradient(180deg, rgba(226, 174, 110, 0.035) 0%, rgba(226, 174, 110, 0) 52%), var(--bg-card-alt);
+    }
+
+    .quote-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-float);
+    }
+
+    .quote-card.is-current-active {
+      border-color: var(--accent-border);
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 0.7;
+      color: var(--accent);
+      opacity: 0.55;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .quote-card-body {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.82;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .quote-card-note {
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .quote-card-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quote-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+    }
+
+    .quote-question-ref {
+      margin-top: 10px;
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .quote-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .quote-action-link {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-radius: 5px;
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .quote-action-link:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* 视图二：时间线视图 */
+    .quotes-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 980px;
+    }
+
+    .timeline-day-heading {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-track {
+      position: relative;
+      padding-left: 26px;
+      border-left: 1px solid var(--border-medium);
+      margin-left: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .timeline-entry {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      animation: quoteFadeIn 240ms var(--ease-out) both;
+    }
+
+    .timeline-entry:hover {
+      border-color: var(--border-medium);
+      transform: translateX(2px);
+    }
+
+    .timeline-entry.is-current-active {
+      border-color: var(--accent-border);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -32px;
+      top: 22px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-canvas);
+      border: 2px solid var(--accent);
+    }
+
+    .timeline-entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-entry-quote {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.82;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .timeline-entry-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 空状态 */
+    .quotes-empty {
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      background: rgba(25, 24, 22, 0.45);
+    }
+
+    .quotes-empty-title {
+      font-family: var(--font-serif);
+      font-size: var(--fs-lg);
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .quotes-empty-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+    }
+
+    @keyframes quoteFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================
+       角落「哪里不顺手？」入口与弹窗
+       ========================================================= */
     .friction-fab {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 22px;
+      bottom: 22px;
       z-index: 50;
-      font-size: 13px;
-      font-weight: 600;
-      color: #cbd5e1;
-      background: rgba(16, 32, 61, 0.94);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      padding: 9px 14px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      background: rgba(25, 24, 22, 0.94);
+      border: 1px solid var(--border-medium);
+      padding: 9px 15px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: all 0.18s ease;
+      box-shadow: var(--shadow-float);
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
     }
 
     .friction-fab:hover {
-      border-color: var(--mint);
-      color: #ffffff;
+      border-color: var(--accent-border);
+      color: var(--text-main);
     }
 
     .friction-popover {
       position: fixed;
-      right: 20px;
-      bottom: 68px;
+      right: 22px;
+      bottom: 70px;
       z-index: 55;
       width: min(360px, calc(100vw - 32px));
-      background: #0d1c38;
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
       border-radius: var(--radius-md);
       padding: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: var(--shadow-float);
       display: none;
     }
 
@@ -735,23 +1202,24 @@
     }
 
     .friction-item {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: rgba(8, 18, 38, 0.7);
-      padding: 6px 10px;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      background: var(--bg-inset);
+      padding: 8px 10px;
       border-radius: 6px;
       display: flex;
       justify-content: space-between;
       gap: 8px;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* 弹窗（本周原话 / 备份） */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(4, 10, 24, 0.76);
-      backdrop-filter: blur(4px);
+      background: rgba(8, 8, 7, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -766,11 +1234,11 @@
       width: min(680px, 100%);
       max-height: 84vh;
       overflow-y: auto;
-      background: #0d1c38;
-      border: 1px solid rgba(96, 165, 250, 0.32);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
       border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      padding: 26px;
+      box-shadow: var(--shadow-float);
     }
 
     .modal-header {
@@ -778,11 +1246,12 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
+      gap: 12px;
     }
 
     .modal-title {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: var(--fs-lg);
+      font-weight: 600;
     }
 
     /* 轻量 Toast */
@@ -790,17 +1259,18 @@
       position: fixed;
       left: 50%;
       bottom: 24px;
-      transform: translateX(-50%) translateY(16px);
+      transform: translateX(-50%) translateY(14px);
       z-index: 90;
-      background: #132a52;
-      color: #f8fafc;
-      border: 1px solid rgba(62, 240, 180, 0.45);
-      padding: 9px 16px;
+      background: #24221F;
+      color: var(--text-main);
+      border: 1px solid var(--accent-border);
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: var(--fs-sm);
+      box-shadow: var(--shadow-float);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
     }
 
     .toast.show {
@@ -809,21 +1279,57 @@
     }
 
     /* =========================================================
-       手机端响应式：保留左右并行分支关系，下方展开细节
+       响应式适配
        ========================================================= */
+    @media (max-width: 1040px) {
+      .quotes-masonry {
+        column-count: 2;
+      }
+    }
+
     @media (max-width: 900px) {
       .topbar {
-        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 11px 16px;
+      }
+
+      .topbar-left {
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topbar-right {
+        justify-content: flex-start;
+        gap: 6px;
+        margin-left: -8px;
+      }
+
+      .nav-link {
+        padding: 5px 8px;
+      }
+
+      .local-note {
+        display: none;
+      }
+
+      .page-container {
+        padding: 18px 16px 104px;
       }
 
       .app-layout {
         grid-template-columns: 1fr;
-        padding: 16px 14px 88px;
-        gap: 20px;
+        gap: 22px;
       }
 
       .flow-column {
         position: static;
+      }
+
+      .workspace-column,
+      .quotes-section {
+        scroll-margin-top: 98px;
       }
 
       .flow-branch-row {
@@ -834,16 +1340,30 @@
         padding: 12px 8px;
       }
 
-      .node-title {
-        font-size: 14px;
-      }
-
-      .node-sub {
-        font-size: 11px;
-      }
-
       .panel-card {
-        padding: 16px;
+        padding: 18px;
+      }
+
+      .quotes-section {
+        margin-top: 38px;
+        padding-top: 28px;
+      }
+
+      .quotes-masonry {
+        column-count: 1;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -858,118 +1378,163 @@
   <!-- 顶部极简导航 -->
   <header class="topbar">
     <div class="topbar-left">
-      <div class="brand-title">X 一周创作实验　12.21 — 12.27</div>
-      <span class="local-badge">仅当前浏览器本地保存</span>
+      <div class="brand-title">X 一周创作实验</div>
+      <span class="brand-date">12.21 — 12.27</span>
+      <span class="local-note">仅当前浏览器本地保存</span>
     </div>
-    <div class="topbar-right">
-      <button type="button" class="btn-ghost" id="btnOpenOriginals">本周原话</button>
-      <button type="button" class="btn-ghost" id="btnOpenBackup">导出/导入备份</button>
-    </div>
+    <nav class="topbar-right" aria-label="页面导航">
+      <button type="button" class="nav-link nav-link-accent tabular" id="btnJumpQuotes">停下来的话</button>
+      <button type="button" class="nav-link" id="btnOpenOriginals">本周原话</button>
+      <button type="button" class="nav-link" id="btnOpenBackup">导出/导入备份</button>
+    </nav>
   </header>
 
-  <!-- 主容器 -->
-  <main class="app-layout">
-    <!-- 左侧：可操作的主流程图 -->
-    <section class="flow-column" aria-label="主流程图">
-      <div class="flow-canvas">
-        <!-- 顶部起点 -->
-        <button type="button" class="flow-node" data-node="why" id="node-why">
-          <div class="node-title">观众愿意接着聊什么？</div>
-          <div class="node-sub">点击查看「为什么要做这件事」原话</div>
-        </button>
-
-        <!-- 分叉连线 SVG -->
-        <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flow-line" d="M 200 0 C 200 18, 98 14, 98 34" />
-          <path class="flow-line" d="M 200 0 C 200 18, 302 14, 302 34" />
-          <polygon class="flow-arrow" points="98,36 94,29 102,29" />
-          <polygon class="flow-arrow" points="302,36 298,29 306,29" />
-        </svg>
-
-        <!-- 左右并行分支 -->
-        <div class="flow-branch-row">
-          <button type="button" class="flow-node" data-node="observe" id="node-observe">
-            <div class="node-title">向外观察</div>
-            <div class="node-sub">看卡兹克和评论区<br />找一句让我停下来的话</div>
+  <div class="page-container">
+    <!-- 上半区：流程图 + 工作区 -->
+    <main class="app-layout">
+      <!-- 左侧：可操作的主流程图 -->
+      <section class="flow-column" aria-label="主流程图">
+        <div class="flow-canvas">
+          <!-- 顶部起点 -->
+          <button type="button" class="flow-node" data-node="why" id="node-why">
+            <div class="node-title">观众愿意接着聊什么？</div>
+            <div class="node-sub">点击查看「为什么要做这件事」原话</div>
           </button>
 
-          <button type="button" class="flow-node" data-node="experiment" id="node-experiment">
-            <div class="node-title">向内实验</div>
-            <div class="node-sub">翻我的八个问题<br />今天我有什么新发现？</div>
+          <!-- 分叉连线 SVG -->
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 200 0 C 200 16, 98 12, 98 30" />
+            <path class="flow-line" d="M 200 0 C 200 16, 302 12, 302 30" />
+            <polygon class="flow-arrow" points="98,32 94.5,26 101.5,26" />
+            <polygon class="flow-arrow" points="302,32 298.5,26 305.5,26" />
+          </svg>
+
+          <!-- 左右并行分支 -->
+          <div class="flow-branch-row">
+            <button type="button" class="flow-node" data-node="observe" id="node-observe">
+              <div class="node-title">向外观察</div>
+              <div class="node-sub">看卡兹克和评论区<br />找一句让我停下来的话</div>
+            </button>
+
+            <button type="button" class="flow-node" data-node="experiment" id="node-experiment">
+              <div class="node-title">向内实验</div>
+              <div class="node-sub">翻我的八个问题<br />今天我有什么新发现？</div>
+            </button>
+          </div>
+
+          <!-- 汇合连线 SVG -->
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 98 0 C 98 18, 200 14, 200 30" />
+            <path class="flow-line" d="M 302 0 C 302 18, 200 14, 200 30" />
+            <polygon class="flow-arrow" points="200,32 196.5,26 203.5,26" />
+          </svg>
+
+          <!-- 汇合节点 -->
+          <button type="button" class="flow-node" data-node="respond" id="node-respond">
+            <div class="node-title">我有什么亲身经历可以回应？</div>
+            <div class="node-sub">把看到的原话与自己的经历连起来</div>
+          </button>
+
+          <!-- 垂直连线 -->
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="20" />
+            <polygon class="flow-arrow" points="200,22 196.5,16 203.5,16" />
+          </svg>
+
+          <!-- 发帖节点 -->
+          <button type="button" class="flow-node" data-node="publish" id="node-publish">
+            <div class="node-title">写下想法 · 去 X 发帖</div>
+            <div class="node-sub">复制草稿、手动发帖、确认已发</div>
+          </button>
+
+          <!-- 垂直连线 -->
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="20" />
+            <polygon class="flow-arrow" points="200,22 196.5,16 203.5,16" />
+          </svg>
+
+          <!-- 反馈节点 -->
+          <button type="button" class="flow-node" data-node="feedback" id="node-feedback">
+            <div class="node-title">回来看，谁又接着聊了？</div>
+            <div class="node-sub">隔日补反馈，记录追问与交流</div>
+            <div class="node-hint">反馈可引出下一次观察或追问</div>
+          </button>
+
+          <!-- 垂直连线 -->
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="20" />
+            <polygon class="flow-arrow" points="200,22 196.5,16 203.5,16" />
+          </svg>
+
+          <!-- 周日复盘节点 -->
+          <button type="button" class="flow-node" data-node="review" id="node-review">
+            <div class="node-title">周日 · 三问复盘</div>
+            <div class="node-sub">按问题回看一周记录，回答三个问题</div>
           </button>
         </div>
+      </section>
 
-        <!-- 汇合连线 SVG -->
-        <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true">
-          <path class="flow-line" d="M 98 0 C 98 20, 200 16, 200 34" />
-          <path class="flow-line" d="M 302 0 C 302 20, 200 16, 200 34" />
-          <polygon class="flow-arrow" points="200,36 196,29 204,29" />
-        </svg>
+      <!-- 右侧：工作区与共享随手记 -->
+      <section class="workspace-column" id="workspaceArea" aria-live="polite">
+        <!-- 动态渲染 -->
+      </section>
+    </main>
 
-        <!-- 汇合节点 -->
-        <button type="button" class="flow-node" data-node="respond" id="node-respond">
-          <div class="node-title">我有什么亲身经历可以回应？</div>
-          <div class="node-sub">把看到的原话与自己的经历连起来</div>
-        </button>
-
-        <!-- 垂直连线 -->
-        <svg class="flow-svg flow-svg-v" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
-          <line class="flow-line" x1="200" y1="0" x2="200" y2="24" />
-          <polygon class="flow-arrow" points="200,26 196,19 204,19" />
-        </svg>
-
-        <!-- 发帖节点 -->
-        <button type="button" class="flow-node" data-node="publish" id="node-publish">
-          <div class="node-title">写下想法 · 去 X 发帖</div>
-          <div class="node-sub">复制草稿、手动发帖、确认已发</div>
-        </button>
-
-        <!-- 垂直连线 -->
-        <svg class="flow-svg flow-svg-v" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
-          <line class="flow-line" x1="200" y1="0" x2="200" y2="24" />
-          <polygon class="flow-arrow" points="200,26 196,19 204,19" />
-        </svg>
-
-        <!-- 反馈节点 -->
-        <button type="button" class="flow-node" data-node="feedback" id="node-feedback">
-          <div class="node-title">回来看，谁又接着聊了？</div>
-          <div class="node-sub">隔日补反馈，记录追问与交流</div>
-          <div class="node-hint">反馈可引出下一次观察或追问</div>
-        </button>
-
-        <!-- 垂直连线 -->
-        <svg class="flow-svg flow-svg-v" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
-          <line class="flow-line" x1="200" y1="0" x2="200" y2="24" />
-          <polygon class="flow-arrow" points="200,26 196,19 204,19" />
-        </svg>
-
-        <!-- 周日复盘节点 -->
-        <button type="button" class="flow-node" data-node="review" id="node-review">
-          <div class="node-title">周日 · 三问复盘</div>
-          <div class="node-sub">按问题回看一周记录，回答三个问题</div>
-        </button>
+    <!-- 下半区：停下来的话（浮卡墙 & 时间线） -->
+    <section class="quotes-section" id="quotesSection" aria-label="让我停下来的话">
+      <div class="quotes-header">
+        <div>
+          <h2 class="quotes-heading">
+            停下来的话<span class="quotes-count" id="quotesCountLabel"></span>
+          </h2>
+          <p class="quotes-sub">刷到让你停下来多看一眼的话，随手收进这里；随时可以切到时间线回看，或挑一句顺着写回应。</p>
+        </div>
+        <div class="segmented-control" role="tablist" aria-label="展示方式">
+          <button type="button" role="tab" class="segmented-option" id="tabQuotesCards" data-quote-view="cards">浮卡墙</button>
+          <button type="button" role="tab" class="segmented-option" id="tabQuotesTimeline" data-quote-view="timeline">时间线</button>
+        </div>
       </div>
-    </section>
 
-    <!-- 右侧：工作区与共享随手记 -->
-    <section class="workspace-column" id="workspaceArea" aria-live="polite">
-      <!-- 动态渲染：上次停在这里卡片 + 当前节点面板 + 共享随手记 -->
+      <!-- 轻量随手收录条：随时连续记，不覆盖正在写的草稿 -->
+      <div class="quote-composer">
+        <textarea
+          id="wallQuoteInput"
+          class="quote-composer-input"
+          rows="2"
+          placeholder="贴一句在主页或评论区让你停下来的话…"
+        ></textarea>
+        <div class="quote-composer-bar">
+          <input
+            id="wallQuoteUrl"
+            type="url"
+            class="quote-composer-url"
+            placeholder="附原帖链接（选填）"
+          />
+          <div class="quote-composer-right">
+            <span class="kbd-hint">⌘ / Ctrl + Enter 收入</span>
+            <button type="button" class="btn-primary" id="btnWallQuoteAdd">收入墙中</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 动态渲染浮卡墙或时间线 -->
+      <div id="quotesBoard"></div>
     </section>
-  </main>
+  </div>
 
   <!-- 角落「哪里不顺手？」入口 -->
   <button type="button" class="friction-fab" id="btnFrictionToggle">哪里不顺手？</button>
   <div class="friction-popover" id="frictionPopover" role="dialog" aria-label="记录哪里不顺手">
     <div class="modal-header" style="margin-bottom: 10px;">
-      <div style="font-size: 14px; font-weight: 700;">哪里不顺手？</div>
+      <div style="font-size: 14.5px; font-weight: 600;">哪里不顺手？</div>
       <button type="button" class="btn-subtle" id="btnFrictionClose">关闭</button>
     </div>
-    <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 10px;">
+    <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 10px;">
       先积累具体不便，周末一起看，再决定哪些值得做插件。
     </p>
     <div style="display: flex; gap: 8px;">
       <input type="text" id="frictionInput" class="input-field" placeholder="写一句话..." style="padding: 8px 10px; font-size: 13px;" />
-      <button type="button" class="btn-mint" id="btnFrictionSave" style="padding: 8px 12px; flex-shrink: 0;">记下</button>
+      <button type="button" class="btn-primary" id="btnFrictionSave" style="padding: 8px 12px; flex-shrink: 0;">记下</button>
     </div>
     <div id="frictionList" class="friction-list"></div>
   </div>
@@ -996,13 +1561,13 @@
         所有记录、草稿、最后停留位置和周日复盘仅保存在当前浏览器本地，跨日和周末不会自动清空。建议定期导出 JSON 备份。
       </p>
       <div class="action-row" style="margin-bottom: 18px;">
-        <button type="button" class="btn-mint" id="btnExportJson">导出 JSON 备份</button>
+        <button type="button" class="btn-primary" id="btnExportJson">导出 JSON 备份</button>
         <label class="btn-ghost" style="cursor: pointer;">
           从 JSON 恢复备份
           <input type="file" id="inputImportJson" accept=".json,application/json" style="display: none;" />
         </label>
       </div>
-      <div id="backupMsg" style="font-size: 13px; color: var(--mint);"></div>
+      <div id="backupMsg" style="font-size: 13px; color: var(--accent);"></div>
     </div>
   </div>
 
@@ -1088,22 +1653,24 @@
          ========================================================= */
       function createEmptyState() {
         return {
-          records: [],         // 每条记录：{ id, createdAt, updatedAt, quote, sourceUrl, questionType, questionValue, draft, status: 'draft'|'published', postUrl, publishedAt, feedbackState: 'unfilled'|'none'|'replied', feedbackText, feedbackUpdatedAt }
+          records: [],
           activeRecordId: null,
-          lastNode: null,      // 持久化记录的上次停留节点
+          lastNode: null,
           reviewAnswers: ['', '', ''],
-          frictions: []        // [{ id, text, createdAt }]
+          frictions: [],
+          quoteViewMode: 'cards' // 'cards' | 'timeline'
         };
       }
 
       let state = createEmptyState();
-      let currentNode = 'observe'; // 当前界面正在查看的节点
-      let openedQuestionIdx = null; // 向内实验里当前展开的问题索引
-      let showResumeBanner = false; // 仅在重开且有真实数据时显示
-      let editorVisible = false;    // 控制随手记展开状态
+      let currentNode = 'observe';
+      let openedQuestionIdx = null;
+      let showResumeBanner = false;
+      let editorVisible = false;
+      let pendingDeleteQuoteId = null;
 
       /* =========================================================
-         本地持久化（带 try/catch 容错）
+         本地持久化（兼容既有数据）
          ========================================================= */
       function showStorageError() {
         const el = document.getElementById('storageAlert');
@@ -1122,6 +1689,9 @@
               state.reviewAnswers = ['', '', ''];
             }
             if (!Array.isArray(state.frictions)) state.frictions = [];
+            if (state.quoteViewMode !== 'cards' && state.quoteViewMode !== 'timeline') {
+              state.quoteViewMode = 'cards';
+            }
           }
         } catch (err) {
           showStorageError();
@@ -1161,6 +1731,32 @@
         const h = String(d.getHours()).padStart(2, '0');
         const min = String(d.getMinutes()).padStart(2, '0');
         return m + '-' + day + ' ' + h + ':' + min;
+      }
+
+      function formatClock(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        const h = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return h + ':' + min;
+      }
+
+      function formatDayHeading(ts) {
+        if (!ts) return '更早';
+        const d = new Date(ts);
+        const now = new Date();
+        const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        const label = (d.getMonth() + 1) + '月' + d.getDate() + '日 · ' + weekdays[d.getDay()];
+        const isSameDay = d.getFullYear() === now.getFullYear() &&
+          d.getMonth() === now.getMonth() &&
+          d.getDate() === now.getDate();
+        return isSameDay ? '今天 · ' + label : label;
+      }
+
+      function getDayKey(ts) {
+        if (!ts) return '0000-00-00';
+        const d = new Date(ts);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
 
       function getFirstSentence(rec) {
@@ -1220,26 +1816,30 @@
         return state.records.find(function (r) { return r.id === state.activeRecordId; }) || null;
       }
 
+      function createRecordObj(defaults) {
+        const now = Date.now();
+        return {
+          id: uid(),
+          createdAt: now,
+          updatedAt: now,
+          quote: (defaults && defaults.quote) || '',
+          sourceUrl: (defaults && defaults.sourceUrl) || '',
+          questionType: (defaults && defaults.questionType) || 'none',
+          questionValue: (defaults && defaults.questionValue) || '',
+          draft: (defaults && defaults.draft) || '',
+          status: 'draft',
+          postUrl: '',
+          publishedAt: null,
+          feedbackState: 'unfilled',
+          feedbackText: '',
+          feedbackUpdatedAt: null
+        };
+      }
+
       function ensureActiveRecord(defaults) {
         let rec = getActiveRecord();
         if (!rec) {
-          const now = Date.now();
-          rec = {
-            id: uid(),
-            createdAt: now,
-            updatedAt: now,
-            quote: (defaults && defaults.quote) || '',
-            sourceUrl: (defaults && defaults.sourceUrl) || '',
-            questionType: (defaults && defaults.questionType) || 'none',
-            questionValue: (defaults && defaults.questionValue) || '',
-            draft: (defaults && defaults.draft) || '',
-            status: 'draft',
-            postUrl: '',
-            publishedAt: null,
-            feedbackState: 'unfilled',
-            feedbackText: '',
-            feedbackUpdatedAt: null
-          };
+          rec = createRecordObj(defaults);
           state.records.unshift(rec);
           state.activeRecordId = rec.id;
           saveState();
@@ -1267,6 +1867,13 @@
         }
       }
 
+      function getQuoteRecords() {
+        return state.records
+          .filter(function (r) { return r.quote && r.quote.trim(); })
+          .slice()
+          .sort(function (a, b) { return (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0); });
+      }
+
       /* =========================================================
          流程图高亮更新
          ========================================================= */
@@ -1276,7 +1883,6 @@
           const nodeKey = btn.getAttribute('data-node');
           btn.classList.toggle('is-active', nodeKey === currentNode);
 
-          // 清除旧标签
           const oldTag = btn.querySelector('.stop-tag');
           if (oldTag) oldTag.remove();
 
@@ -1288,6 +1894,198 @@
             tag.textContent = '上次停在这里';
             btn.appendChild(tag);
           }
+        });
+      }
+
+      /* =========================================================
+         渲染「停下来的话」浮卡墙与时间线
+         ========================================================= */
+      function renderQuotesSection() {
+        const quoteRecords = getQuoteRecords();
+        const countEl = document.getElementById('quotesCountLabel');
+        const navBtn = document.getElementById('btnJumpQuotes');
+        const board = document.getElementById('quotesBoard');
+
+        if (countEl) {
+          countEl.textContent = quoteRecords.length > 0 ? '共 ' + quoteRecords.length + ' 句' : '';
+        }
+        if (navBtn) {
+          navBtn.textContent = quoteRecords.length > 0 ? '停下来的话 · ' + quoteRecords.length : '停下来的话';
+        }
+
+        const tabCards = document.getElementById('tabQuotesCards');
+        const tabTimeline = document.getElementById('tabQuotesTimeline');
+        if (tabCards && tabTimeline) {
+          const isCards = state.quoteViewMode === 'cards';
+          tabCards.classList.toggle('is-active', isCards);
+          tabCards.setAttribute('aria-selected', String(isCards));
+          tabTimeline.classList.toggle('is-active', !isCards);
+          tabTimeline.setAttribute('aria-selected', String(!isCards));
+        }
+
+        if (!board) return;
+
+        if (quoteRecords.length === 0) {
+          board.innerHTML =
+            '<div class="quotes-empty">' +
+              '<div class="quotes-empty-title">这里还是空的，等你收进第一句</div>' +
+              '<div class="quotes-empty-desc">无论是在上方「随手记」里写下原话，还是直接在上面输入框贴入，都会自动陈列在这里。</div>' +
+            '</div>';
+          return;
+        }
+
+        if (state.quoteViewMode === 'timeline') {
+          const dayGroups = [];
+          const dayMap = {};
+          quoteRecords.forEach(function (r) {
+            const ts = r.createdAt || r.updatedAt;
+            const key = getDayKey(ts);
+            if (!dayMap[key]) {
+              dayMap[key] = { key: key, heading: formatDayHeading(ts), items: [] };
+              dayGroups.push(dayMap[key]);
+            }
+            dayMap[key].items.push(r);
+          });
+
+          board.innerHTML =
+            '<div class="quotes-timeline">' +
+              dayGroups.map(function (group) {
+                return (
+                  '<div class="timeline-day-group">' +
+                    '<div class="timeline-day-heading">' + escapeHtml(group.heading) + '</div>' +
+                    '<div class="timeline-track">' +
+                      group.items.map(function (r) {
+                        const isActive = state.activeRecordId === r.id;
+                        const statusHtml = r.status === 'published'
+                          ? '<span class="status-text status-published">已发帖</span>'
+                          : (r.draft && r.draft.trim() ? '<span class="status-text status-draft">已写草稿</span>' : '');
+                        const isConfirmingDel = pendingDeleteQuoteId === r.id;
+                        return (
+                          '<article class="timeline-entry' + (isActive ? ' is-current-active' : '') + '">' +
+                            '<span class="timeline-dot" aria-hidden="true"></span>' +
+                            '<div class="timeline-entry-top">' +
+                              '<span>' + formatClock(r.createdAt || r.updatedAt) +
+                                (r.questionValue ? ' · ' + escapeHtml(r.questionValue) : '') +
+                              '</span>' +
+                              statusHtml +
+                            '</div>' +
+                            '<div class="timeline-entry-quote">' + escapeHtml(r.quote.trim()) + '</div>' +
+                            (r.draft && r.draft.trim()
+                              ? '<div class="quote-card-note">回应草稿：' + escapeHtml(r.draft.trim()) + '</div>'
+                              : '') +
+                            '<div class="timeline-entry-foot">' +
+                              '<div>' +
+                                (r.sourceUrl
+                                  ? '<a class="record-link" href="' + escapeHtml(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>'
+                                  : '<span style="font-size:13px; color:var(--text-muted);">未附原帖链接</span>') +
+                              '</div>' +
+                              '<div class="quote-card-actions">' +
+                                '<button type="button" class="quote-action-link" data-quote-respond="' + r.id + '">顺着写回应</button>' +
+                                '<button type="button" class="btn-danger-text" data-quote-delete="' + r.id + '">' +
+                                  (isConfirmingDel ? '确认移除？' : '移除') +
+                                '</button>' +
+                              '</div>' +
+                            '</div>' +
+                          '</article>'
+                        );
+                      }).join('') +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>';
+        } else {
+          board.innerHTML =
+            '<div class="quotes-masonry">' +
+              quoteRecords.map(function (r) {
+                const isActive = state.activeRecordId === r.id;
+                const statusLabel = r.status === 'published'
+                  ? '<span class="status-text status-published">已发帖</span>'
+                  : (r.draft && r.draft.trim() ? '<span class="status-text status-draft">已写草稿</span>' : '');
+                const isConfirmingDel = pendingDeleteQuoteId === r.id;
+                return (
+                  '<article class="quote-card' + (isActive ? ' is-current-active' : '') + '">' +
+                    '<div class="quote-mark" aria-hidden="true">“</div>' +
+                    '<div class="quote-card-body">' + escapeHtml(r.quote.trim()) + '</div>' +
+                    (r.questionValue
+                      ? '<div class="quote-question-ref">' + escapeHtml(r.questionValue) + '</div>'
+                      : '') +
+                    (r.draft && r.draft.trim()
+                      ? '<div class="quote-card-note">回应：' + escapeHtml(r.draft.trim()) + '</div>'
+                      : '') +
+                    '<div class="quote-card-footer">' +
+                      '<div class="quote-meta-left">' +
+                        '<span>' + formatTime(r.createdAt || r.updatedAt) + '</span>' +
+                        statusLabel +
+                        (r.sourceUrl
+                          ? '<a class="record-link" href="' + escapeHtml(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原帖 ↗</a>'
+                          : '') +
+                      '</div>' +
+                      '<div class="quote-card-actions">' +
+                        '<button type="button" class="quote-action-link" data-quote-respond="' + r.id + '">写回应</button>' +
+                        '<button type="button" class="btn-danger-text" data-quote-delete="' + r.id + '">' +
+                          (isConfirmingDel ? '确认？' : '移除') +
+                        '</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</article>'
+                );
+              }).join('') +
+            '</div>';
+        }
+
+        bindQuotesBoardEvents();
+      }
+
+      function bindQuotesBoardEvents() {
+        document.querySelectorAll('[data-quote-respond]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-quote-respond');
+            pendingDeleteQuoteId = null;
+            state.activeRecordId = id;
+            currentNode = 'respond';
+            state.lastNode = 'respond';
+            editorVisible = true;
+            showResumeBanner = false;
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+            renderQuotesSection();
+            const ws = document.getElementById('workspaceArea');
+            if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function () {
+              const dInput = document.getElementById('inputDraft');
+              if (dInput) dInput.focus();
+            }, 220);
+          });
+        });
+
+        document.querySelectorAll('[data-quote-delete]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-quote-delete');
+            if (pendingDeleteQuoteId !== id) {
+              pendingDeleteQuoteId = id;
+              renderQuotesSection();
+              return;
+            }
+            const idx = state.records.findIndex(function (r) { return r.id === id; });
+            if (idx !== -1) {
+              const rec = state.records[idx];
+              const hasOtherData = (rec.draft && rec.draft.trim()) || rec.status === 'published' || (rec.feedbackText && rec.feedbackText.trim());
+              if (hasOtherData) {
+                rec.quote = '';
+                rec.updatedAt = Date.now();
+              } else {
+                state.records.splice(idx, 1);
+                if (state.activeRecordId === id) state.activeRecordId = null;
+              }
+              pendingDeleteQuoteId = null;
+              saveState();
+              renderWorkspace();
+              renderQuotesSection();
+              showToast('已从停下来的话中移除');
+            }
+          });
         });
       }
 
@@ -1333,13 +2131,12 @@
 
         const customInputStyle = qType === 'custom' ? '' : 'display:none;';
 
-        // 近期记录快速切换
         const recentHtml = state.records.length > 0
-          ? '<div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(96,165,250,0.14);">' +
-              '<div style="font-size:12px; color:var(--text-sub); margin-bottom:8px;">切换或继续已有记录：</div>' +
+          ? '<div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle);">' +
+              '<div style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">切换或继续已有记录：</div>' +
               '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
                 state.records.slice(0, 8).map(function (r) {
-                  const activeStyle = (rec && r.id === rec.id) ? 'border-color:var(--mint); color:var(--mint);' : '';
+                  const activeStyle = (rec && r.id === rec.id) ? 'border-color:var(--accent-border); color:var(--accent);' : '';
                   const snippet = getFirstSentence(r) || '（空白草稿）';
                   const shortText = snippet.length > 16 ? snippet.slice(0, 16) + '…' : snippet;
                   return '<button type="button" class="btn-subtle" style="' + activeStyle + '" data-select-record="' + r.id + '">' +
@@ -1354,19 +2151,19 @@
           '<div class="panel-card" id="quickNoteCard">' +
             '<div class="panel-header">' +
               '<div>' +
-                '<div class="panel-title">' + (isPublishMode ? '写下想法 · 去 X 发帖' : '随手记（一条记录贯穿全流程）') + '</div>' +
-                '<div class="panel-desc">允许只留一句话，输入即自动保存。没有灵感可直接退出。</div>' +
+                '<div class="panel-title">' + (isPublishMode ? '写下想法 · 去 X 发帖' : '随手记') + '</div>' +
+                '<div class="panel-desc">一条记录贯穿全流程，输入即自动保存；原话会自动同步到下方「停下来的话」。</div>' +
               '</div>' +
               '<div style="display:flex; gap:8px; align-items:center;">' +
-                (rec ? '<span class="status-pill ' + (isPublished ? 'status-published' : 'status-draft') + '">' + (isPublished ? '已发 · 等反馈' : '草稿中') + '</span>' : '') +
+                (rec ? '<span class="status-text ' + (isPublished ? 'status-published' : 'status-draft') + '">' + (isPublished ? '已发 · 等反馈' : '草稿中') + '</span>' : '') +
                 '<button type="button" class="btn-subtle" id="btnNewRecord">另起一条</button>' +
-                (!isPublishMode ? '<button type="button" class="btn-subtle" id="btnCloseEditor">先退出</button>' : '') +
+                (!isPublishMode ? '<button type="button" class="btn-subtle" id="btnCloseEditor">先收起</button>' : '') +
               '</div>' +
             '</div>' +
 
             '<div class="form-group">' +
-              '<label class="form-label" for="inputQuote">保留原话（让我停下来的一句话）<span class="opt">选填</span></label>' +
-              '<textarea id="inputQuote" class="textarea-field" style="min-height:68px;" placeholder="贴一句卡兹克评论区或原帖里让你停下来的话…">' + escapeHtml(rec ? rec.quote : '') + '</textarea>' +
+              '<label class="form-label" for="inputQuote">保留原话（让我停下来的一句话）<span class="opt">自动收录至下方浮卡墙</span></label>' +
+              '<textarea id="inputQuote" class="textarea-field" style="min-height:72px;" placeholder="贴一句卡兹克评论区或原帖里让你停下来的话…">' + escapeHtml(rec ? rec.quote : '') + '</textarea>' +
             '</div>' +
 
             '<div class="form-group">' +
@@ -1382,14 +2179,14 @@
 
             '<div class="form-group">' +
               '<label class="form-label" for="inputDraft">我的亲身经历 / 想法草稿<span class="opt">与原话分开保留</span></label>' +
-              '<textarea id="inputDraft" class="textarea-field" style="min-height:110px;" placeholder="结合自己的真实经历，写下你想发到 X 的话…">' + escapeHtml(rec ? rec.draft : '') + '</textarea>' +
+              '<textarea id="inputDraft" class="textarea-field" style="min-height:112px;" placeholder="结合自己的真实经历，写下你想发到 X 的话…">' + escapeHtml(rec ? rec.draft : '') + '</textarea>' +
             '</div>' +
 
             '<div class="action-row">' +
-              '<button type="button" class="btn-outline-mint" id="btnCopyDraft">复制草稿</button>' +
-              '<button type="button" class="btn-outline-mint" id="btnGoXCompose">去 X 手动发帖</button>' +
+              '<button type="button" class="btn-outline-accent" id="btnCopyDraft">复制草稿</button>' +
+              '<button type="button" class="btn-outline-accent" id="btnGoXCompose">去 X 手动发帖</button>' +
             '</div>' +
-            '<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">提示：复制草稿或跳转 X 都不算已发布，需下方主动确认后才进入「等反馈」。</div>' +
+            '<div style="font-size:13px; color:var(--text-muted); margin-top:8px;">复制草稿或跳转 X 都不算已发布，需下方主动确认后才进入「等反馈」。</div>' +
 
             '<div class="divider"></div>' +
 
@@ -1400,10 +2197,10 @@
 
             '<div class="action-row">' +
               (!isPublished
-                ? '<button type="button" class="btn-mint" id="btnConfirmPublished">确认已发 · 进入等反馈</button>'
-                : '<button type="button" class="btn-mint" id="btnUpdatePostUrl">保存链接更正</button>' +
+                ? '<button type="button" class="btn-primary" id="btnConfirmPublished">确认已发 · 进入等反馈</button>'
+                : '<button type="button" class="btn-primary" id="btnUpdatePostUrl">保存链接更正</button>' +
                   '<button type="button" class="btn-subtle" id="btnRevertDraft">改回草稿状态</button>' +
-                  '<button type="button" class="btn-outline-mint" id="btnJumpFeedback">去记录反馈</button>'
+                  '<button type="button" class="btn-outline-accent" id="btnJumpFeedback">去记录反馈</button>'
               ) +
             '</div>' +
             recentHtml +
@@ -1418,7 +2215,7 @@
         const container = document.getElementById('workspaceArea');
         let html = '';
 
-        // 1. 重开时的「上次停在这里」轻提示卡（仅当存在真实停留数据时显示）
+        // 1. 重开时的「上次停在这里」轻提示卡
         if (showResumeBanner && state.lastNode) {
           const activeRec = getActiveRecord();
           const snippet = getFirstSentence(activeRec);
@@ -1431,7 +2228,7 @@
                   (snippet ? '<div class="resume-snippet">「' + escapeHtml(snippet) + '」</div>' : '<div class="resume-snippet" style="color:var(--text-sub);">点击右侧继续，或随时另起一条</div>') +
                 '</div>' +
                 '<div class="resume-actions">' +
-                  '<button type="button" class="btn-mint" id="btnResumeContinue">继续这条</button>' +
+                  '<button type="button" class="btn-primary" id="btnResumeContinue">继续这条</button>' +
                   '<button type="button" class="btn-ghost" id="btnResumeNew">另起一条</button>' +
                 '</div>' +
               '</div>';
@@ -1452,11 +2249,12 @@
                 ORIGINALS.why.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
               '</div>' +
               '<div class="action-row" style="margin-top:18px;">' +
-                '<button type="button" class="btn-mint" data-goto="observe">从「向外观察」开始</button>' +
-                '<button type="button" class="btn-outline-mint" data-goto="experiment">从「向内实验」开始</button>' +
+                '<button type="button" class="btn-primary" data-goto="observe">从「向外观察」开始</button>' +
+                '<button type="button" class="btn-ghost" data-goto="experiment">从「向内实验」开始</button>' +
               '</div>' +
             '</div>';
         } else if (currentNode === 'observe') {
+          const qCount = getQuoteRecords().length;
           html +=
             '<div class="panel-card">' +
               '<div class="panel-header">' +
@@ -1464,7 +2262,7 @@
                   '<div class="panel-title">第一件事：向外观察</div>' +
                   '<div class="panel-desc">看卡兹克和评论区，找一句让我停下来的话</div>' +
                 '</div>' +
-                '<button type="button" class="btn-mint" id="btnOpenKhazix">打开卡兹克主页 ↗</button>' +
+                '<button type="button" class="btn-outline-accent" id="btnOpenKhazix">打开卡兹克主页 ↗</button>' +
               '</div>' +
               '<div class="quote-box">' +
                 '<div class="quote-subtitle">第一件事：向外观察</div>' +
@@ -1472,8 +2270,9 @@
                 '<div class="quote-subtitle">研究重心</div>' +
                 ORIGINALS.focus.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
               '</div>' +
-              '<div class="action-row" style="margin-top:16px;">' +
-                '<button type="button" class="btn-mint" id="btnObserveJot">记下一句让我停下来的话</button>' +
+              '<div class="action-row" style="margin-top:18px;">' +
+                '<button type="button" class="btn-primary" id="btnObserveJot">记下一句让我停下来的话</button>' +
+                (qCount > 0 ? '<button type="button" class="btn-ghost tabular" id="btnScrollToWall">查看已记的 ' + qCount + ' 句话 ↓</button>' : '') +
               '</div>' +
             '</div>';
           if (editorVisible) {
@@ -1505,7 +2304,7 @@
                           '<div class="mini-record" data-open-record="' + r.id + '">' +
                             '<div class="mini-record-top">' +
                               '<span>' + formatTime(r.updatedAt) + '</span>' +
-                              '<span class="status-pill ' + (r.status === 'published' ? 'status-published' : 'status-draft') + '">' +
+                              '<span class="status-text ' + (r.status === 'published' ? 'status-published' : 'status-draft') + '">' +
                                 (r.status === 'published' ? '已发' : '草稿') +
                               '</span>' +
                             '</div>' +
@@ -1523,7 +2322,7 @@
                       '</button>' +
                       '<div class="question-body">' +
                         recordsHtml +
-                        '<button type="button" class="btn-mint" data-chat-again="' + idx + '">再聊一次</button>' +
+                        '<button type="button" class="btn-primary" data-chat-again="' + idx + '">再聊一次</button>' +
                       '</div>' +
                     '</div>'
                   );
@@ -1552,25 +2351,25 @@
               (publishedRecords.length === 0
                 ? '<div class="empty-hint">还没有已确认发布的帖子。发完贴并在「写下想法 · 去 X 发帖」里确认已发后，会出现在这里。</div>'
                 : publishedRecords.map(function (r) {
-                    let fbPill = '<span class="status-pill status-unfilled">未填写反馈</span>';
+                    let fbStatus = '<span class="status-text status-unfilled">未填写反馈</span>';
                     if (r.feedbackState === 'none') {
-                      fbPill = '<span class="status-pill status-none">暂时没人回应</span>';
+                      fbStatus = '<span class="status-text status-none">暂时没人回应</span>';
                     } else if (r.feedbackState === 'replied') {
-                      fbPill = '<span class="status-pill status-replied">已有交流记录</span>';
+                      fbStatus = '<span class="status-text status-replied">已有交流记录</span>';
                     }
                     return (
-                      '<div class="record-card">' +
+                      '<div class="record-item">' +
                         '<div class="record-meta-row">' +
                           '<span>' + escapeHtml(getRecordQuestionLabel(r)) + ' · 发布于 ' + formatTime(r.publishedAt || r.updatedAt) + '</span>' +
-                          fbPill +
+                          fbStatus +
                         '</div>' +
-                        (r.quote ? '<div class="record-quote">原话：' + escapeHtml(r.quote) + '</div>' : '') +
+                        (r.quote ? '<div class="record-quote">' + escapeHtml(r.quote) + '</div>' : '') +
                         (r.draft ? '<div class="record-draft">' + escapeHtml(r.draft) + '</div>' : '') +
                         (r.postUrl ? '<div style="margin-bottom:10px;"><a class="record-link" href="' + escapeHtml(r.postUrl) + '" target="_blank" rel="noopener noreferrer">查看本人帖子 ↗</a></div>' : '') +
                         '<textarea class="textarea-field" style="min-height:72px;" data-feedback-input="' + r.id + '" placeholder="有人追问了什么？后来又来聊了吗？">' + escapeHtml(r.feedbackText || '') + '</textarea>' +
                         '<div class="action-row">' +
                           '<button type="button" class="btn-subtle" data-mark-no-reply="' + r.id + '">填「暂时没人回应」</button>' +
-                          '<button type="button" class="btn-outline-mint" data-followup-record="' + r.id + '">顺着这个继续观察 / 追问</button>' +
+                          '<button type="button" class="btn-outline-accent" data-followup-record="' + r.id + '">顺着这个继续观察 / 追问</button>' +
                           '<button type="button" class="btn-subtle" data-edit-published="' + r.id + '">更正帖子/链接</button>' +
                         '</div>' +
                       '</div>'
@@ -1590,7 +2389,6 @@
          渲染「周日 · 三问复盘」面板
          ========================================================= */
       function renderReviewPanel() {
-        // 按问题分组
         const groups = {};
         PRESET_QUESTIONS.forEach(function (q) { groups[q] = []; });
         const customGroups = {};
@@ -1614,21 +2412,21 @@
           let fbLine = '';
           if (r.status === 'published') {
             if (r.feedbackState === 'unfilled') {
-              fbLine = '<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">后续交流：未填写反馈</div>';
+              fbLine = '<div style="font-size:13px; color:var(--text-muted); margin-top:6px;">后续交流：未填写反馈</div>';
             } else {
-              fbLine = '<div style="font-size:12px; color:#7dd3fc; margin-top:6px; white-space:pre-wrap;">后续交流：' + escapeHtml(r.feedbackText) + '</div>';
+              fbLine = '<div style="font-size:13px; color:var(--sage); margin-top:6px; white-space:pre-wrap;">后续交流：' + escapeHtml(r.feedbackText) + '</div>';
             }
           }
           return (
-            '<div class="record-card" style="margin-bottom:10px; padding:12px;">' +
+            '<div class="record-item" style="padding:12px 0;">' +
               '<div class="record-meta-row" style="margin-bottom:6px;">' +
                 '<span>' + formatTime(r.updatedAt) + '</span>' +
-                '<span class="status-pill ' + (r.status === 'published' ? 'status-published' : 'status-draft') + '">' +
-                  (r.status === 'published' ? '已发帖' : '草稿/观察') +
+                '<span class="status-text ' + (r.status === 'published' ? 'status-published' : 'status-draft') + '">' +
+                  (r.status === 'published' ? '已发帖' : '草稿 / 观察') +
                 '</span>' +
               '</div>' +
-              (r.quote ? '<div class="record-quote" style="margin-bottom:6px;">原话：' + escapeHtml(r.quote) + '</div>' : '') +
-              (r.draft ? '<div class="record-draft" style="margin-bottom:4px; font-size:13px;">' + escapeHtml(r.draft) + '</div>' : '') +
+              (r.quote ? '<div class="record-quote" style="margin-bottom:8px;">' + escapeHtml(r.quote) + '</div>' : '') +
+              (r.draft ? '<div class="record-draft" style="margin-bottom:4px;">' + escapeHtml(r.draft) + '</div>' : '') +
               fbLine +
             '</div>'
           );
@@ -1684,11 +2482,11 @@
               );
             }).join('') +
             '<div class="divider"></div>' +
-            '<div style="font-size:16px; font-weight:700; margin-bottom:4px;">这一周留下的原话、已发帖子与后续交流</div>' +
-            '<div style="font-size:12px; color:var(--text-sub); margin-bottom:8px;">按问题自动归在一起</div>' +
+            '<div class="panel-title" style="font-size:16px; margin-bottom:4px;">这一周留下的原话、已发帖子与后续交流</div>' +
+            '<div style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">按问题自动归在一起</div>' +
             groupedHtml +
             '<div class="divider"></div>' +
-            '<div style="font-size:15px; font-weight:700; margin-bottom:8px;">一周攒下来的「哪里不顺手？」</div>' +
+            '<div class="panel-title" style="font-size:16px; margin-bottom:10px;">一周攒下来的「哪里不顺手？」</div>' +
             '<div style="display:flex; flex-direction:column; gap:6px;">' + frictionSummaryHtml + '</div>' +
           '</div>'
         );
@@ -1698,7 +2496,6 @@
          事件绑定（工作区）
          ========================================================= */
       function bindWorkspaceEvents() {
-        // 重开恢复按钮
         const btnContinue = document.getElementById('btnResumeContinue');
         if (btnContinue) {
           btnContinue.addEventListener('click', function () {
@@ -1723,7 +2520,6 @@
           });
         }
 
-        // 快捷跳转按钮
         document.querySelectorAll('[data-goto]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const target = btn.getAttribute('data-goto');
@@ -1731,7 +2527,6 @@
           });
         });
 
-        // 向外观察：打开卡兹克主页
         const btnOpenKhazix = document.getElementById('btnOpenKhazix');
         if (btnOpenKhazix) {
           btnOpenKhazix.addEventListener('click', function () {
@@ -1739,7 +2534,6 @@
           });
         }
 
-        // 向外观察：展开随手记
         const btnObserveJot = document.getElementById('btnObserveJot');
         if (btnObserveJot) {
           btnObserveJot.addEventListener('click', function () {
@@ -1750,7 +2544,14 @@
           });
         }
 
-        // 向内实验：展开/收起八个问题
+        const btnScrollToWall = document.getElementById('btnScrollToWall');
+        if (btnScrollToWall) {
+          btnScrollToWall.addEventListener('click', function () {
+            const sec = document.getElementById('quotesSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
         document.querySelectorAll('[data-toggle-q]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const idx = Number(btn.getAttribute('data-toggle-q'));
@@ -1759,7 +2560,6 @@
           });
         });
 
-        // 向内实验：再聊一次
         document.querySelectorAll('[data-chat-again]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const idx = Number(btn.getAttribute('data-chat-again'));
@@ -1776,7 +2576,6 @@
           });
         });
 
-        // 向内实验：点击历史小记录打开编辑
         document.querySelectorAll('[data-open-record]').forEach(function (el) {
           el.addEventListener('click', function () {
             const id = el.getAttribute('data-open-record');
@@ -1784,13 +2583,12 @@
             editorVisible = true;
             saveState();
             renderWorkspace();
+            renderQuotesSection();
           });
         });
 
-        // 随手记内部事件
         bindQuickNoteEvents();
 
-        // 反馈区事件
         document.querySelectorAll('[data-feedback-input]').forEach(function (ta) {
           ta.addEventListener('input', function () {
             const id = ta.getAttribute('data-feedback-input');
@@ -1844,6 +2642,7 @@
             saveState();
             updateFlowNodes();
             renderWorkspace();
+            renderQuotesSection();
             showToast('已顺着上次反馈另起一条记录');
           });
         });
@@ -1858,10 +2657,10 @@
             saveState();
             updateFlowNodes();
             renderWorkspace();
+            renderQuotesSection();
           });
         });
 
-        // 周日三问复盘自动保存
         document.querySelectorAll('[data-review-idx]').forEach(function (ta) {
           ta.addEventListener('input', function () {
             const idx = Number(ta.getAttribute('data-review-idx'));
@@ -1880,23 +2679,26 @@
         const inputDraft = document.getElementById('inputDraft');
         const inputPostUrl = document.getElementById('inputPostUrl');
 
-        function syncField(updater) {
+        function syncField(updater, refreshWall) {
           const rec = ensureActiveRecord();
           updater(rec);
           rec.updatedAt = Date.now();
           state.lastNode = currentNode;
           saveState();
           updateFlowNodes();
+          if (refreshWall) {
+            renderQuotesSection();
+          }
         }
 
         if (inputQuote) {
           inputQuote.addEventListener('input', function () {
-            syncField(function (r) { r.quote = inputQuote.value; });
+            syncField(function (r) { r.quote = inputQuote.value; }, true);
           });
         }
         if (inputSourceUrl) {
           inputSourceUrl.addEventListener('input', function () {
-            syncField(function (r) { r.sourceUrl = inputSourceUrl.value; });
+            syncField(function (r) { r.sourceUrl = inputSourceUrl.value; }, true);
           });
         }
         if (selectQuestion) {
@@ -1904,35 +2706,34 @@
             const val = selectQuestion.value;
             if (val === 'none') {
               inputCustomQuestion.style.display = 'none';
-              syncField(function (r) { r.questionType = 'none'; r.questionValue = ''; });
+              syncField(function (r) { r.questionType = 'none'; r.questionValue = ''; }, true);
             } else if (val === 'custom') {
               inputCustomQuestion.style.display = 'block';
               inputCustomQuestion.focus();
-              syncField(function (r) { r.questionType = 'custom'; r.questionValue = inputCustomQuestion.value; });
+              syncField(function (r) { r.questionType = 'custom'; r.questionValue = inputCustomQuestion.value; }, true);
             } else if (val.indexOf('preset_') === 0) {
               inputCustomQuestion.style.display = 'none';
               const idx = Number(val.replace('preset_', ''));
-              syncField(function (r) { r.questionType = 'preset'; r.questionValue = PRESET_QUESTIONS[idx] || ''; });
+              syncField(function (r) { r.questionType = 'preset'; r.questionValue = PRESET_QUESTIONS[idx] || ''; }, true);
             }
           });
         }
         if (inputCustomQuestion) {
           inputCustomQuestion.addEventListener('input', function () {
-            syncField(function (r) { r.questionType = 'custom'; r.questionValue = inputCustomQuestion.value; });
+            syncField(function (r) { r.questionType = 'custom'; r.questionValue = inputCustomQuestion.value; }, true);
           });
         }
         if (inputDraft) {
           inputDraft.addEventListener('input', function () {
-            syncField(function (r) { r.draft = inputDraft.value; });
+            syncField(function (r) { r.draft = inputDraft.value; }, true);
           });
         }
         if (inputPostUrl) {
           inputPostUrl.addEventListener('input', function () {
-            syncField(function (r) { r.postUrl = inputPostUrl.value; });
+            syncField(function (r) { r.postUrl = inputPostUrl.value; }, false);
           });
         }
 
-        // 复制草稿（不算发布）
         const btnCopyDraft = document.getElementById('btnCopyDraft');
         if (btnCopyDraft) {
           btnCopyDraft.addEventListener('click', function () {
@@ -1941,7 +2742,6 @@
           });
         }
 
-        // 去 X 手动发帖（不算发布）
         const btnGoXCompose = document.getElementById('btnGoXCompose');
         if (btnGoXCompose) {
           btnGoXCompose.addEventListener('click', function () {
@@ -1950,7 +2750,6 @@
           });
         }
 
-        // 确认已发
         const btnConfirmPublished = document.getElementById('btnConfirmPublished');
         if (btnConfirmPublished) {
           btnConfirmPublished.addEventListener('click', function () {
@@ -1965,20 +2764,19 @@
             state.lastNode = 'publish';
             saveState();
             renderWorkspace();
+            renderQuotesSection();
             showToast('已确认发布，进入「等反馈」');
           });
         }
 
-        // 保存链接更正
         const btnUpdatePostUrl = document.getElementById('btnUpdatePostUrl');
         if (btnUpdatePostUrl) {
           btnUpdatePostUrl.addEventListener('click', function () {
-            syncField(function (r) { r.postUrl = inputPostUrl ? inputPostUrl.value : ''; });
+            syncField(function (r) { r.postUrl = inputPostUrl ? inputPostUrl.value : ''; }, false);
             showToast('已保存链接更正');
           });
         }
 
-        // 改回草稿
         const btnRevertDraft = document.getElementById('btnRevertDraft');
         if (btnRevertDraft) {
           btnRevertDraft.addEventListener('click', function () {
@@ -1988,11 +2786,11 @@
             rec.updatedAt = Date.now();
             saveState();
             renderWorkspace();
+            renderQuotesSection();
             showToast('已更正回草稿状态');
           });
         }
 
-        // 跳转去记录反馈
         const btnJumpFeedback = document.getElementById('btnJumpFeedback');
         if (btnJumpFeedback) {
           btnJumpFeedback.addEventListener('click', function () {
@@ -2000,28 +2798,27 @@
           });
         }
 
-        // 另起一条
         const btnNewRecord = document.getElementById('btnNewRecord');
         if (btnNewRecord) {
           btnNewRecord.addEventListener('click', function () {
             if (state.activeRecordId) cleanupEmptyDraftIfNeeded(state.activeRecordId);
             startNewRecord();
             renderWorkspace();
+            renderQuotesSection();
             showToast('已另起一条新记录');
           });
         }
 
-        // 先退出随手记
         const btnCloseEditor = document.getElementById('btnCloseEditor');
         if (btnCloseEditor) {
           btnCloseEditor.addEventListener('click', function () {
             if (state.activeRecordId) cleanupEmptyDraftIfNeeded(state.activeRecordId);
             editorVisible = false;
             renderWorkspace();
+            renderQuotesSection();
           });
         }
 
-        // 切换已有记录
         document.querySelectorAll('[data-select-record]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const prevId = state.activeRecordId;
@@ -2030,6 +2827,7 @@
             state.activeRecordId = nextId;
             saveState();
             renderWorkspace();
+            renderQuotesSection();
           });
         });
       }
@@ -2049,7 +2847,6 @@
           window.open(KHAZIX_URL, '_blank', 'noopener,noreferrer');
         }
 
-        // 手机端平滑滚动到工作区
         if (window.innerWidth <= 900) {
           const ws = document.getElementById('workspaceArea');
           if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2063,7 +2860,7 @@
         const list = document.getElementById('frictionList');
         if (!list) return;
         if (state.frictions.length === 0) {
-          list.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">暂时还没有记录。</div>';
+          list.innerHTML = '<div style="font-size:13px; color:var(--text-muted); padding:6px 0;">暂时还没有记录。</div>';
           return;
         }
         list.innerHTML = state.frictions.map(function (f) {
@@ -2079,7 +2876,6 @@
         renderOriginalsModal();
         renderFrictions();
 
-        // 若有真实保存过的停留节点，恢复并展示「上次停在这里」提示卡
         if (state.lastNode && NODE_LABELS[state.lastNode]) {
           currentNode = state.lastNode;
           showResumeBanner = true;
@@ -2090,12 +2886,61 @@
 
         updateFlowNodes();
         renderWorkspace();
+        renderQuotesSection();
+
+        // 顶部快捷跳转到「停下来的话」
+        document.getElementById('btnJumpQuotes').addEventListener('click', function () {
+          const sec = document.getElementById('quotesSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // 浮卡墙 / 时间线切换
+        document.querySelectorAll('[data-quote-view]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            const mode = tab.getAttribute('data-quote-view');
+            if (mode !== 'cards' && mode !== 'timeline') return;
+            state.quoteViewMode = mode;
+            pendingDeleteQuoteId = null;
+            saveState();
+            renderQuotesSection();
+          });
+        });
+
+        // 浮卡墙随手收录
+        const wallQuoteInput = document.getElementById('wallQuoteInput');
+        const wallQuoteUrl = document.getElementById('wallQuoteUrl');
+        function addWallQuote() {
+          const text = wallQuoteInput.value.trim();
+          if (!text) {
+            showToast('先贴一句让你停下来的话吧');
+            wallQuoteInput.focus();
+            return;
+          }
+          const rec = createRecordObj({
+            quote: text,
+            sourceUrl: wallQuoteUrl.value.trim()
+          });
+          state.records.unshift(rec);
+          wallQuoteInput.value = '';
+          wallQuoteUrl.value = '';
+          pendingDeleteQuoteId = null;
+          saveState();
+          renderWorkspace();
+          renderQuotesSection();
+          showToast('已收入「停下来的话」');
+        }
+        document.getElementById('btnWallQuoteAdd').addEventListener('click', addWallQuote);
+        wallQuoteInput.addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+            e.preventDefault();
+            addWallQuote();
+          }
+        });
 
         // 绑定流程图节点点击
         document.querySelectorAll('.flow-node').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const nodeKey = btn.getAttribute('data-node');
-            // 点击「向外观察」直接新标签打开卡兹克主页，同时原页面保留位置并展开面板
             selectNode(nodeKey, nodeKey === 'observe');
           });
         });
@@ -2183,6 +3028,7 @@
               renderFrictions();
               updateFlowNodes();
               renderWorkspace();
+              renderQuotesSection();
               document.getElementById('backupMsg').textContent = '已成功恢复本地数据。';
               showToast('备份已恢复');
             } catch (err) {
