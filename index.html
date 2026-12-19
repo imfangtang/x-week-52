@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X 一周创作实验 ｜ 2026.12.21 — 12.27</title>
+  <style>
+    /* =========================================================
+       视觉设计 Token：深蓝底色、细蓝连线、克制的薄荷绿引导
+       ========================================================= */
+    :root {
+      --bg-deep: #081226;
+      --bg-mid: #0f1d38;
+      --card-bg: rgba(16, 32, 61, 0.86);
+      --card-bg-hover: rgba(22, 43, 82, 0.94);
+      --card-border: rgba(96, 165, 250, 0.22);
+      --card-border-strong: rgba(147, 197, 253, 0.5);
+      --line-blue: rgba(96, 165, 250, 0.48);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --mint: #3ef0b4;
+      --mint-dim: rgba(62, 240, 180, 0.14);
+      --mint-border: rgba(62, 240, 180, 0.45);
+      --amber: #fbbf24;
+      --amber-dim: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-dim: rgba(248, 113, 113, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 12px 32px rgba(3, 8, 20, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 0%, #12254a 0%, var(--bg-mid) 35%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 顶部极简导航栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(8, 18, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(96, 165, 250, 0.14);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+    }
+
+    .local-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(100, 116, 139, 0.28);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      font-size: 13px;
+      font-weight: 500;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      background: rgba(16, 32, 61, 0.55);
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--card-border-strong);
+      color: #ffffff;
+      background: rgba(24, 48, 92, 0.8);
+    }
+
+    /* 薄荷绿：仅用于当下可做的行动按钮 */
+    .btn-mint {
+      font-size: 13px;
+      font-weight: 700;
+      color: #052219;
+      background: var(--mint);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-mint:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(62, 240, 180, 0.28);
+    }
+
+    .btn-mint:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline-mint {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mint);
+      background: var(--mint-dim);
+      border: 1px solid var(--mint-border);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline-mint:hover {
+      background: rgba(62, 240, 180, 0.22);
+    }
+
+    .btn-subtle {
+      font-size: 12px;
+      color: var(--text-sub);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 29, 56, 0.6);
+      transition: all 0.16s ease;
+    }
+
+    .btn-subtle:hover {
+      color: var(--text-main);
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+
+    /* 存储异常警告条 */
+    .storage-alert {
+      display: none;
+      background: var(--danger-dim);
+      border-bottom: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      font-size: 13px;
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    .storage-alert.show {
+      display: block;
+    }
+
+    /* 主布局：桌面双栏，首屏完整流程图一眼可见 */
+    .app-layout {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 84px;
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* =========================================================
+       左侧：可操作主流程图
+       ========================================================= */
+    .flow-column {
+      position: sticky;
+      top: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flow-canvas {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flow-node {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+
+    .flow-node:hover {
+      background: var(--card-bg-hover);
+      border-color: var(--card-border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* 当前选中的节点 */
+    .flow-node.is-active {
+      border-color: var(--mint);
+      box-shadow: 0 0 0 1px rgba(62, 240, 180, 0.35), 0 10px 28px rgba(6, 20, 42, 0.6);
+      background: rgba(18, 40, 74, 0.96);
+    }
+
+    /* 上次停在这里的柔和描边与标签 */
+    .flow-node.is-last-stopped {
+      border-color: rgba(147, 197, 253, 0.78);
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.22), var(--shadow-soft);
+    }
+
+    .flow-node.is-active.is-last-stopped {
+      border-color: var(--mint);
+      box-shadow: 0 0 0 2px rgba(62, 240, 180, 0.28), var(--shadow-soft);
+    }
+
+    .stop-tag {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #dbeafe;
+      background: #1d3a6e;
+      border: 1px solid rgba(147, 197, 253, 0.55);
+      padding: 1px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .node-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .node-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .node-hint {
+      margin-top: 5px;
+      font-size: 11px;
+      color: #7dd3fc;
+      opacity: 0.85;
+    }
+
+    /* 左右并行分支 */
+    .flow-branch-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .flow-branch-row .flow-node {
+      max-width: none;
+      padding: 14px 12px;
+    }
+
+    /* SVG 细蓝连线容器 */
+    .flow-svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .flow-svg-branch {
+      height: 36px;
+    }
+
+    .flow-svg-v {
+      height: 26px;
+    }
+
+    .flow-line {
+      fill: none;
+      stroke: var(--line-blue);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    .flow-arrow {
+      fill: var(--line-blue);
+    }
+
+    /* =========================================================
+       右侧：工作区与随手记面板
+       ========================================================= */
+    .workspace-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* 重开时的「上次停在这里」轻提示卡 */
+    .resume-card {
+      background: rgba(16, 36, 70, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .resume-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .resume-label {
+      font-size: 12px;
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .resume-snippet {
+      font-size: 14px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .resume-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 通用面板卡片 */
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* 原话引用块 */
+    .quote-box {
+      background: rgba(8, 18, 38, 0.55);
+      border-left: 3px solid rgba(96, 165, 250, 0.6);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.75;
+    }
+
+    .quote-box p + p {
+      margin-top: 8px;
+    }
+
+    .quote-subtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin: 14px 0 6px;
+    }
+
+    .quote-subtitle:first-child {
+      margin-top: 0;
+    }
+
+    /* 八个问题列表 */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .question-item {
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: var(--radius-md);
+      background: rgba(10, 22, 46, 0.65);
+      overflow: hidden;
+      transition: border-color 0.18s ease;
+    }
+
+    .question-item.is-open {
+      border-color: rgba(147, 197, 253, 0.48);
+    }
+
+    .question-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      text-align: left;
+    }
+
+    .question-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .question-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .question-body {
+      display: none;
+      padding: 0 15px 15px;
+      border-top: 1px solid rgba(96, 165, 250, 0.12);
+    }
+
+    .question-item.is-open .question-body {
+      display: block;
+    }
+
+    .mini-record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .mini-record {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 32, 61, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.15);
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .mini-record:hover {
+      border-color: rgba(147, 197, 253, 0.45);
+    }
+
+    .mini-record-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 表单与随手记 */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .form-label span.opt {
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .input-field, .textarea-field, .select-field {
+      width: 100%;
+      background: rgba(8, 18, 38, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .input-field:focus, .textarea-field:focus, .select-field:focus {
+      border-color: var(--mint);
+    }
+
+    .textarea-field {
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.6;
+    }
+
+    .select-field option {
+      background: #0f1d38;
+      color: #f8fafc;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .status-draft {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .status-published {
+      background: var(--mint-dim);
+      color: var(--mint);
+    }
+
+    .status-unfilled {
+      background: rgba(100, 116, 139, 0.2);
+      color: #94a3b8;
+    }
+
+    .status-none {
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    .status-replied {
+      background: var(--mint-dim);
+      color: var(--mint);
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(96, 165, 250, 0.14);
+      margin: 18px 0;
+    }
+
+    /* 反馈卡片 & 复盘分组 */
+    .record-card {
+      background: rgba(9, 20, 42, 0.66);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .record-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .record-quote {
+      font-size: 13px;
+      color: #cbd5e1;
+      padding: 8px 10px;
+      background: rgba(16, 32, 61, 0.65);
+      border-left: 2px solid rgba(96, 165, 250, 0.45);
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+
+    .record-draft {
+      font-size: 14px;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .record-link {
+      font-size: 12px;
+      color: #7dd3fc;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .record-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 16px 0;
+      text-align: center;
+    }
+
+    .review-group {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(96, 165, 250, 0.14);
+    }
+
+    .review-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 10px;
+    }
+
+    /* 角落「哪里不顺手？」入口 */
+    .friction-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(16, 32, 61, 0.94);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 9px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: all 0.18s ease;
+    }
+
+    .friction-fab:hover {
+      border-color: var(--mint);
+      color: #ffffff;
+    }
+
+    .friction-popover {
+      position: fixed;
+      right: 20px;
+      bottom: 68px;
+      z-index: 55;
+      width: min(360px, calc(100vw - 32px));
+      background: #0d1c38;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    .friction-popover.open {
+      display: block;
+    }
+
+    .friction-list {
+      max-height: 160px;
+      overflow-y: auto;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .friction-item {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(8, 18, 38, 0.7);
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 弹窗（本周原话 / 备份） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(4, 10, 24, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(680px, 100%);
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #0d1c38;
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* 轻量 Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background: #132a52;
+      color: #f8fafc;
+      border: 1px solid rgba(62, 240, 180, 0.45);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================
+       手机端响应式：保留左右并行分支关系，下方展开细节
+       ========================================================= */
+    @media (max-width: 900px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .app-layout {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 88px;
+        gap: 20px;
+      }
+
+      .flow-column {
+        position: static;
+      }
+
+      .flow-branch-row {
+        gap: 10px;
+      }
+
+      .flow-branch-row .flow-node {
+        padding: 12px 8px;
+      }
+
+      .node-title {
+        font-size: 14px;
+      }
+
+      .node-sub {
+        font-size: 11px;
+      }
+
+      .panel-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 存储失败警告条 -->
+  <div id="storageAlert" class="storage-alert" role="alert">
+    本地存储写入失败：当前浏览器可能处于隐私模式或空间已满。请及时点击右上角「导出/导入备份」保存记录。
+  </div>
+
+  <!-- 顶部极简导航 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-title">X 一周创作实验　12.21 — 12.27</div>
+      <span class="local-badge">仅当前浏览器本地保存</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-ghost" id="btnOpenOriginals">本周原话</button>
+      <button type="button" class="btn-ghost" id="btnOpenBackup">导出/导入备份</button>
+    </div>
+  </header>
+
+  <!-- 主容器 -->
+  <main class="app-layout">
+    <!-- 左侧：可操作的主流程图 -->
+    <section class="flow-column" aria-label="主流程图">
+      <div class="flow-canvas">
+        <!-- 顶部起点 -->
+        <button type="button" class="flow-node" data-node="why" id="node-why">
+          <div class="node-title">观众愿意接着聊什么？</div>
+          <div class="node-sub">点击查看「为什么要做这件事」原话</div>
+        </button>
+
+        <!-- 分叉连线 SVG -->
+        <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flow-line" d="M 200 0 C 200 18, 98 14, 98 34" />
+          <path class="flow-line" d="M 200 0 C 200 18, 302 14, 302 34" />
+          <polygon class="flow-arrow" points="98,36 94,29 102,29" />
+          <polygon class="flow-arrow" points="302,36 298,29 306,29" />
+        </svg>
+
+        <!-- 左右并行分支 -->
+        <div class="flow-branch-row">
+          <button type="button" class="flow-node" data-node="observe" id="node-observe">
+            <div class="node-title">向外观察</div>
+            <div class="node-sub">看卡兹克和评论区<br />找一句让我停下来的话</div>
+          </button>
+
+          <button type="button" class="flow-node" data-node="experiment" id="node-experiment">
+            <div class="node-title">向内实验</div>
+            <div class="node-sub">翻我的八个问题<br />今天我有什么新发现？</div>
+          </button>
+        </div>
+
+        <!-- 汇合连线 SVG -->
+        <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flow-line" d="M 98 0 C 98 20, 200 16, 200 34" />
+          <path class="flow-line" d="M 302 0 C 302 20, 200 16, 200 34" />
+          <polygon class="flow-arrow" points="200,36 196,29 204,29" />
+        </svg>
+
+        <!-- 汇合节点 -->
+        <button type="button" class="flow-node" data-node="respond" id="node-respond">
+          <div class="node-title">我有什么亲身经历可以回应？</div>
+          <div class="node-sub">把看到的原话与自己的经历连起来</div>
+        </button>
+
+        <!-- 垂直连线 -->
+        <svg class="flow-svg flow-svg-v" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+          <line class="flow-line" x1="200" y1="0" x2="200" y2="24" />
+          <polygon class="flow-arrow" points="200,26 196,19 204,19" />
+        </svg>
+
+        <!-- 发帖节点 -->
+        <button type="button" class="flow-node" data-node="publish" id="node-publish">
+          <div class="node-title">写下想法 · 去 X 发帖</div>
+          <div class="node-sub">复制草稿、手动发帖、确认已发</div>
+        </button>
+
+        <!-- 垂直连线 -->
+        <svg class="flow-svg flow-svg-v" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+          <line class="flow-line" x1="200" y1="0" x2="200" y2="24" />
+          <polygon class="flow-arrow" points="200,26 196,19 204,19" />
+        </svg>
+
+        <!-- 反馈节点 -->
+        <button type="button" class="flow-node" data-node="feedback" id="node-feedback">
+          <div class="node-title">回来看，谁又接着聊了？</div>
+          <div class="node-sub">隔日补反馈，记录追问与交流</div>
+          <div class="node-hint">反馈可引出下一次观察或追问</div>
+        </button>
+
+        <!-- 垂直连线 -->
+        <svg class="flow-svg flow-svg-v" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+          <line class="flow-line" x1="200" y1="0" x2="200" y2="24" />
+          <polygon class="flow-arrow" points="200,26 196,19 204,19" />
+        </svg>
+
+        <!-- 周日复盘节点 -->
+        <button type="button" class="flow-node" data-node="review" id="node-review">
+          <div class="node-title">周日 · 三问复盘</div>
+          <div class="node-sub">按问题回看一周记录，回答三个问题</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 右侧：工作区与共享随手记 -->
+    <section class="workspace-column" id="workspaceArea" aria-live="polite">
+      <!-- 动态渲染：上次停在这里卡片 + 当前节点面板 + 共享随手记 -->
+    </section>
+  </main>
+
+  <!-- 角落「哪里不顺手？」入口 -->
+  <button type="button" class="friction-fab" id="btnFrictionToggle">哪里不顺手？</button>
+  <div class="friction-popover" id="frictionPopover" role="dialog" aria-label="记录哪里不顺手">
+    <div class="modal-header" style="margin-bottom: 10px;">
+      <div style="font-size: 14px; font-weight: 700;">哪里不顺手？</div>
+      <button type="button" class="btn-subtle" id="btnFrictionClose">关闭</button>
+    </div>
+    <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 10px;">
+      先积累具体不便，周末一起看，再决定哪些值得做插件。
+    </p>
+    <div style="display: flex; gap: 8px;">
+      <input type="text" id="frictionInput" class="input-field" placeholder="写一句话..." style="padding: 8px 10px; font-size: 13px;" />
+      <button type="button" class="btn-mint" id="btnFrictionSave" style="padding: 8px 12px; flex-shrink: 0;">记下</button>
+    </div>
+    <div id="frictionList" class="friction-list"></div>
+  </div>
+
+  <!-- 弹窗：本周完整原话 -->
+  <div class="modal-backdrop" id="modalOriginals" role="dialog" aria-modal="true" aria-label="本周执行标准原话">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">本周原话（2026.12.21 — 12.27）</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalOriginals">关闭</button>
+      </div>
+      <div class="quote-box" id="originalsContent"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗：导出与导入备份 -->
+  <div class="modal-backdrop" id="modalBackup" role="dialog" aria-modal="true" aria-label="导出与导入备份">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <div class="modal-title">本地数据备份与恢复</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalBackup">关闭</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 16px;">
+        所有记录、草稿、最后停留位置和周日复盘仅保存在当前浏览器本地，跨日和周末不会自动清空。建议定期导出 JSON 备份。
+      </p>
+      <div class="action-row" style="margin-bottom: 18px;">
+        <button type="button" class="btn-mint" id="btnExportJson">导出 JSON 备份</button>
+        <label class="btn-ghost" style="cursor: pointer;">
+          从 JSON 恢复备份
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display: none;" />
+        </label>
+      </div>
+      <div id="backupMsg" style="font-size: 13px; color: var(--mint);"></div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         常量与完整执行原话（一字不差保留）
+         ========================================================= */
+      const STORAGE_KEY = 'x_week_experiment_2026_12_21_v1';
+      const KHAZIX_URL = 'https://x.com/Khazix0918';
+      const X_COMPOSE_URL = 'https://x.com/compose/post';
+
+      const PRESET_QUESTIONS = [
+        '怎么涨到第一个1000粉？',
+        '认证粉丝到底有没有价值？',
+        '为什么有1800个粉丝，发帖却只有几十个曝光？',
+        'AI能不能帮普通人提高创作效率？',
+        '哪些插件真的好用？',
+        'X上获得第一笔收入需要多久？',
+        '第一笔商单是怎么来的？',
+        '普通人能不能在X上做到每周500美元？'
+      ];
+
+      const REVIEW_QUESTIONS = [
+        '1. 我有没有比一周前更了解观众喜欢看什么？',
+        '2. 我有没有发现一些以前自己想不到的选题，并且实际发出去验证过？',
+        '3. 有没有陌生人因为我发表的某个观点、分享的某个经验，开始持续与我交流？'
+      ];
+
+      const NODE_LABELS = {
+        why: '观众愿意接着聊什么？',
+        observe: '向外观察',
+        experiment: '向内实验',
+        respond: '我有什么亲身经历可以回应？',
+        publish: '写下想法 · 去 X 发帖',
+        feedback: '回来看，谁又接着聊了？',
+        review: '周日 · 三问复盘'
+      };
+
+      const ORIGINALS = {
+        why: [
+          '我自己觉得很好的内容，观众并不喜欢看，还不如AI直接帮我仿写的那种蓝V、带Tag标签的内容流量高。',
+          '这个现实值得尊重。',
+          '我们不能因为自己觉得某些内容有价值，就理所当然地认为观众应该喜欢。',
+          '当你同时关注几十个优秀博主时，很容易产生一种错觉。',
+          '今天觉得这个人的选题不错，明天觉得那个人的表达很好，后天又觉得另一个人的排版值得学习。',
+          '最后自己什么都尝试了一点，却很难判断究竟是什么起作用。'
+        ],
+        focus: [
+          '研究卡兹克本人占30%，研究他的观众占70%。',
+          '这个比例只是强调重心，无需计时。',
+          '因为卡兹克已经具备跨平台积累的影响力、个人品牌和读者信任。他今天发一条内容获得大量曝光，同样的内容换成你来发，效果可能完全不同。',
+          '但他的读者提出的问题、表达的需求、遇到的困难，可能恰好是你可以解决的。',
+          '我会特别关注评论区里的三类人',
+          '第一类：提出真实问题的人',
+          '第二类：提出不同意见的人',
+          '第三类：评论本身就很有吸引力的人'
+        ],
+        observe: [
+          '这一周，就泡在卡兹克的内容和评论区里。',
+          '翻他的历史帖子，看他的热门内容，也看他的普通内容。',
+          '看大家怎么评论，怎么表达，怎么争论。',
+          '遇到自己有真实想法的，就参与讨论。'
+        ],
+        experimentIntro: [
+          '继续反复聊你自己的这些真实问题。',
+          '就是你截图里的这八个问题。'
+        ],
+        experimentOutro: [
+          '我尤其赞同你说的反复聊。',
+          '一个问题完全可以聊十次、二十次。',
+          '你每次有了新的发现、新的数据、新的困惑、新的实验结果，都可以继续聊。'
+        ]
+      };
+
+      /* =========================================================
+         应用状态（初始完全为空，严禁编造任何数据）
+         ========================================================= */
+      function createEmptyState() {
+        return {
+          records: [],         // 每条记录：{ id, createdAt, updatedAt, quote, sourceUrl, questionType, questionValue, draft, status: 'draft'|'published', postUrl, publishedAt, feedbackState: 'unfilled'|'none'|'replied', feedbackText, feedbackUpdatedAt }
+          activeRecordId: null,
+          lastNode: null,      // 持久化记录的上次停留节点
+          reviewAnswers: ['', '', ''],
+          frictions: []        // [{ id, text, createdAt }]
+        };
+      }
+
+      let state = createEmptyState();
+      let currentNode = 'observe'; // 当前界面正在查看的节点
+      let openedQuestionIdx = null; // 向内实验里当前展开的问题索引
+      let showResumeBanner = false; // 仅在重开且有真实数据时显示
+      let editorVisible = false;    // 控制随手记展开状态
+
+      /* =========================================================
+         本地持久化（带 try/catch 容错）
+         ========================================================= */
+      function showStorageError() {
+        const el = document.getElementById('storageAlert');
+        if (el) el.classList.add('show');
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(createEmptyState(), parsed);
+            if (!Array.isArray(state.records)) state.records = [];
+            if (!Array.isArray(state.reviewAnswers) || state.reviewAnswers.length !== 3) {
+              state.reviewAnswers = ['', '', ''];
+            }
+            if (!Array.isArray(state.frictions)) state.frictions = [];
+          }
+        } catch (err) {
+          showStorageError();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showStorageError();
+        }
+      }
+
+      /* =========================================================
+         工具函数
+         ========================================================= */
+      function uid() {
+        return 'rec_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatTime(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const h = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return m + '-' + day + ' ' + h + ':' + min;
+      }
+
+      function getFirstSentence(rec) {
+        if (!rec) return '';
+        const text = (rec.draft && rec.draft.trim()) || (rec.quote && rec.quote.trim()) || '';
+        if (!text) return '';
+        const firstLine = text.split(/\n/)[0].trim();
+        return firstLine.length > 48 ? firstLine.slice(0, 48) + '…' : firstLine;
+      }
+
+      function getRecordQuestionLabel(rec) {
+        if (!rec || !rec.questionValue || !rec.questionValue.trim()) return '未关联问题';
+        return rec.questionValue.trim();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyTextSafe(text) {
+        if (!text || !text.trim()) {
+          showToast('草稿还是空的，先写一句话吧');
+          return false;
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast('已复制草稿（未标记为已发布）');
+            return true;
+          }
+        } catch (e) {
+          // fallback ignored
+        }
+        showToast('复制失败，请手动选中复制');
+        return false;
+      }
+
+      /* =========================================================
+         记录操作逻辑
+         ========================================================= */
+      function getActiveRecord() {
+        if (!state.activeRecordId) return null;
+        return state.records.find(function (r) { return r.id === state.activeRecordId; }) || null;
+      }
+
+      function ensureActiveRecord(defaults) {
+        let rec = getActiveRecord();
+        if (!rec) {
+          const now = Date.now();
+          rec = {
+            id: uid(),
+            createdAt: now,
+            updatedAt: now,
+            quote: (defaults && defaults.quote) || '',
+            sourceUrl: (defaults && defaults.sourceUrl) || '',
+            questionType: (defaults && defaults.questionType) || 'none',
+            questionValue: (defaults && defaults.questionValue) || '',
+            draft: (defaults && defaults.draft) || '',
+            status: 'draft',
+            postUrl: '',
+            publishedAt: null,
+            feedbackState: 'unfilled',
+            feedbackText: '',
+            feedbackUpdatedAt: null
+          };
+          state.records.unshift(rec);
+          state.activeRecordId = rec.id;
+          saveState();
+        }
+        return rec;
+      }
+
+      function startNewRecord(defaults) {
+        state.activeRecordId = null;
+        const rec = ensureActiveRecord(defaults);
+        editorVisible = true;
+        saveState();
+        return rec;
+      }
+
+      function cleanupEmptyDraftIfNeeded(recId) {
+        const idx = state.records.findIndex(function (r) { return r.id === recId; });
+        if (idx === -1) return;
+        const r = state.records[idx];
+        const isEmpty = !r.quote.trim() && !r.draft.trim() && !r.sourceUrl.trim() && !r.postUrl.trim() && r.status === 'draft';
+        if (isEmpty) {
+          state.records.splice(idx, 1);
+          if (state.activeRecordId === recId) state.activeRecordId = null;
+          saveState();
+        }
+      }
+
+      /* =========================================================
+         流程图高亮更新
+         ========================================================= */
+      function updateFlowNodes() {
+        const nodes = document.querySelectorAll('.flow-node');
+        nodes.forEach(function (btn) {
+          const nodeKey = btn.getAttribute('data-node');
+          btn.classList.toggle('is-active', nodeKey === currentNode);
+
+          // 清除旧标签
+          const oldTag = btn.querySelector('.stop-tag');
+          if (oldTag) oldTag.remove();
+
+          const isLast = state.lastNode && nodeKey === state.lastNode;
+          btn.classList.toggle('is-last-stopped', Boolean(isLast));
+          if (isLast) {
+            const tag = document.createElement('span');
+            tag.className = 'stop-tag';
+            tag.textContent = '上次停在这里';
+            btn.appendChild(tag);
+          }
+        });
+      }
+
+      /* =========================================================
+         渲染「本周原话」弹窗内容
+         ========================================================= */
+      function renderOriginalsModal() {
+        const box = document.getElementById('originalsContent');
+        const pList = function (arr) {
+          return arr.map(function (line) { return '<p>' + escapeHtml(line) + '</p>'; }).join('');
+        };
+        const qList = PRESET_QUESTIONS.map(function (q) {
+          return '<p>- ' + escapeHtml(q) + '</p>';
+        }).join('');
+        const rList = REVIEW_QUESTIONS.map(function (q) {
+          return '<p>' + escapeHtml(q) + '</p>';
+        }).join('');
+
+        box.innerHTML =
+          '<div class="quote-subtitle">为什么要做这件事</div>' + pList(ORIGINALS.why) +
+          '<div class="quote-subtitle">研究重心</div>' + pList(ORIGINALS.focus) +
+          '<div class="quote-subtitle">第一件事：向外观察</div>' + pList(ORIGINALS.observe) +
+          '<div class="quote-subtitle">第二件事：向内实验</div>' + pList(ORIGINALS.experimentIntro) + qList + pList(ORIGINALS.experimentOutro) +
+          '<div class="quote-subtitle">一周之后，我们只需要坐下来回答三个问题。</div>' + rList;
+      }
+
+      /* =========================================================
+         渲染共享随手记输入区
+         ========================================================= */
+      function renderQuickNoteCard(mode) {
+        const rec = getActiveRecord();
+        const isPublishMode = mode === 'publish';
+        const qType = rec ? rec.questionType : 'none';
+        const qVal = rec ? rec.questionValue : '';
+        const isPublished = rec && rec.status === 'published';
+
+        let optionsHtml = '<option value="none"' + (qType === 'none' ? ' selected' : '') + '>暂不关联问题（选填）</option>';
+        PRESET_QUESTIONS.forEach(function (q, i) {
+          const sel = (qType === 'preset' && qVal === q) ? ' selected' : '';
+          optionsHtml += '<option value="preset_' + i + '"' + sel + '>' + escapeHtml(q) + '</option>';
+        });
+        optionsHtml += '<option value="custom"' + (qType === 'custom' ? ' selected' : '') + '>自由写新问题…</option>';
+
+        const customInputStyle = qType === 'custom' ? '' : 'display:none;';
+
+        // 近期记录快速切换
+        const recentHtml = state.records.length > 0
+          ? '<div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(96,165,250,0.14);">' +
+              '<div style="font-size:12px; color:var(--text-sub); margin-bottom:8px;">切换或继续已有记录：</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+                state.records.slice(0, 8).map(function (r) {
+                  const activeStyle = (rec && r.id === rec.id) ? 'border-color:var(--mint); color:var(--mint);' : '';
+                  const snippet = getFirstSentence(r) || '（空白草稿）';
+                  const shortText = snippet.length > 16 ? snippet.slice(0, 16) + '…' : snippet;
+                  return '<button type="button" class="btn-subtle" style="' + activeStyle + '" data-select-record="' + r.id + '">' +
+                    escapeHtml(shortText) +
+                  '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '';
+
+        return (
+          '<div class="panel-card" id="quickNoteCard">' +
+            '<div class="panel-header">' +
+              '<div>' +
+                '<div class="panel-title">' + (isPublishMode ? '写下想法 · 去 X 发帖' : '随手记（一条记录贯穿全流程）') + '</div>' +
+                '<div class="panel-desc">允许只留一句话，输入即自动保存。没有灵感可直接退出。</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; align-items:center;">' +
+                (rec ? '<span class="status-pill ' + (isPublished ? 'status-published' : 'status-draft') + '">' + (isPublished ? '已发 · 等反馈' : '草稿中') + '</span>' : '') +
+                '<button type="button" class="btn-subtle" id="btnNewRecord">另起一条</button>' +
+                (!isPublishMode ? '<button type="button" class="btn-subtle" id="btnCloseEditor">先退出</button>' : '') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputQuote">保留原话（让我停下来的一句话）<span class="opt">选填</span></label>' +
+              '<textarea id="inputQuote" class="textarea-field" style="min-height:68px;" placeholder="贴一句卡兹克评论区或原帖里让你停下来的话…">' + escapeHtml(rec ? rec.quote : '') + '</textarea>' +
+            '</div>' +
+
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputSourceUrl">附原帖链接<span class="opt">选填</span></label>' +
+              '<input id="inputSourceUrl" type="url" class="input-field" placeholder="https://x.com/..." value="' + escapeHtml(rec ? rec.sourceUrl : '') + '" />' +
+            '</div>' +
+
+            '<div class="form-group">' +
+              '<label class="form-label" for="selectQuestion">关联八问之一，或自由写新问题<span class="opt">选填</span></label>' +
+              '<select id="selectQuestion" class="select-field">' + optionsHtml + '</select>' +
+              '<input id="inputCustomQuestion" type="text" class="input-field" style="margin-top:8px;' + customInputStyle + '" placeholder="写下你的新问题…" value="' + escapeHtml(qType === 'custom' ? qVal : '') + '" />' +
+            '</div>' +
+
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputDraft">我的亲身经历 / 想法草稿<span class="opt">与原话分开保留</span></label>' +
+              '<textarea id="inputDraft" class="textarea-field" style="min-height:110px;" placeholder="结合自己的真实经历，写下你想发到 X 的话…">' + escapeHtml(rec ? rec.draft : '') + '</textarea>' +
+            '</div>' +
+
+            '<div class="action-row">' +
+              '<button type="button" class="btn-outline-mint" id="btnCopyDraft">复制草稿</button>' +
+              '<button type="button" class="btn-outline-mint" id="btnGoXCompose">去 X 手动发帖</button>' +
+            '</div>' +
+            '<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">提示：复制草稿或跳转 X 都不算已发布，需下方主动确认后才进入「等反馈」。</div>' +
+
+            '<div class="divider"></div>' +
+
+            '<div class="form-group" style="margin-bottom:8px;">' +
+              '<label class="form-label" for="inputPostUrl">本人已发帖子链接<span class="opt">贴入并确认，或直接点确认已发</span></label>' +
+              '<input id="inputPostUrl" type="url" class="input-field" placeholder="发完后可把自己的 X 帖子链接贴在这里（选填）" value="' + escapeHtml(rec ? rec.postUrl : '') + '" />' +
+            '</div>' +
+
+            '<div class="action-row">' +
+              (!isPublished
+                ? '<button type="button" class="btn-mint" id="btnConfirmPublished">确认已发 · 进入等反馈</button>'
+                : '<button type="button" class="btn-mint" id="btnUpdatePostUrl">保存链接更正</button>' +
+                  '<button type="button" class="btn-subtle" id="btnRevertDraft">改回草稿状态</button>' +
+                  '<button type="button" class="btn-outline-mint" id="btnJumpFeedback">去记录反馈</button>'
+              ) +
+            '</div>' +
+            recentHtml +
+          '</div>'
+        );
+      }
+
+      /* =========================================================
+         渲染右侧工作区
+         ========================================================= */
+      function renderWorkspace() {
+        const container = document.getElementById('workspaceArea');
+        let html = '';
+
+        // 1. 重开时的「上次停在这里」轻提示卡（仅当存在真实停留数据时显示）
+        if (showResumeBanner && state.lastNode) {
+          const activeRec = getActiveRecord();
+          const snippet = getFirstSentence(activeRec);
+          const hasRealContent = Boolean(snippet) || state.records.length > 0 || state.reviewAnswers.some(function (a) { return a.trim(); });
+          if (hasRealContent) {
+            html +=
+              '<div class="resume-card">' +
+                '<div class="resume-info">' +
+                  '<div class="resume-label">上次停在这里：' + escapeHtml(NODE_LABELS[state.lastNode] || state.lastNode) + '</div>' +
+                  (snippet ? '<div class="resume-snippet">「' + escapeHtml(snippet) + '」</div>' : '<div class="resume-snippet" style="color:var(--text-sub);">点击右侧继续，或随时另起一条</div>') +
+                '</div>' +
+                '<div class="resume-actions">' +
+                  '<button type="button" class="btn-mint" id="btnResumeContinue">继续这条</button>' +
+                  '<button type="button" class="btn-ghost" id="btnResumeNew">另起一条</button>' +
+                '</div>' +
+              '</div>';
+          }
+        }
+
+        // 2. 根据当前节点渲染主面板
+        if (currentNode === 'why') {
+          html +=
+            '<div class="panel-card">' +
+              '<div class="panel-header">' +
+                '<div>' +
+                  '<div class="panel-title">观众愿意接着聊什么？</div>' +
+                  '<div class="panel-desc">为什么要做这件事（执行原话）</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="quote-box">' +
+                ORIGINALS.why.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+              '</div>' +
+              '<div class="action-row" style="margin-top:18px;">' +
+                '<button type="button" class="btn-mint" data-goto="observe">从「向外观察」开始</button>' +
+                '<button type="button" class="btn-outline-mint" data-goto="experiment">从「向内实验」开始</button>' +
+              '</div>' +
+            '</div>';
+        } else if (currentNode === 'observe') {
+          html +=
+            '<div class="panel-card">' +
+              '<div class="panel-header">' +
+                '<div>' +
+                  '<div class="panel-title">第一件事：向外观察</div>' +
+                  '<div class="panel-desc">看卡兹克和评论区，找一句让我停下来的话</div>' +
+                '</div>' +
+                '<button type="button" class="btn-mint" id="btnOpenKhazix">打开卡兹克主页 ↗</button>' +
+              '</div>' +
+              '<div class="quote-box">' +
+                '<div class="quote-subtitle">第一件事：向外观察</div>' +
+                ORIGINALS.observe.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+                '<div class="quote-subtitle">研究重心</div>' +
+                ORIGINALS.focus.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+              '</div>' +
+              '<div class="action-row" style="margin-top:16px;">' +
+                '<button type="button" class="btn-mint" id="btnObserveJot">记下一句让我停下来的话</button>' +
+              '</div>' +
+            '</div>';
+          if (editorVisible) {
+            html += renderQuickNoteCard('observe');
+          }
+        } else if (currentNode === 'experiment') {
+          html +=
+            '<div class="panel-card">' +
+              '<div class="panel-header">' +
+                '<div>' +
+                  '<div class="panel-title">第二件事：向内实验</div>' +
+                  '<div class="panel-desc">点击任意问题查看过去写过的内容，同一问题允许聊很多次</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="quote-box">' +
+                ORIGINALS.experimentIntro.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+                ORIGINALS.experimentOutro.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+              '</div>' +
+              '<div class="question-list">' +
+                PRESET_QUESTIONS.map(function (q, idx) {
+                  const related = state.records.filter(function (r) {
+                    return r.questionValue && r.questionValue.trim() === q;
+                  });
+                  const isOpen = openedQuestionIdx === idx;
+                  const recordsHtml = related.length > 0
+                    ? '<div class="mini-record-list">' + related.map(function (r) {
+                        const snippet = getFirstSentence(r) || '（无正文）';
+                        return (
+                          '<div class="mini-record" data-open-record="' + r.id + '">' +
+                            '<div class="mini-record-top">' +
+                              '<span>' + formatTime(r.updatedAt) + '</span>' +
+                              '<span class="status-pill ' + (r.status === 'published' ? 'status-published' : 'status-draft') + '">' +
+                                (r.status === 'published' ? '已发' : '草稿') +
+                              '</span>' +
+                            '</div>' +
+                            '<div>' + escapeHtml(snippet) + '</div>' +
+                          '</div>'
+                        );
+                      }).join('') + '</div>'
+                    : '<div class="empty-hint" style="padding:10px 0;">还没有围绕这个问题写过内容</div>';
+
+                  return (
+                    '<div class="question-item' + (isOpen ? ' is-open' : '') + '">' +
+                      '<button type="button" class="question-trigger" data-toggle-q="' + idx + '">' +
+                        '<span class="question-text">' + escapeHtml(q) + '</span>' +
+                        '<span class="question-meta">' + (related.length > 0 ? '聊过 ' + related.length + ' 次' : '展开') + '</span>' +
+                      '</button>' +
+                      '<div class="question-body">' +
+                        recordsHtml +
+                        '<button type="button" class="btn-mint" data-chat-again="' + idx + '">再聊一次</button>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>';
+          if (editorVisible) {
+            html += renderQuickNoteCard('experiment');
+          }
+        } else if (currentNode === 'respond') {
+          editorVisible = true;
+          html += renderQuickNoteCard('respond');
+        } else if (currentNode === 'publish') {
+          editorVisible = true;
+          html += renderQuickNoteCard('publish');
+        } else if (currentNode === 'feedback') {
+          const publishedRecords = state.records.filter(function (r) { return r.status === 'published'; });
+          html +=
+            '<div class="panel-card">' +
+              '<div class="panel-header">' +
+                '<div>' +
+                  '<div class="panel-title">回来看，谁又接着聊了？</div>' +
+                  '<div class="panel-desc">前几天的帖子今天随时可以补反馈。没填不算零反馈，可留空或标记「暂时没人回应」。</div>' +
+                '</div>' +
+              '</div>' +
+              (publishedRecords.length === 0
+                ? '<div class="empty-hint">还没有已确认发布的帖子。发完贴并在「写下想法 · 去 X 发帖」里确认已发后，会出现在这里。</div>'
+                : publishedRecords.map(function (r) {
+                    let fbPill = '<span class="status-pill status-unfilled">未填写反馈</span>';
+                    if (r.feedbackState === 'none') {
+                      fbPill = '<span class="status-pill status-none">暂时没人回应</span>';
+                    } else if (r.feedbackState === 'replied') {
+                      fbPill = '<span class="status-pill status-replied">已有交流记录</span>';
+                    }
+                    return (
+                      '<div class="record-card">' +
+                        '<div class="record-meta-row">' +
+                          '<span>' + escapeHtml(getRecordQuestionLabel(r)) + ' · 发布于 ' + formatTime(r.publishedAt || r.updatedAt) + '</span>' +
+                          fbPill +
+                        '</div>' +
+                        (r.quote ? '<div class="record-quote">原话：' + escapeHtml(r.quote) + '</div>' : '') +
+                        (r.draft ? '<div class="record-draft">' + escapeHtml(r.draft) + '</div>' : '') +
+                        (r.postUrl ? '<div style="margin-bottom:10px;"><a class="record-link" href="' + escapeHtml(r.postUrl) + '" target="_blank" rel="noopener noreferrer">查看本人帖子 ↗</a></div>' : '') +
+                        '<textarea class="textarea-field" style="min-height:72px;" data-feedback-input="' + r.id + '" placeholder="有人追问了什么？后来又来聊了吗？">' + escapeHtml(r.feedbackText || '') + '</textarea>' +
+                        '<div class="action-row">' +
+                          '<button type="button" class="btn-subtle" data-mark-no-reply="' + r.id + '">填「暂时没人回应」</button>' +
+                          '<button type="button" class="btn-outline-mint" data-followup-record="' + r.id + '">顺着这个继续观察 / 追问</button>' +
+                          '<button type="button" class="btn-subtle" data-edit-published="' + r.id + '">更正帖子/链接</button>' +
+                        '</div>' +
+                      '</div>'
+                    );
+                  }).join('')
+              ) +
+            '</div>';
+        } else if (currentNode === 'review') {
+          html += renderReviewPanel();
+        }
+
+        container.innerHTML = html;
+        bindWorkspaceEvents();
+      }
+
+      /* =========================================================
+         渲染「周日 · 三问复盘」面板
+         ========================================================= */
+      function renderReviewPanel() {
+        // 按问题分组
+        const groups = {};
+        PRESET_QUESTIONS.forEach(function (q) { groups[q] = []; });
+        const customGroups = {};
+        const unlinked = [];
+
+        state.records.forEach(function (r) {
+          const hasContent = (r.quote && r.quote.trim()) || (r.draft && r.draft.trim()) || (r.feedbackText && r.feedbackText.trim());
+          if (!hasContent) return;
+          if (r.questionType === 'preset' && groups[r.questionValue]) {
+            groups[r.questionValue].push(r);
+          } else if (r.questionType === 'custom' && r.questionValue && r.questionValue.trim()) {
+            const key = r.questionValue.trim();
+            if (!customGroups[key]) customGroups[key] = [];
+            customGroups[key].push(r);
+          } else {
+            unlinked.push(r);
+          }
+        });
+
+        const renderRecordBrief = function (r) {
+          let fbLine = '';
+          if (r.status === 'published') {
+            if (r.feedbackState === 'unfilled') {
+              fbLine = '<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">后续交流：未填写反馈</div>';
+            } else {
+              fbLine = '<div style="font-size:12px; color:#7dd3fc; margin-top:6px; white-space:pre-wrap;">后续交流：' + escapeHtml(r.feedbackText) + '</div>';
+            }
+          }
+          return (
+            '<div class="record-card" style="margin-bottom:10px; padding:12px;">' +
+              '<div class="record-meta-row" style="margin-bottom:6px;">' +
+                '<span>' + formatTime(r.updatedAt) + '</span>' +
+                '<span class="status-pill ' + (r.status === 'published' ? 'status-published' : 'status-draft') + '">' +
+                  (r.status === 'published' ? '已发帖' : '草稿/观察') +
+                '</span>' +
+              '</div>' +
+              (r.quote ? '<div class="record-quote" style="margin-bottom:6px;">原话：' + escapeHtml(r.quote) + '</div>' : '') +
+              (r.draft ? '<div class="record-draft" style="margin-bottom:4px; font-size:13px;">' + escapeHtml(r.draft) + '</div>' : '') +
+              fbLine +
+            '</div>'
+          );
+        };
+
+        let groupedHtml = '';
+        let totalShown = 0;
+
+        PRESET_QUESTIONS.forEach(function (q) {
+          if (groups[q].length > 0) {
+            totalShown += groups[q].length;
+            groupedHtml += '<div class="review-group"><div class="review-group-title">' + escapeHtml(q) + '（' + groups[q].length + '）</div>' +
+              groups[q].map(renderRecordBrief).join('') + '</div>';
+          }
+        });
+
+        Object.keys(customGroups).forEach(function (q) {
+          totalShown += customGroups[q].length;
+          groupedHtml += '<div class="review-group"><div class="review-group-title">新问题：' + escapeHtml(q) + '（' + customGroups[q].length + '）</div>' +
+            customGroups[q].map(renderRecordBrief).join('') + '</div>';
+        });
+
+        if (unlinked.length > 0) {
+          totalShown += unlinked.length;
+          groupedHtml += '<div class="review-group"><div class="review-group-title">未关联问题的观察与草稿（' + unlinked.length + '）</div>' +
+            unlinked.map(renderRecordBrief).join('') + '</div>';
+        }
+
+        if (totalShown === 0) {
+          groupedHtml = '<div class="empty-hint">这一周还没有留下原话、帖子或交流记录。</div>';
+        }
+
+        const frictionSummaryHtml = state.frictions.length > 0
+          ? state.frictions.map(function (f) {
+              return '<div class="friction-item"><span>' + escapeHtml(f.text) + '</span><span style="color:var(--text-muted); flex-shrink:0;">' + formatTime(f.createdAt) + '</span></div>';
+            }).join('')
+          : '<div class="empty-hint" style="padding:10px 0;">本周还没有记下不顺手的地方。</div>';
+
+        return (
+          '<div class="panel-card">' +
+            '<div class="panel-header">' +
+              '<div>' +
+                '<div class="panel-title">一周之后，我们只需要坐下来回答三个问题。</div>' +
+                '<div class="panel-desc">由本人作答，自动保存，随时可回看。允许结论是「还不知道」。</div>' +
+              '</div>' +
+            '</div>' +
+            REVIEW_QUESTIONS.map(function (q, idx) {
+              return (
+                '<div class="form-group">' +
+                  '<label class="form-label" for="reviewAns_' + idx + '">' + escapeHtml(q) + '</label>' +
+                  '<textarea id="reviewAns_' + idx + '" class="textarea-field" data-review-idx="' + idx + '" placeholder="写下你的真实结论，允许写「还不知道」…">' + escapeHtml(state.reviewAnswers[idx] || '') + '</textarea>' +
+                '</div>'
+              );
+            }).join('') +
+            '<div class="divider"></div>' +
+            '<div style="font-size:16px; font-weight:700; margin-bottom:4px;">这一周留下的原话、已发帖子与后续交流</div>' +
+            '<div style="font-size:12px; color:var(--text-sub); margin-bottom:8px;">按问题自动归在一起</div>' +
+            groupedHtml +
+            '<div class="divider"></div>' +
+            '<div style="font-size:15px; font-weight:700; margin-bottom:8px;">一周攒下来的「哪里不顺手？」</div>' +
+            '<div style="display:flex; flex-direction:column; gap:6px;">' + frictionSummaryHtml + '</div>' +
+          '</div>'
+        );
+      }
+
+      /* =========================================================
+         事件绑定（工作区）
+         ========================================================= */
+      function bindWorkspaceEvents() {
+        // 重开恢复按钮
+        const btnContinue = document.getElementById('btnResumeContinue');
+        if (btnContinue) {
+          btnContinue.addEventListener('click', function () {
+            showResumeBanner = false;
+            if (state.lastNode) currentNode = state.lastNode;
+            editorVisible = true;
+            updateFlowNodes();
+            renderWorkspace();
+          });
+        }
+
+        const btnResumeNew = document.getElementById('btnResumeNew');
+        if (btnResumeNew) {
+          btnResumeNew.addEventListener('click', function () {
+            showResumeBanner = false;
+            startNewRecord();
+            currentNode = 'respond';
+            state.lastNode = 'respond';
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+          });
+        }
+
+        // 快捷跳转按钮
+        document.querySelectorAll('[data-goto]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-goto');
+            selectNode(target, target === 'observe');
+          });
+        });
+
+        // 向外观察：打开卡兹克主页
+        const btnOpenKhazix = document.getElementById('btnOpenKhazix');
+        if (btnOpenKhazix) {
+          btnOpenKhazix.addEventListener('click', function () {
+            window.open(KHAZIX_URL, '_blank', 'noopener,noreferrer');
+          });
+        }
+
+        // 向外观察：展开随手记
+        const btnObserveJot = document.getElementById('btnObserveJot');
+        if (btnObserveJot) {
+          btnObserveJot.addEventListener('click', function () {
+            editorVisible = true;
+            renderWorkspace();
+            const qInput = document.getElementById('inputQuote');
+            if (qInput) qInput.focus();
+          });
+        }
+
+        // 向内实验：展开/收起八个问题
+        document.querySelectorAll('[data-toggle-q]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-toggle-q'));
+            openedQuestionIdx = (openedQuestionIdx === idx) ? null : idx;
+            renderWorkspace();
+          });
+        });
+
+        // 向内实验：再聊一次
+        document.querySelectorAll('[data-chat-again]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-chat-again'));
+            startNewRecord({
+              questionType: 'preset',
+              questionValue: PRESET_QUESTIONS[idx]
+            });
+            state.lastNode = 'experiment';
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+            const dInput = document.getElementById('inputDraft');
+            if (dInput) dInput.focus();
+          });
+        });
+
+        // 向内实验：点击历史小记录打开编辑
+        document.querySelectorAll('[data-open-record]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            const id = el.getAttribute('data-open-record');
+            state.activeRecordId = id;
+            editorVisible = true;
+            saveState();
+            renderWorkspace();
+          });
+        });
+
+        // 随手记内部事件
+        bindQuickNoteEvents();
+
+        // 反馈区事件
+        document.querySelectorAll('[data-feedback-input]').forEach(function (ta) {
+          ta.addEventListener('input', function () {
+            const id = ta.getAttribute('data-feedback-input');
+            const rec = state.records.find(function (r) { return r.id === id; });
+            if (!rec) return;
+            rec.feedbackText = ta.value;
+            const trimmed = ta.value.trim();
+            if (!trimmed) {
+              rec.feedbackState = 'unfilled';
+            } else if (trimmed === '暂时没人回应') {
+              rec.feedbackState = 'none';
+            } else {
+              rec.feedbackState = 'replied';
+            }
+            rec.feedbackUpdatedAt = Date.now();
+            state.lastNode = 'feedback';
+            saveState();
+          });
+          ta.addEventListener('blur', function () {
+            renderWorkspace();
+          });
+        });
+
+        document.querySelectorAll('[data-mark-no-reply]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-mark-no-reply');
+            const rec = state.records.find(function (r) { return r.id === id; });
+            if (!rec) return;
+            rec.feedbackText = '暂时没人回应';
+            rec.feedbackState = 'none';
+            rec.feedbackUpdatedAt = Date.now();
+            state.lastNode = 'feedback';
+            saveState();
+            renderWorkspace();
+            showToast('已标记为「暂时没人回应」');
+          });
+        });
+
+        document.querySelectorAll('[data-followup-record]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-followup-record');
+            const rec = state.records.find(function (r) { return r.id === id; });
+            if (!rec) return;
+            startNewRecord({
+              questionType: rec.questionType,
+              questionValue: rec.questionValue,
+              quote: rec.feedbackText ? ('上次反馈：' + rec.feedbackText) : ''
+            });
+            currentNode = 'respond';
+            state.lastNode = 'respond';
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+            showToast('已顺着上次反馈另起一条记录');
+          });
+        });
+
+        document.querySelectorAll('[data-edit-published]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-edit-published');
+            state.activeRecordId = id;
+            currentNode = 'publish';
+            state.lastNode = 'publish';
+            editorVisible = true;
+            saveState();
+            updateFlowNodes();
+            renderWorkspace();
+          });
+        });
+
+        // 周日三问复盘自动保存
+        document.querySelectorAll('[data-review-idx]').forEach(function (ta) {
+          ta.addEventListener('input', function () {
+            const idx = Number(ta.getAttribute('data-review-idx'));
+            state.reviewAnswers[idx] = ta.value;
+            state.lastNode = 'review';
+            saveState();
+          });
+        });
+      }
+
+      function bindQuickNoteEvents() {
+        const inputQuote = document.getElementById('inputQuote');
+        const inputSourceUrl = document.getElementById('inputSourceUrl');
+        const selectQuestion = document.getElementById('selectQuestion');
+        const inputCustomQuestion = document.getElementById('inputCustomQuestion');
+        const inputDraft = document.getElementById('inputDraft');
+        const inputPostUrl = document.getElementById('inputPostUrl');
+
+        function syncField(updater) {
+          const rec = ensureActiveRecord();
+          updater(rec);
+          rec.updatedAt = Date.now();
+          state.lastNode = currentNode;
+          saveState();
+          updateFlowNodes();
+        }
+
+        if (inputQuote) {
+          inputQuote.addEventListener('input', function () {
+            syncField(function (r) { r.quote = inputQuote.value; });
+          });
+        }
+        if (inputSourceUrl) {
+          inputSourceUrl.addEventListener('input', function () {
+            syncField(function (r) { r.sourceUrl = inputSourceUrl.value; });
+          });
+        }
+        if (selectQuestion) {
+          selectQuestion.addEventListener('change', function () {
+            const val = selectQuestion.value;
+            if (val === 'none') {
+              inputCustomQuestion.style.display = 'none';
+              syncField(function (r) { r.questionType = 'none'; r.questionValue = ''; });
+            } else if (val === 'custom') {
+              inputCustomQuestion.style.display = 'block';
+              inputCustomQuestion.focus();
+              syncField(function (r) { r.questionType = 'custom'; r.questionValue = inputCustomQuestion.value; });
+            } else if (val.indexOf('preset_') === 0) {
+              inputCustomQuestion.style.display = 'none';
+              const idx = Number(val.replace('preset_', ''));
+              syncField(function (r) { r.questionType = 'preset'; r.questionValue = PRESET_QUESTIONS[idx] || ''; });
+            }
+          });
+        }
+        if (inputCustomQuestion) {
+          inputCustomQuestion.addEventListener('input', function () {
+            syncField(function (r) { r.questionType = 'custom'; r.questionValue = inputCustomQuestion.value; });
+          });
+        }
+        if (inputDraft) {
+          inputDraft.addEventListener('input', function () {
+            syncField(function (r) { r.draft = inputDraft.value; });
+          });
+        }
+        if (inputPostUrl) {
+          inputPostUrl.addEventListener('input', function () {
+            syncField(function (r) { r.postUrl = inputPostUrl.value; });
+          });
+        }
+
+        // 复制草稿（不算发布）
+        const btnCopyDraft = document.getElementById('btnCopyDraft');
+        if (btnCopyDraft) {
+          btnCopyDraft.addEventListener('click', function () {
+            const text = inputDraft ? inputDraft.value : '';
+            copyTextSafe(text);
+          });
+        }
+
+        // 去 X 手动发帖（不算发布）
+        const btnGoXCompose = document.getElementById('btnGoXCompose');
+        if (btnGoXCompose) {
+          btnGoXCompose.addEventListener('click', function () {
+            window.open(X_COMPOSE_URL, '_blank', 'noopener,noreferrer');
+            showToast('已打开 X 发帖页（发完后请回来手动确认已发）');
+          });
+        }
+
+        // 确认已发
+        const btnConfirmPublished = document.getElementById('btnConfirmPublished');
+        if (btnConfirmPublished) {
+          btnConfirmPublished.addEventListener('click', function () {
+            const rec = ensureActiveRecord();
+            if (!rec.draft.trim() && !rec.quote.trim() && !rec.postUrl.trim()) {
+              showToast('先写点内容或贴入帖子链接再确认吧');
+              return;
+            }
+            rec.status = 'published';
+            rec.publishedAt = rec.publishedAt || Date.now();
+            rec.updatedAt = Date.now();
+            state.lastNode = 'publish';
+            saveState();
+            renderWorkspace();
+            showToast('已确认发布，进入「等反馈」');
+          });
+        }
+
+        // 保存链接更正
+        const btnUpdatePostUrl = document.getElementById('btnUpdatePostUrl');
+        if (btnUpdatePostUrl) {
+          btnUpdatePostUrl.addEventListener('click', function () {
+            syncField(function (r) { r.postUrl = inputPostUrl ? inputPostUrl.value : ''; });
+            showToast('已保存链接更正');
+          });
+        }
+
+        // 改回草稿
+        const btnRevertDraft = document.getElementById('btnRevertDraft');
+        if (btnRevertDraft) {
+          btnRevertDraft.addEventListener('click', function () {
+            const rec = getActiveRecord();
+            if (!rec) return;
+            rec.status = 'draft';
+            rec.updatedAt = Date.now();
+            saveState();
+            renderWorkspace();
+            showToast('已更正回草稿状态');
+          });
+        }
+
+        // 跳转去记录反馈
+        const btnJumpFeedback = document.getElementById('btnJumpFeedback');
+        if (btnJumpFeedback) {
+          btnJumpFeedback.addEventListener('click', function () {
+            selectNode('feedback', false);
+          });
+        }
+
+        // 另起一条
+        const btnNewRecord = document.getElementById('btnNewRecord');
+        if (btnNewRecord) {
+          btnNewRecord.addEventListener('click', function () {
+            if (state.activeRecordId) cleanupEmptyDraftIfNeeded(state.activeRecordId);
+            startNewRecord();
+            renderWorkspace();
+            showToast('已另起一条新记录');
+          });
+        }
+
+        // 先退出随手记
+        const btnCloseEditor = document.getElementById('btnCloseEditor');
+        if (btnCloseEditor) {
+          btnCloseEditor.addEventListener('click', function () {
+            if (state.activeRecordId) cleanupEmptyDraftIfNeeded(state.activeRecordId);
+            editorVisible = false;
+            renderWorkspace();
+          });
+        }
+
+        // 切换已有记录
+        document.querySelectorAll('[data-select-record]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const prevId = state.activeRecordId;
+            const nextId = btn.getAttribute('data-select-record');
+            if (prevId && prevId !== nextId) cleanupEmptyDraftIfNeeded(prevId);
+            state.activeRecordId = nextId;
+            saveState();
+            renderWorkspace();
+          });
+        });
+      }
+
+      /* =========================================================
+         节点切换主函数
+         ========================================================= */
+      function selectNode(nodeKey, shouldOpenKhazix) {
+        currentNode = nodeKey;
+        state.lastNode = nodeKey;
+        showResumeBanner = false;
+        saveState();
+        updateFlowNodes();
+        renderWorkspace();
+
+        if (nodeKey === 'observe' && shouldOpenKhazix) {
+          window.open(KHAZIX_URL, '_blank', 'noopener,noreferrer');
+        }
+
+        // 手机端平滑滚动到工作区
+        if (window.innerWidth <= 900) {
+          const ws = document.getElementById('workspaceArea');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      /* =========================================================
+         角落「哪里不顺手？」功能
+         ========================================================= */
+      function renderFrictions() {
+        const list = document.getElementById('frictionList');
+        if (!list) return;
+        if (state.frictions.length === 0) {
+          list.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:6px 0;">暂时还没有记录。</div>';
+          return;
+        }
+        list.innerHTML = state.frictions.map(function (f) {
+          return '<div class="friction-item"><span>' + escapeHtml(f.text) + '</span><span style="color:var(--text-muted); flex-shrink:0;">' + formatTime(f.createdAt) + '</span></div>';
+        }).join('');
+      }
+
+      /* =========================================================
+         初始化与全局事件绑定
+         ========================================================= */
+      function init() {
+        loadState();
+        renderOriginalsModal();
+        renderFrictions();
+
+        // 若有真实保存过的停留节点，恢复并展示「上次停在这里」提示卡
+        if (state.lastNode && NODE_LABELS[state.lastNode]) {
+          currentNode = state.lastNode;
+          showResumeBanner = true;
+        } else {
+          currentNode = 'why';
+          showResumeBanner = false;
+        }
+
+        updateFlowNodes();
+        renderWorkspace();
+
+        // 绑定流程图节点点击
+        document.querySelectorAll('.flow-node').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const nodeKey = btn.getAttribute('data-node');
+            // 点击「向外观察」直接新标签打开卡兹克主页，同时原页面保留位置并展开面板
+            selectNode(nodeKey, nodeKey === 'observe');
+          });
+        });
+
+        // 顶部弹窗控制
+        document.getElementById('btnOpenOriginals').addEventListener('click', function () {
+          document.getElementById('modalOriginals').classList.add('open');
+        });
+        document.getElementById('btnOpenBackup').addEventListener('click', function () {
+          document.getElementById('backupMsg').textContent = '';
+          document.getElementById('modalBackup').classList.add('open');
+        });
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById(btn.getAttribute('data-close-modal')).classList.remove('open');
+          });
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
+          bg.addEventListener('click', function (e) {
+            if (e.target === bg) bg.classList.remove('open');
+          });
+        });
+
+        // 角落「哪里不顺手？」
+        const pop = document.getElementById('frictionPopover');
+        const fInput = document.getElementById('frictionInput');
+        document.getElementById('btnFrictionToggle').addEventListener('click', function () {
+          pop.classList.toggle('open');
+          if (pop.classList.contains('open')) {
+            renderFrictions();
+            fInput.focus();
+          }
+        });
+        document.getElementById('btnFrictionClose').addEventListener('click', function () {
+          pop.classList.remove('open');
+        });
+        function saveFriction() {
+          const val = fInput.value.trim();
+          if (!val) return;
+          state.frictions.unshift({ id: uid(), text: val, createdAt: Date.now() });
+          fInput.value = '';
+          saveState();
+          renderFrictions();
+          if (currentNode === 'review') renderWorkspace();
+          showToast('已记下，周末一起看');
+        }
+        document.getElementById('btnFrictionSave').addEventListener('click', saveFriction);
+        fInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') saveFriction();
+        });
+
+        // 导出 JSON 备份
+        document.getElementById('btnExportJson').addEventListener('click', function () {
+          try {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateStr = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = 'x-week-experiment-backup-' + dateStr + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            document.getElementById('backupMsg').textContent = '已导出备份文件。';
+          } catch (err) {
+            document.getElementById('backupMsg').textContent = '导出失败，请重试。';
+          }
+        });
+
+        // 导入 JSON 恢复
+        document.getElementById('inputImportJson').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed || !Array.isArray(parsed.records)) {
+                document.getElementById('backupMsg').textContent = '文件格式不对，无法恢复。';
+                return;
+              }
+              state = Object.assign(createEmptyState(), parsed);
+              saveState();
+              renderFrictions();
+              updateFlowNodes();
+              renderWorkspace();
+              document.getElementById('backupMsg').textContent = '已成功恢复本地数据。';
+              showToast('备份已恢复');
+            } catch (err) {
+              document.getElementById('backupMsg').textContent = '解析 JSON 失败，请检查文件。';
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
