@@ -3607,13 +3607,15 @@
             '</div>';
         }
 
-        // 2. 组别栏（可点，互不重复计数）
+        // 2. 组别栏（可点，互不重复计数；整包已满 40 条时按实际分组展示，不误报缺口）
         html +=
           '<div class="group-tabs" role="tablist" aria-label="今日稿分组">' +
             GROUP_CONFIG.map(function (g) {
               const gs = stats.byGroup[g.key];
               let countText = gs.published + '/' + g.target;
-              if (gs.total > 0 && gs.total < g.target) {
+              if (stats.total >= TOTAL_DAILY_TARGET) {
+                countText = gs.published + '/' + gs.total;
+              } else if (gs.total > 0 && gs.total < g.target) {
                 countText = gs.published + '/' + gs.total + ' · 缺' + (g.target - gs.total);
               } else if (gs.total === 0 && stats.total > 0) {
                 countText = '0/0 · 缺' + g.target;
@@ -4320,12 +4322,24 @@
             lastImportReportHtml +
           '</div>';
 
-        // 冲突预览
+        // 冲突预览（顶部直接提供一键全选与确认按钮，不必翻过 40 张卡）
         if (pendingImportConflict) {
           const pc = pendingImportConflict;
+          const incomingSelectedCount = pc.conflicts.filter(function (c) { return pc.selections[c.id] === 'incoming'; }).length;
           html +=
             '<div class="conflict-card">' +
-              '<div style="font-weight:600; color:var(--accent);">检测到 ' + pc.conflicts.length + ' 条内容差异（默认保留本地版本，可逐条选择）</div>' +
+              '<div style="font-weight:600; color:var(--accent);">检测到 ' + pc.conflicts.length + ' 条同 ID 内容差异（已选采用新包 ' + incomingSelectedCount + ' 条）</div>' +
+              '<div style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">默认保留本地版本以免误覆盖；如果你是要把旧版初稿整体换成新版审稿，点下方「未发项全用新包」即可。</div>' +
+              '<div class="action-row" style="margin-top:10px;">' +
+                '<button type="button" class="btn-outline-accent" id="btnConflictUseIncomingDrafts">未发项全用新包（保留已发）</button>' +
+                '<button type="button" class="btn-subtle" id="btnConflictUseAllIncoming">全部采用新包</button>' +
+                '<button type="button" class="btn-subtle" id="btnConflictKeepAllLocal">全部保留本地</button>' +
+              '</div>' +
+              '<div class="action-row" style="margin-top:10px;">' +
+                '<button type="button" class="btn-primary" id="btnApplyConflictImportTop">确认并合并导入</button>' +
+                '<button type="button" class="btn-subtle" id="btnCancelConflictImportTop">取消本次导入</button>' +
+              '</div>' +
+              '<div style="max-height:260px; overflow-y:auto; margin-top:12px; padding-right:4px;">' +
               pc.conflicts.map(function (c) {
                 const sel = pc.selections[c.id] || 'local';
                 return (
@@ -4344,6 +4358,7 @@
                   '</div>'
                 );
               }).join('') +
+              '</div>' +
               '<div class="action-row">' +
                 '<button type="button" class="btn-primary" id="btnApplyConflictImport">确认并合并导入</button>' +
                 '<button type="button" class="btn-subtle" id="btnCancelConflictImport">取消本次导入</button>' +
@@ -4435,27 +4450,61 @@
           });
         });
 
-        const btnApplyConf = document.getElementById('btnApplyConflictImport');
-        if (btnApplyConf && pendingImportConflict) {
-          btnApplyConf.addEventListener('click', function () {
-            const pc = pendingImportConflict;
-            const res = applyPackMerge(pc.pack, pc.sourceLabel, pc.selections, true);
-            pendingImportConflict = null;
-            lastImportReportHtml =
-              '<div class="validation-list" style="color:var(--sage);">合并完成：新增 ' + res.added + ' 条，更新 ' + res.updated + ' 条，保留本地 ' + res.kept + ' 条（该日共 ' + res.total + ' 条）。</div>';
+        const btnUseIncomingDrafts = document.getElementById('btnConflictUseIncomingDrafts');
+        if (btnUseIncomingDrafts && pendingImportConflict) {
+          btnUseIncomingDrafts.addEventListener('click', function () {
+            pendingImportConflict.conflicts.forEach(function (c) {
+              pendingImportConflict.selections[c.id] = (c.local.status === 'published') ? 'local' : 'incoming';
+            });
             renderDailyManageModal();
-            showToast('已合并 ' + formatChineseMonthDay(pc.pack.date) + ' 稿件（共 ' + res.total + ' 条）');
           });
         }
 
-        const btnCancelConf = document.getElementById('btnCancelConflictImport');
-        if (btnCancelConf) {
-          btnCancelConf.addEventListener('click', function () {
-            pendingImportConflict = null;
-            lastImportReportHtml = '<div class="validation-list">已取消本次导入，本地数据未改动。</div>';
+        const btnUseAllIncoming = document.getElementById('btnConflictUseAllIncoming');
+        if (btnUseAllIncoming && pendingImportConflict) {
+          btnUseAllIncoming.addEventListener('click', function () {
+            pendingImportConflict.conflicts.forEach(function (c) {
+              pendingImportConflict.selections[c.id] = 'incoming';
+            });
             renderDailyManageModal();
           });
         }
+
+        const btnKeepAllLocal = document.getElementById('btnConflictKeepAllLocal');
+        if (btnKeepAllLocal && pendingImportConflict) {
+          btnKeepAllLocal.addEventListener('click', function () {
+            pendingImportConflict.conflicts.forEach(function (c) {
+              pendingImportConflict.selections[c.id] = 'local';
+            });
+            renderDailyManageModal();
+          });
+        }
+
+        function doApplyConflictImport() {
+          if (!pendingImportConflict) return;
+          const pc = pendingImportConflict;
+          const res = applyPackMerge(pc.pack, pc.sourceLabel, pc.selections, true);
+          pendingImportConflict = null;
+          lastImportReportHtml =
+            '<div class="validation-list" style="color:var(--sage);">合并完成：新增 ' + res.added + ' 条，更新 ' + res.updated + ' 条，保留本地 ' + res.kept + ' 条（该日共 ' + res.total + ' 条）。</div>';
+          renderDailyManageModal();
+          showToast('已合并 ' + formatChineseMonthDay(pc.pack.date) + '（更新 ' + res.updated + ' 条，共 ' + res.total + ' 条）');
+        }
+
+        function doCancelConflictImport() {
+          pendingImportConflict = null;
+          lastImportReportHtml = '<div class="validation-list">已取消本次导入，本地数据未改动。</div>';
+          renderDailyManageModal();
+        }
+
+        ['btnApplyConflictImport', 'btnApplyConflictImportTop'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', doApplyConflictImport);
+        });
+        ['btnCancelConflictImport', 'btnCancelConflictImportTop'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', doCancelConflictImport);
+        });
 
         box.querySelectorAll('[data-pull-id]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -5863,6 +5912,12 @@
           reader.onload = function () {
             try {
               const parsed = JSON.parse(reader.result);
+              // 若用户在「导出/导入备份」弹窗里误选了每日稿件 JSON（含 items 和 date），自动转交每日稿件导入流程
+              if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Array.isArray(parsed.items) && !Array.isArray(parsed.records)) {
+                document.getElementById('modalBackup').classList.remove('open');
+                handleDailyPackFileSelected(file);
+                return;
+              }
               if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Array.isArray(parsed.records)) {
                 msgEl.style.color = 'var(--danger)';
                 msgEl.textContent = '文件不是有效的备份格式，已取消恢复（原有数据未受影响）。';
