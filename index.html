@@ -103,7 +103,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 13px 24px;
-      background: rgba(17, 17, 16, 0.86);
+      background: rgba(17, 17, 16, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
@@ -141,7 +141,7 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -169,8 +169,13 @@
       background: var(--accent-soft);
     }
 
+    .nav-link.is-current {
+      color: var(--text-main);
+      background: rgba(244, 238, 228, 0.07);
+    }
+
     /* =========================================================
-       按钮系统（克制的暖琥珀仅用于当前主要行动）
+       按钮系统
        ========================================================= */
     .btn-primary {
       font-size: var(--fs-sm);
@@ -285,18 +290,88 @@
     }
 
     /* =========================================================
-       主工作台布局：左侧流程图 + 右侧操作面板
+       页面容器与「我的创作约定」常驻区
        ========================================================= */
     .page-container {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 24px 96px;
+      padding: 20px 24px 96px;
     }
 
+    .covenant-strip {
+      background: rgba(25, 24, 22, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      margin-bottom: 22px;
+    }
+
+    .covenant-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .covenant-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .covenant-line-muted {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .covenant-line-active {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .covenant-line-active .covenant-mark {
+      color: var(--accent);
+    }
+
+    .covenant-quotes {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .covenant-quote-line {
+      font-family: var(--font-serif);
+      font-size: var(--fs-base);
+      color: #D9D3C7;
+      line-height: 1.68;
+    }
+
+    .covenant-edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .covenant-edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       主工作台布局：左侧流程图 + 右侧操作面板
+       ========================================================= */
     .app-layout {
       display: grid;
-      grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
-      gap: 32px;
+      grid-template-columns: minmax(320px, 396px) minmax(0, 1fr);
+      gap: 28px;
       align-items: start;
     }
 
@@ -305,7 +380,7 @@
        ========================================================= */
     .flow-column {
       position: sticky;
-      top: 76px;
+      top: 72px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -323,7 +398,7 @@
       width: 100%;
       max-width: 344px;
       text-align: center;
-      padding: 13px 16px;
+      padding: 12px 15px;
       border-radius: var(--radius-md);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -352,7 +427,7 @@
 
     .stop-tag {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 12px;
       font-weight: 500;
       color: var(--accent);
@@ -371,14 +446,14 @@
     }
 
     .node-sub {
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: var(--fs-sm);
       color: var(--text-sub);
       line-height: 1.45;
     }
 
     .node-hint {
-      margin-top: 5px;
+      margin-top: 4px;
       font-size: var(--fs-sm);
       color: var(--text-muted);
     }
@@ -387,12 +462,12 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
     .flow-branch-row .flow-node {
       max-width: none;
-      padding: 13px 10px;
+      padding: 12px 10px;
     }
 
     .flow-svg {
@@ -402,11 +477,11 @@
     }
 
     .flow-svg-branch {
-      height: 32px;
+      height: 28px;
     }
 
     .flow-svg-v {
-      height: 22px;
+      height: 20px;
     }
 
     .flow-line {
@@ -421,16 +496,484 @@
     }
 
     /* =========================================================
-       右侧：工作区与随手记面板
+       右侧：今日稿主工作台 + 传统流程面板
        ========================================================= */
     .workspace-column {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       min-width: 0;
       scroll-margin-top: 84px;
     }
 
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .panel-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* 今日稿首屏顶部栏 */
+    .daily-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .daily-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .daily-date-title {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .daily-stat-inline {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-stat-inline strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .daily-stat-inline.is-done strong {
+      color: var(--sage);
+    }
+
+    .daily-stat-toggle {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      padding: 2px 6px;
+      margin-left: -6px;
+      border-radius: 5px;
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .daily-stat-toggle:hover {
+      color: var(--text-main);
+      background: rgba(244, 238, 228, 0.05);
+    }
+
+    .daily-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-breakdown {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 组别切换行 */
+    .group-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      padding: 4px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .group-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-base);
+      font-weight: 500;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .group-tab:hover {
+      color: var(--text-main);
+      background: rgba(244, 238, 228, 0.04);
+    }
+
+    .group-tab.is-active {
+      color: var(--accent-hover);
+      background: #24211C;
+      font-weight: 600;
+    }
+
+    .group-tab-count {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .group-tab.is-active .group-tab-count {
+      color: var(--accent);
+    }
+
+    /* 条目元信息行 */
+    .item-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .item-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-index {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .item-form-label {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .item-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* 原帖 + 角度 + 展开原话 */
+    .item-context-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      font-size: var(--fs-sm);
+    }
+
+    .item-context-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-angle {
+      color: var(--text-sub);
+    }
+
+    .missing-source-warn {
+      color: var(--accent);
+      font-size: var(--fs-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .original-drawer {
+      margin-top: 10px;
+      background: var(--bg-inset);
+      border-left: 2px solid var(--accent-border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 15px;
+      font-family: var(--font-serif);
+      font-size: var(--fs-base);
+      color: #DDD8CE;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 主大文本框 */
+    .daily-editor-wrap {
+      margin-top: 12px;
+    }
+
+    .daily-draft-textarea {
+      width: 100%;
+      min-height: 158px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .daily-draft-textarea:focus {
+      border-color: var(--accent-border);
+      background: #151412;
+    }
+
+    .editor-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 7px;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .save-status-ok {
+      color: var(--text-muted);
+    }
+
+    .save-status-err {
+      color: var(--danger);
+    }
+
+    /* 主操作栏 */
+    .daily-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* 出站核对条 */
+    .outbound-bar {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(226, 174, 110, 0.08);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .outbound-text {
+      font-size: var(--fs-sm);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .outbound-account {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .outbound-url {
+      display: block;
+      margin-top: 2px;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+
+    /* 全部条目跳转列表 */
+    .all-items-drawer {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      border: 1px solid transparent;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .drawer-item-btn:hover {
+      background: rgba(244, 238, 228, 0.045);
+      color: var(--text-main);
+    }
+
+    .drawer-item-btn.is-current {
+      background: #24211C;
+      border-color: var(--accent-border);
+      color: var(--text-main);
+    }
+
+    .drawer-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drawer-item-snippet {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 暂缓提示 / 全部完成提示 */
+    .notice-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+    }
+
+    .notice-box.is-sage {
+      border-color: var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--text-main);
+    }
+
+    .notice-box.is-accent {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text-main);
+    }
+
+    .deferred-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* 折叠补充区 */
+    .extra-details {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .extra-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      transition: color 160ms var(--ease-out);
+    }
+
+    .extra-toggle:hover {
+      color: var(--text-main);
+    }
+
+    .extra-body {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 未送达 / 空状态 */
+    .daily-empty-box {
+      margin-top: 18px;
+      padding: 28px 20px;
+      background: var(--bg-inset);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .daily-empty-title {
+      font-family: var(--font-serif);
+      font-size: var(--fs-lg);
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .daily-empty-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      max-width: 48ch;
+      margin: 0 auto 18px;
+      line-height: 1.7;
+    }
+
+    /* 原有组件样式（保留原基准） */
     .resume-card {
       background: var(--bg-surface);
       border: 1px solid var(--accent-border);
@@ -469,38 +1012,6 @@
       flex-shrink: 0;
     }
 
-    .panel-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .panel-title {
-      font-size: var(--fs-lg);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
-      line-height: 1.35;
-    }
-
-    .panel-desc {
-      font-size: var(--fs-sm);
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
-
-    /* 原话引用块：平静的阅读纸感 */
     .quote-box {
       background: var(--bg-inset);
       border-left: 2px solid var(--accent-border);
@@ -526,7 +1037,6 @@
       margin-top: 0;
     }
 
-    /* 八个问题列表 */
     .question-list {
       display: flex;
       flex-direction: column;
@@ -613,9 +1123,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 表单与随手记 */
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
     }
 
     .form-label {
@@ -626,7 +1139,7 @@
       font-size: var(--fs-sm);
       font-weight: 500;
       color: var(--text-sub);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .form-label span.opt {
@@ -657,7 +1170,7 @@
 
     .textarea-field {
       resize: vertical;
-      min-height: 86px;
+      min-height: 82px;
       line-height: 1.7;
     }
 
@@ -691,17 +1204,16 @@
       color: var(--text-muted);
     }
 
-    .status-none {
+    .status-none, .status-deferred {
       color: var(--accent);
     }
 
     .divider {
       height: 1px;
       background: var(--border-subtle);
-      margin: 20px 0;
+      margin: 18px 0;
     }
 
-    /* 反馈 & 复盘条目 */
     .record-item {
       padding: 18px 0;
       border-top: 1px solid var(--border-subtle);
@@ -818,7 +1330,6 @@
       font-weight: 500;
     }
 
-    /* 分段切换控件（非按钮墙） */
     .segmented-control {
       display: inline-flex;
       align-items: center;
@@ -847,7 +1358,6 @@
       background: #282622;
     }
 
-    /* 随时再记一句：轻量随手收进墙中 */
     .quote-composer {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -917,7 +1427,6 @@
       color: var(--text-muted);
     }
 
-    /* 视图一：浮卡灵感墙（错落瀑布流） */
     .quotes-masonry {
       column-count: 3;
       column-gap: 18px;
@@ -1014,6 +1523,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      flex-wrap: wrap;
     }
 
     .quote-action-link {
@@ -1029,7 +1539,6 @@
       background: var(--accent-soft);
     }
 
-    /* 视图二：时间线视图 */
     .quotes-timeline {
       display: flex;
       flex-direction: column;
@@ -1118,7 +1627,6 @@
       flex-wrap: wrap;
     }
 
-    /* 空状态 */
     .quotes-empty {
       border: 1px dashed var(--border-medium);
       border-radius: var(--radius-lg);
@@ -1151,7 +1659,74 @@
     }
 
     /* =========================================================
-       角落「哪里不顺手？」入口与弹窗
+       换日 / 导入 / 冲突预览弹窗细节
+       ========================================================= */
+    .date-list-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .carryover-item {
+      padding: 10px 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .carryover-text {
+      min-width: 0;
+      flex: 1;
+      font-size: var(--fs-sm);
+      color: var(--text-main);
+    }
+
+    .conflict-card {
+      padding: 12px 14px;
+      background: var(--bg-inset);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      font-size: var(--fs-sm);
+    }
+
+    .conflict-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .conflict-col {
+      padding: 8px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-sub);
+    }
+
+    .validation-list {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* =========================================================
+       角落「哪里不顺手？」入口与通用弹窗
        ========================================================= */
     .friction-fab {
       position: fixed;
@@ -1231,13 +1806,13 @@
     }
 
     .modal-box {
-      width: min(680px, 100%);
-      max-height: 84vh;
+      width: min(700px, 100%);
+      max-height: 86vh;
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-medium);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 24px 26px;
       box-shadow: var(--shadow-float);
     }
 
@@ -1254,7 +1829,7 @@
       font-weight: 600;
     }
 
-    /* 轻量 Toast */
+    /* 轻量 Toast（带撤销入口） */
     .toast {
       position: fixed;
       left: 50%;
@@ -1270,16 +1845,27 @@
       box-shadow: var(--shadow-float);
       opacity: 0;
       pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
     }
 
     .toast.show {
       opacity: 1;
+      pointer-events: auto;
       transform: translateX(-50%) translateY(0);
     }
 
+    .toast-action {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     /* =========================================================
-       响应式适配
+       响应式适配：手机把今日稿放在流程图之前
        ========================================================= */
     @media (max-width: 1040px) {
       .quotes-masonry {
@@ -1302,8 +1888,9 @@
 
       .topbar-right {
         justify-content: flex-start;
-        gap: 6px;
+        gap: 4px;
         margin-left: -8px;
+        overflow-x: auto;
       }
 
       .nav-link {
@@ -1315,12 +1902,27 @@
       }
 
       .page-container {
-        padding: 18px 16px 104px;
+        padding: 16px 14px 104px;
+      }
+
+      .covenant-strip {
+        padding: 12px 14px;
+        margin-bottom: 16px;
+      }
+
+      .covenant-edit-grid,
+      .conflict-compare {
+        grid-template-columns: 1fr;
       }
 
       .app-layout {
         grid-template-columns: 1fr;
         gap: 22px;
+      }
+
+      /* 手机把今日稿放在流程图之前 */
+      .workspace-column {
+        order: -1;
       }
 
       .flow-column {
@@ -1341,7 +1943,18 @@
       }
 
       .panel-card {
-        padding: 18px;
+        padding: 16px;
+      }
+
+      .group-tabs {
+        gap: 4px;
+      }
+
+      .group-tab {
+        flex-direction: column;
+        gap: 2px;
+        padding: 8px 6px;
+        font-size: var(--fs-sm);
       }
 
       .quotes-section {
@@ -1383,6 +1996,7 @@
       <span class="local-note">仅当前浏览器本地保存</span>
     </div>
     <nav class="topbar-right" aria-label="页面导航">
+      <button type="button" class="nav-link is-current" id="btnNavDaily">今日稿</button>
       <button type="button" class="nav-link nav-link-accent tabular" id="btnJumpQuotes">停下来的话</button>
       <button type="button" class="nav-link" id="btnOpenOriginals">本周原话</button>
       <button type="button" class="nav-link" id="btnOpenBackup">导出/导入备份</button>
@@ -1390,26 +2004,26 @@
   </header>
 
   <div class="page-container">
-    <!-- 上半区：流程图 + 工作区 -->
+    <!-- 我的创作约定（紧接站名之下，常驻可读、可就地编辑） -->
+    <section class="covenant-strip" id="covenantArea" aria-label="我的创作约定"></section>
+
+    <!-- 上半区：左侧流程图 + 右侧今日稿主工作台 -->
     <main class="app-layout">
-      <!-- 左侧：可操作的主流程图 -->
+      <!-- 左侧：可操作的主流程图（保留原样） -->
       <section class="flow-column" aria-label="主流程图">
         <div class="flow-canvas">
-          <!-- 顶部起点 -->
           <button type="button" class="flow-node" data-node="why" id="node-why">
             <div class="node-title">观众愿意接着聊什么？</div>
             <div class="node-sub">点击查看「为什么要做这件事」原话</div>
           </button>
 
-          <!-- 分叉连线 SVG -->
-          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
-            <path class="flow-line" d="M 200 0 C 200 16, 98 12, 98 30" />
-            <path class="flow-line" d="M 200 0 C 200 16, 302 12, 302 30" />
-            <polygon class="flow-arrow" points="98,32 94.5,26 101.5,26" />
-            <polygon class="flow-arrow" points="302,32 298.5,26 305.5,26" />
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 200 0 C 200 14, 98 10, 98 26" />
+            <path class="flow-line" d="M 200 0 C 200 14, 302 10, 302 26" />
+            <polygon class="flow-arrow" points="98,28 94.5,22 101.5,22" />
+            <polygon class="flow-arrow" points="302,28 298.5,22 305.5,22" />
           </svg>
 
-          <!-- 左右并行分支 -->
           <div class="flow-branch-row">
             <button type="button" class="flow-node" data-node="observe" id="node-observe">
               <div class="node-title">向外观察</div>
@@ -1422,51 +2036,43 @@
             </button>
           </div>
 
-          <!-- 汇合连线 SVG -->
-          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true">
-            <path class="flow-line" d="M 98 0 C 98 18, 200 14, 200 30" />
-            <path class="flow-line" d="M 302 0 C 302 18, 200 14, 200 30" />
-            <polygon class="flow-arrow" points="200,32 196.5,26 203.5,26" />
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 98 0 C 98 16, 200 12, 200 26" />
+            <path class="flow-line" d="M 302 0 C 302 16, 200 12, 200 26" />
+            <polygon class="flow-arrow" points="200,28 196.5,22 203.5,22" />
           </svg>
 
-          <!-- 汇合节点 -->
           <button type="button" class="flow-node" data-node="respond" id="node-respond">
             <div class="node-title">我有什么亲身经历可以回应？</div>
             <div class="node-sub">把看到的原话与自己的经历连起来</div>
           </button>
 
-          <!-- 垂直连线 -->
-          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
-            <line class="flow-line" x1="200" y1="0" x2="200" y2="20" />
-            <polygon class="flow-arrow" points="200,22 196.5,16 203.5,16" />
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
+            <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
           </svg>
 
-          <!-- 发帖节点 -->
           <button type="button" class="flow-node" data-node="publish" id="node-publish">
             <div class="node-title">写下想法 · 去 X 发帖</div>
             <div class="node-sub">复制草稿、手动发帖、确认已发</div>
           </button>
 
-          <!-- 垂直连线 -->
-          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
-            <line class="flow-line" x1="200" y1="0" x2="200" y2="20" />
-            <polygon class="flow-arrow" points="200,22 196.5,16 203.5,16" />
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
+            <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
           </svg>
 
-          <!-- 反馈节点 -->
           <button type="button" class="flow-node" data-node="feedback" id="node-feedback">
             <div class="node-title">回来看，谁又接着聊了？</div>
             <div class="node-sub">隔日补反馈，记录追问与交流</div>
             <div class="node-hint">反馈可引出下一次观察或追问</div>
           </button>
 
-          <!-- 垂直连线 -->
-          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
-            <line class="flow-line" x1="200" y1="0" x2="200" y2="20" />
-            <polygon class="flow-arrow" points="200,22 196.5,16 203.5,16" />
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="200" y1="0" x2="200" y2="18" />
+            <polygon class="flow-arrow" points="200,20 196.5,14 203.5,14" />
           </svg>
 
-          <!-- 周日复盘节点 -->
           <button type="button" class="flow-node" data-node="review" id="node-review">
             <div class="node-title">周日 · 三问复盘</div>
             <div class="node-sub">按问题回看一周记录，回答三个问题</div>
@@ -1474,20 +2080,18 @@
         </div>
       </section>
 
-      <!-- 右侧：工作区与共享随手记 -->
-      <section class="workspace-column" id="workspaceArea" aria-live="polite">
-        <!-- 动态渲染 -->
-      </section>
+      <!-- 右侧：默认展示「今日稿」，也可切换至原流程节点 / 自由写 -->
+      <section class="workspace-column" id="workspaceArea" aria-live="polite"></section>
     </main>
 
-    <!-- 下半区：停下来的话（浮卡墙 & 时间线） -->
+    <!-- 下半区：停下来的话（浮卡墙 & 时间线，支持「加入今日」） -->
     <section class="quotes-section" id="quotesSection" aria-label="让我停下来的话">
       <div class="quotes-header">
         <div>
           <h2 class="quotes-heading">
             停下来的话<span class="quotes-count" id="quotesCountLabel"></span>
           </h2>
-          <p class="quotes-sub">刷到让你停下来多看一眼的话，随手收进这里；随时可以切到时间线回看，或挑一句顺着写回应。</p>
+          <p class="quotes-sub">刷到让你停下来多看一眼的话，随手收进这里；可切到时间线回看，或直接「加入今日」创作墙。</p>
         </div>
         <div class="segmented-control" role="tablist" aria-label="展示方式">
           <button type="button" role="tab" class="segmented-option" id="tabQuotesCards" data-quote-view="cards">浮卡墙</button>
@@ -1495,7 +2099,6 @@
         </div>
       </div>
 
-      <!-- 轻量随手收录条：随时连续记，不覆盖正在写的草稿 -->
       <div class="quote-composer">
         <textarea
           id="wallQuoteInput"
@@ -1517,7 +2120,6 @@
         </div>
       </div>
 
-      <!-- 动态渲染浮卡墙或时间线 -->
       <div id="quotesBoard"></div>
     </section>
   </div>
@@ -1539,6 +2141,17 @@
     <div id="frictionList" class="friction-list"></div>
   </div>
 
+  <!-- 弹窗：换日 · 导入每日稿件 -->
+  <div class="modal-backdrop" id="modalDailyManage" role="dialog" aria-modal="true" aria-label="换日与导入每日稿件">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">换日 · 导入每日稿件</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalDailyManage">关闭</button>
+      </div>
+      <div id="dailyManageContent"></div>
+    </div>
+  </div>
+
   <!-- 弹窗：本周完整原话 -->
   <div class="modal-backdrop" id="modalOriginals" role="dialog" aria-modal="true" aria-label="本周执行标准原话">
     <div class="modal-box">
@@ -1552,16 +2165,16 @@
 
   <!-- 弹窗：导出与导入备份 -->
   <div class="modal-backdrop" id="modalBackup" role="dialog" aria-modal="true" aria-label="导出与导入备份">
-    <div class="modal-box" style="max-width: 500px;">
+    <div class="modal-box" style="max-width: 520px;">
       <div class="modal-header">
         <div class="modal-title">本地数据备份与恢复</div>
         <button type="button" class="btn-subtle" data-close-modal="modalBackup">关闭</button>
       </div>
       <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 16px;">
-        所有记录、草稿、最后停留位置和周日复盘仅保存在当前浏览器本地，跨日和周末不会自动清空。建议定期导出 JSON 备份。
+        备份包含每日稿件与发布进度、我的创作约定、停下来的话、八问记录、反馈、体验记录和周日复盘。兼容旧版备份导入；若文件解析或校验失败，不会覆盖现有数据。
       </p>
-      <div class="action-row" style="margin-bottom: 18px;">
-        <button type="button" class="btn-primary" id="btnExportJson">导出 JSON 备份</button>
+      <div class="action-row" style="margin-bottom: 16px;">
+        <button type="button" class="btn-primary" id="btnExportJson">导出完整 JSON 备份</button>
         <label class="btn-ghost" style="cursor: pointer;">
           从 JSON 恢复备份
           <input type="file" id="inputImportJson" accept=".json,application/json" style="display: none;" />
@@ -1570,6 +2183,9 @@
       <div id="backupMsg" style="font-size: 13px; color: var(--accent);"></div>
     </div>
   </div>
+
+  <!-- 隐藏的每日稿件文件选择器（方便首页与弹窗共用） -->
+  <input type="file" id="inputDailyPackFile" accept=".json,application/json" style="display: none;" />
 
   <!-- Toast 提示 -->
   <div id="toast" class="toast" role="status"></div>
@@ -1584,6 +2200,33 @@
       const STORAGE_KEY = 'x_week_experiment_2026_12_21_v1';
       const KHAZIX_URL = 'https://x.com/Khazix0918';
       const X_COMPOSE_URL = 'https://x.com/compose/post';
+      const DEFAULT_ACCOUNT = '@imfangtang';
+
+      const GROUP_CONFIG = [
+        { key: 'history', label: '历史改写', target: 10 },
+        { key: 'wall', label: '创作墙', target: 10 },
+        { key: 'gpt', label: 'GPT', target: 20 }
+      ];
+      const GROUP_MAP = {
+        history: { key: 'history', label: '历史改写', target: 10 },
+        wall: { key: 'wall', label: '创作墙', target: 10 },
+        gpt: { key: 'gpt', label: 'GPT', target: 20 }
+      };
+      const FORM_LABELS = {
+        post: '独立帖',
+        reply: '回复',
+        quote: '引用'
+      };
+      const TOTAL_DAILY_TARGET = 40;
+
+      const DEFAULT_COVENANT = {
+        douyinLine: '抖音  1＋1＋X　1 张观点卡 · 1 张热点卡 · 1 条热点视频',
+        xLine: 'X 平台  10＋10＋20　10 条历史改写 · 10 条创作墙回应 · 20 条 GPT 内容',
+        quotes: [
+          '抖音走精品路线，一个东西一定是我反复打磨、精选出来的。',
+          '我抱着做1000条内容、全部没人看、全部被算法打死、全部是垃圾的那种心态去做，心无旁骛，全身心地做。'
+        ]
+      };
 
       const PRESET_QUESTIONS = [
         '怎么涨到第一个1000粉？',
@@ -1649,78 +2292,85 @@
       };
 
       /* =========================================================
-         应用状态（初始完全为空，严禁编造任何数据）
+         北京时间日期与安全工具
          ========================================================= */
-      function createEmptyState() {
-        return {
-          records: [],
-          activeRecordId: null,
-          lastNode: null,
-          reviewAnswers: ['', '', ''],
-          frictions: [],
-          quoteViewMode: 'cards' // 'cards' | 'timeline'
-        };
-      }
-
-      let state = createEmptyState();
-      let currentNode = 'observe';
-      let openedQuestionIdx = null;
-      let showResumeBanner = false;
-      let editorVisible = false;
-      let pendingDeleteQuoteId = null;
-
-      /* =========================================================
-         本地持久化（兼容既有数据）
-         ========================================================= */
-      function showStorageError() {
-        const el = document.getElementById('storageAlert');
-        if (el) el.classList.add('show');
-      }
-
-      function loadState() {
+      function getBeijingDateStr(dateObj) {
+        const d = dateObj || new Date();
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            state = Object.assign(createEmptyState(), parsed);
-            if (!Array.isArray(state.records)) state.records = [];
-            if (!Array.isArray(state.reviewAnswers) || state.reviewAnswers.length !== 3) {
-              state.reviewAnswers = ['', '', ''];
-            }
-            if (!Array.isArray(state.frictions)) state.frictions = [];
-            if (state.quoteViewMode !== 'cards' && state.quoteViewMode !== 'timeline') {
-              state.quoteViewMode = 'cards';
-            }
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Shanghai',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).formatToParts(d);
+          const map = {};
+          parts.forEach(function (p) { map[p.type] = p.value; });
+          if (map.year && map.month && map.day) {
+            return map.year + '-' + map.month + '-' + map.day;
           }
-        } catch (err) {
-          showStorageError();
-        }
+        } catch (e) {}
+        const utc = d.getTime() + d.getTimezoneOffset() * 60000;
+        const bj = new Date(utc + 8 * 3600000);
+        return bj.getFullYear() + '-' +
+          String(bj.getMonth() + 1).padStart(2, '0') + '-' +
+          String(bj.getDate()).padStart(2, '0');
       }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          showStorageError();
-        }
+      function shiftDateStr(dateStr, deltaDays) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+        if (!m) return getBeijingDateStr();
+        const dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + deltaDays));
+        return dt.getUTCFullYear() + '-' +
+          String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' +
+          String(dt.getUTCDate()).padStart(2, '0');
       }
 
-      /* =========================================================
-         工具函数
-         ========================================================= */
-      function uid() {
-        return 'rec_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      function isValidDateStr(str) {
+        if (typeof str !== 'string') return false;
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+        if (!m) return false;
+        const y = Number(m[1]);
+        const mo = Number(m[2]);
+        const d = Number(m[3]);
+        const dt = new Date(Date.UTC(y, mo - 1, d));
+        return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === d;
+      }
+
+      function formatChineseMonthDay(dateStr) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+        if (!m) return dateStr || '';
+        return Number(m[2]) + ' 月 ' + Number(m[3]) + ' 日';
+      }
+
+      function getRelativeDateTitle(dateStr) {
+        const today = getBeijingDateStr();
+        const yesterday = shiftDateStr(today, -1);
+        const md = formatChineseMonthDay(dateStr);
+        if (dateStr === today) return '今日 ' + md;
+        if (dateStr === yesterday) return '昨日 ' + md;
+        return md;
+      }
+
+      function sanitizeHttpUrl(url) {
+        if (typeof url !== 'string') return '';
+        const trimmed = url.trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\/\S+$/i.test(trimmed)) return trimmed;
+        return '';
       }
 
       function escapeHtml(str) {
-        if (!str) return '';
+        if (str === null || str === undefined) return '';
         return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      }
+
+      function uid(prefix) {
+        return (prefix || 'rec_') + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       }
 
       function formatTime(ts) {
@@ -1772,17 +2422,161 @@
         return rec.questionValue.trim();
       }
 
-      function showToast(msg) {
+      /* =========================================================
+         应用状态与向后兼容初始化（不编造数据）
+         ========================================================= */
+      function createDefaultCovenant() {
+        return {
+          douyinLine: DEFAULT_COVENANT.douyinLine,
+          xLine: DEFAULT_COVENANT.xLine,
+          quotes: DEFAULT_COVENANT.quotes.slice()
+        };
+      }
+
+      function createEmptyState() {
+        return {
+          records: [],
+          activeRecordId: null,
+          lastNode: null,
+          reviewAnswers: ['', '', ''],
+          frictions: [],
+          quoteViewMode: 'cards',
+          covenant: createDefaultCovenant(),
+          daily: {
+            packs: {},
+            currentDate: null,
+            currentGroup: 'history',
+            activeItemByDate: {}
+          },
+          viewMode: 'daily'
+        };
+      }
+
+      function normalizeState(rawObj) {
+        const base = createEmptyState();
+        if (!rawObj || typeof rawObj !== 'object') return base;
+
+        base.records = Array.isArray(rawObj.records) ? rawObj.records : [];
+        base.activeRecordId = typeof rawObj.activeRecordId === 'string' ? rawObj.activeRecordId : null;
+        base.lastNode = (typeof rawObj.lastNode === 'string' && NODE_LABELS[rawObj.lastNode]) ? rawObj.lastNode : null;
+        base.reviewAnswers = (Array.isArray(rawObj.reviewAnswers) && rawObj.reviewAnswers.length === 3)
+          ? rawObj.reviewAnswers.map(function (x) { return typeof x === 'string' ? x : ''; })
+          : ['', '', ''];
+        base.frictions = Array.isArray(rawObj.frictions) ? rawObj.frictions : [];
+        base.quoteViewMode = rawObj.quoteViewMode === 'timeline' ? 'timeline' : 'cards';
+
+        if (rawObj.covenant && typeof rawObj.covenant === 'object') {
+          base.covenant = {
+            douyinLine: typeof rawObj.covenant.douyinLine === 'string' && rawObj.covenant.douyinLine.trim()
+              ? rawObj.covenant.douyinLine
+              : DEFAULT_COVENANT.douyinLine,
+            xLine: typeof rawObj.covenant.xLine === 'string' && rawObj.covenant.xLine.trim()
+              ? rawObj.covenant.xLine
+              : DEFAULT_COVENANT.xLine,
+            quotes: Array.isArray(rawObj.covenant.quotes) && rawObj.covenant.quotes.length > 0
+              ? rawObj.covenant.quotes.map(function (q) { return String(q || ''); })
+              : DEFAULT_COVENANT.quotes.slice()
+          };
+        }
+
+        if (rawObj.daily && typeof rawObj.daily === 'object') {
+          base.daily.packs = (rawObj.daily.packs && typeof rawObj.daily.packs === 'object') ? rawObj.daily.packs : {};
+          base.daily.currentDate = isValidDateStr(rawObj.daily.currentDate) ? rawObj.daily.currentDate : null;
+          base.daily.currentGroup = GROUP_MAP[rawObj.daily.currentGroup] ? rawObj.daily.currentGroup : 'history';
+          base.daily.activeItemByDate = (rawObj.daily.activeItemByDate && typeof rawObj.daily.activeItemByDate === 'object')
+            ? rawObj.daily.activeItemByDate
+            : {};
+        }
+
+        base.viewMode = rawObj.viewMode === 'flow' ? 'flow' : 'daily';
+        return base;
+      }
+
+      let state = createEmptyState();
+      let currentNode = 'observe';
+      let openedQuestionIdx = null;
+      let showResumeBanner = false;
+      let editorVisible = false;
+      let pendingDeleteQuoteId = null;
+
+      // 今日稿 UI 瞬时状态（不污染持久化）
+      let covenantEditing = false;
+      let dailyShowBreakdown = false;
+      let dailyShowAllList = false;
+      let dailyShowOriginal = false;
+      let dailyShowExtra = false;
+      let dailyShowOutbound = false;
+      let dailySaveStatus = { ok: true, text: '输入即自动保存' };
+      let lastCheckedBeijingDate = getBeijingDateStr();
+      let pendingImportConflict = null; // { pack, summary, conflicts, selections }
+      let lastImportReportHtml = '';
+
+      /* =========================================================
+         本地持久化（严格容错，写入结果可见）
+         ========================================================= */
+      function showStorageError() {
+        const el = document.getElementById('storageAlert');
+        if (el) el.classList.add('show');
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          state = normalizeState(parsed);
+        } catch (err) {
+          showStorageError();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          dailySaveStatus = { ok: true, text: '已自动保存 · ' + formatClock(Date.now()) };
+          return true;
+        } catch (err) {
+          showStorageError();
+          dailySaveStatus = { ok: false, text: '保存失败，请及时导出 JSON 备份' };
+          return false;
+        }
+      }
+
+      function updateSaveStatusInline() {
+        const el = document.getElementById('dailySaveStatusEl');
+        if (!el) return;
+        el.textContent = dailySaveStatus.text;
+        el.className = dailySaveStatus.ok ? 'save-status-ok' : 'save-status-err';
+      }
+
+      /* =========================================================
+         Toast（支持附带「撤销」动作）
+         ========================================================= */
+      function showToast(msg, actionLabel, actionCb) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
+        el.innerHTML = '';
+        const span = document.createElement('span');
+        span.textContent = msg;
+        el.appendChild(span);
+        if (actionLabel && typeof actionCb === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toast-action';
+          btn.textContent = actionLabel;
+          btn.addEventListener('click', function () {
+            el.classList.remove('show');
+            actionCb();
+          });
+          el.appendChild(btn);
+        }
         el.classList.add('show');
         clearTimeout(showToast._t);
         showToast._t = setTimeout(function () {
           el.classList.remove('show');
-        }, 2200);
+        }, actionLabel ? 5000 : 2400);
       }
 
-      function copyTextSafe(text) {
+      function copyTextSafe(text, customToast) {
         if (!text || !text.trim()) {
           showToast('草稿还是空的，先写一句话吧');
           return false;
@@ -1798,18 +2592,1820 @@
           const ok = document.execCommand('copy');
           document.body.removeChild(ta);
           if (ok) {
-            showToast('已复制草稿（未标记为已发布）');
+            showToast(customToast || '已复制草稿（未计入已发）');
             return true;
           }
-        } catch (e) {
-          // fallback ignored
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(customToast || '已复制草稿（未计入已发）');
+          }).catch(function () {
+            showToast('复制失败，请手动选中复制');
+          });
+          return true;
         }
         showToast('复制失败，请手动选中复制');
         return false;
       }
 
       /* =========================================================
-         记录操作逻辑
+         每日稿件：数据结构、查询、定位、状态流转
+         ========================================================= */
+      function getSelectedDate() {
+        if (isValidDateStr(state.daily.currentDate)) return state.daily.currentDate;
+        return getBeijingDateStr();
+      }
+
+      function getPack(dateStr) {
+        return (state.daily.packs && state.daily.packs[dateStr]) || null;
+      }
+
+      function ensurePackShell(dateStr) {
+        if (!state.daily.packs[dateStr]) {
+          state.daily.packs[dateStr] = {
+            version: 1,
+            date: dateStr,
+            timezone: 'Asia/Shanghai',
+            account: DEFAULT_ACCOUNT,
+            importedAt: Date.now(),
+            sourceLabel: '本地创建',
+            items: []
+          };
+        }
+        return state.daily.packs[dateStr];
+      }
+
+      function getGroupItems(pack, groupKey) {
+        if (!pack || !Array.isArray(pack.items)) return [];
+        return pack.items.filter(function (it) { return it.group === groupKey; });
+      }
+
+      function getPackStats(pack) {
+        const items = (pack && Array.isArray(pack.items)) ? pack.items : [];
+        const byGroup = {
+          history: { total: 0, published: 0, deferred: 0, draft: 0, target: 10 },
+          wall: { total: 0, published: 0, deferred: 0, draft: 0, target: 10 },
+          gpt: { total: 0, published: 0, deferred: 0, draft: 0, target: 20 }
+        };
+        const byForm = {
+          post: { total: 0, published: 0 },
+          reply: { total: 0, published: 0 },
+          quote: { total: 0, published: 0 }
+        };
+        let total = 0;
+        let published = 0;
+        let deferred = 0;
+        let draft = 0;
+
+        items.forEach(function (it) {
+          if (it.movedToDate) return; // 已移至其他日期的昨日旧稿不重复计数
+          total += 1;
+          const g = byGroup[it.group];
+          const f = byForm[it.form] || byForm.post;
+          if (g) g.total += 1;
+          f.total += 1;
+          if (it.status === 'published') {
+            published += 1;
+            if (g) g.published += 1;
+            f.published += 1;
+          } else if (it.status === 'deferred') {
+            deferred += 1;
+            if (g) g.deferred += 1;
+          } else {
+            draft += 1;
+            if (g) g.draft += 1;
+          }
+        });
+
+        return { total: total, published: published, deferred: deferred, draft: draft, byGroup: byGroup, byForm: byForm };
+      }
+
+      function getVisibleGroupItems(pack, groupKey) {
+        return getGroupItems(pack, groupKey).filter(function (it) { return !it.movedToDate; });
+      }
+
+      function pickActiveItemForDate(dateStr, preferredGroup) {
+        const pack = getPack(dateStr);
+        if (!pack || !Array.isArray(pack.items) || pack.items.length === 0) return null;
+
+        const saved = state.daily.activeItemByDate[dateStr];
+        const groupKey = preferredGroup || (saved && GROUP_MAP[saved.group] ? saved.group : state.daily.currentGroup) || 'history';
+        const gItems = getVisibleGroupItems(pack, groupKey);
+
+        // 1. 若未指定换组，优先续上次编辑/停留的那一条
+        if (!preferredGroup && saved && saved.itemId) {
+          const found = pack.items.find(function (it) { return it.id === saved.itemId && !it.movedToDate; });
+          if (found) {
+            state.daily.currentGroup = found.group;
+            return found;
+          }
+        }
+
+        // 2. 当前组内找首条未发（draft），再找暂缓（deferred），再回退第一条
+        if (gItems.length > 0) {
+          if (saved && saved.itemId && saved.group === groupKey) {
+            const exact = gItems.find(function (it) { return it.id === saved.itemId; });
+            if (exact) return exact;
+          }
+          const firstDraft = gItems.find(function (it) { return it.status === 'draft'; });
+          if (firstDraft) return firstDraft;
+          const firstDeferred = gItems.find(function (it) { return it.status === 'deferred'; });
+          if (firstDeferred) return firstDeferred;
+          return gItems[0];
+        }
+
+        // 3. 若该组为空但其他组有条目，仅在非手动切组时兜底定位首个有条目的组
+        if (!preferredGroup) {
+          for (let i = 0; i < GROUP_CONFIG.length; i++) {
+            const list = getVisibleGroupItems(pack, GROUP_CONFIG[i].key);
+            if (list.length > 0) {
+              state.daily.currentGroup = GROUP_CONFIG[i].key;
+              return list.find(function (it) { return it.status === 'draft'; }) || list[0];
+            }
+          }
+        }
+        return null;
+      }
+
+      function setActiveDailyItem(dateStr, item) {
+        if (!item) return;
+        state.daily.currentDate = dateStr;
+        state.daily.currentGroup = item.group;
+        state.daily.activeItemByDate[dateStr] = {
+          itemId: item.id,
+          group: item.group
+        };
+        dailyShowOutbound = false;
+      }
+
+      function findNextUnpublishedInGroup(pack, groupKey, afterItemId) {
+        const list = getVisibleGroupItems(pack, groupKey);
+        if (list.length === 0) return null;
+        const idx = list.findIndex(function (it) { return it.id === afterItemId; });
+        for (let i = idx + 1; i < list.length; i++) {
+          if (list[i].status === 'draft') return list[i];
+        }
+        for (let i = 0; i < idx; i++) {
+          if (list[i].status === 'draft') return list[i];
+        }
+        return null;
+      }
+
+      function findNextUnpublishedAcrossGroups(pack, currentGroupKey, afterItemId) {
+        const same = findNextUnpublishedInGroup(pack, currentGroupKey, afterItemId);
+        if (same) return same;
+        const startG = GROUP_CONFIG.findIndex(function (g) { return g.key === currentGroupKey; });
+        for (let offset = 1; offset < GROUP_CONFIG.length; offset++) {
+          const gKey = GROUP_CONFIG[(startG + offset) % GROUP_CONFIG.length].key;
+          const list = getVisibleGroupItems(pack, gKey);
+          const firstDraft = list.find(function (it) { return it.status === 'draft'; });
+          if (firstDraft) return firstDraft;
+        }
+        return null;
+      }
+
+      /* =========================================================
+         JSON 每日稿件包校验与安全合并
+         ========================================================= */
+      function validateDailyPackJson(raw) {
+        const errors = [];
+        const warnings = [];
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          return { ok: false, errors: ['文件内容不是有效的 JSON 对象。'], warnings: [] };
+        }
+        if (typeof raw.version !== 'number' || raw.version < 1) {
+          errors.push('缺少有效的 version 字段（应为正整数，如 1）。');
+        }
+        if (!isValidDateStr(raw.date)) {
+          errors.push('缺少有效的 date 字段（应为 YYYY-MM-DD 格式的合法日期）。');
+        }
+        if (!Array.isArray(raw.items)) {
+          errors.push('缺少 items 数组。');
+        }
+
+        if (errors.length > 0) {
+          return { ok: false, errors: errors, warnings: warnings };
+        }
+
+        const seenIds = {};
+        const validItems = [];
+        let dupCount = 0;
+        let missingLinkCount = 0;
+
+        raw.items.forEach(function (it, idx) {
+          if (!it || typeof it !== 'object') {
+            errors.push('第 ' + (idx + 1) + ' 条不是有效对象。');
+            return;
+          }
+          const id = typeof it.id === 'string' ? it.id.trim() : '';
+          if (!id) {
+            errors.push('第 ' + (idx + 1) + ' 条缺少稳定 id。');
+            return;
+          }
+          if (seenIds[id]) {
+            dupCount += 1;
+            return;
+          }
+          seenIds[id] = true;
+
+          if (!GROUP_MAP[it.group]) {
+            errors.push('条目 ' + id + ' 的 group 无效（仅支持 history / wall / gpt）。');
+            return;
+          }
+          const form = FORM_LABELS[it.form] ? it.form : null;
+          if (!form) {
+            errors.push('条目 ' + id + ' 的 form 无效（仅支持 post / reply / quote）。');
+            return;
+          }
+          if (typeof it.draft !== 'string') {
+            errors.push('条目 ' + id + ' 缺少 draft 文本字段。');
+            return;
+          }
+
+          let urls = [];
+          if (Array.isArray(it.sourceUrls)) {
+            it.sourceUrls.forEach(function (u) {
+              const safe = sanitizeHttpUrl(u);
+              if (safe) urls.push(safe);
+              else if (typeof u === 'string' && u.trim()) {
+                warnings.push('条目 ' + id + ' 包含无效链接已忽略。');
+              }
+            });
+          } else if (typeof it.sourceUrl === 'string' && it.sourceUrl.trim()) {
+            const safe = sanitizeHttpUrl(it.sourceUrl);
+            if (safe) urls.push(safe);
+          }
+
+          if ((form === 'reply' || form === 'quote') && urls.length === 0) {
+            missingLinkCount += 1;
+          }
+
+          const statusVal = (it.status === 'published' || it.status === 'deferred') ? it.status : 'draft';
+
+          validItems.push({
+            id: id,
+            group: it.group,
+            form: form,
+            suggestedTime: typeof it.suggestedTime === 'string' && it.suggestedTime.trim() ? it.suggestedTime.trim() : null,
+            sourceUrls: urls,
+            original: typeof it.original === 'string' ? it.original : '',
+            angle: typeof it.angle === 'string' ? it.angle : '',
+            draft: it.draft,
+            initialDraft: it.draft,
+            status: statusVal,
+            publishedAt: it.publishedAt || null,
+            publishedDraft: typeof it.publishedDraft === 'string' ? it.publishedDraft : null,
+            publishedRecordId: it.publishedRecordId || null,
+            linkedRecordId: it.linkedRecordId || null,
+            postUrl: sanitizeHttpUrl(it.postUrl || ''),
+            questionType: it.questionType || 'none',
+            questionValue: typeof it.questionValue === 'string' ? it.questionValue : '',
+            feedbackState: it.feedbackState || 'unfilled',
+            feedbackText: typeof it.feedbackText === 'string' ? it.feedbackText : '',
+            notes: typeof it.notes === 'string' ? it.notes : '',
+            userEdited: false,
+            updatedAt: Date.now()
+          });
+        });
+
+        if (dupCount > 0) {
+          warnings.push('文件内发现 ' + dupCount + ' 条重复 ID，已自动去重保留首条。');
+        }
+        if (missingLinkCount > 0) {
+          warnings.push('有 ' + missingLinkCount + ' 条回复/引用暂缺目标链接，发布前会提醒补来源。');
+        }
+        if (validItems.length === 0) {
+          errors.push('items 中没有可导入的有效条目。');
+        } else if (validItems.length < TOTAL_DAILY_TARGET) {
+          warnings.push('本次稿包共 ' + validItems.length + ' 条（距 40 条少 ' + (TOTAL_DAILY_TARGET - validItems.length) + ' 条，页面将如实显示缺口）。');
+        }
+
+        if (errors.length > 0) {
+          return { ok: false, errors: errors, warnings: warnings };
+        }
+
+        const pack = {
+          version: raw.version,
+          date: raw.date,
+          timezone: typeof raw.timezone === 'string' && raw.timezone ? raw.timezone : 'Asia/Shanghai',
+          account: typeof raw.account === 'string' && raw.account.trim() ? raw.account.trim() : DEFAULT_ACCOUNT,
+          items: validItems
+        };
+        return { ok: true, pack: pack, errors: [], warnings: warnings };
+      }
+
+      function normalizeUrlsKey(urls) {
+        return (Array.isArray(urls) ? urls : []).join('\n');
+      }
+
+      function analyzePackMerge(incomingPack) {
+        const existingPack = getPack(incomingPack.date);
+        const existingMap = {};
+        if (existingPack && Array.isArray(existingPack.items)) {
+          existingPack.items.forEach(function (it) { existingMap[it.id] = it; });
+        }
+
+        const toAdd = [];
+        const skippedSame = [];
+        const conflicts = [];
+
+        incomingPack.items.forEach(function (inc) {
+          const cur = existingMap[inc.id];
+          if (!cur) {
+            toAdd.push(inc);
+            return;
+          }
+          // 比较正文/原话/角度/链接是否完全一致
+          const sameContent =
+            cur.draft === inc.draft &&
+            cur.original === inc.original &&
+            cur.angle === inc.angle &&
+            normalizeUrlsKey(cur.sourceUrls) === normalizeUrlsKey(inc.sourceUrls);
+
+          // 若本地已经改稿/暂缓/已发，且 incoming 内容与当初导入的 initialDraft 也一样，则直接跳过（重复导入同一个首包不产生假冲突！）
+          const sameAsInitial =
+            cur.initialDraft === inc.draft &&
+            cur.original === inc.original &&
+            cur.angle === inc.angle &&
+            normalizeUrlsKey(cur.sourceUrls) === normalizeUrlsKey(inc.sourceUrls);
+
+          if (sameContent || sameAsInitial) {
+            skippedSame.push(inc.id);
+          } else {
+            conflicts.push({ id: inc.id, local: cur, incoming: inc });
+          }
+        });
+
+        return { toAdd: toAdd, skippedSame: skippedSame, conflicts: conflicts };
+      }
+
+      function applyPackMerge(incomingPack, sourceLabel, conflictChoices, shouldJump) {
+        const existing = getPack(incomingPack.date);
+        const target = existing || {
+          version: incomingPack.version,
+          date: incomingPack.date,
+          timezone: incomingPack.timezone,
+          account: incomingPack.account,
+          importedAt: Date.now(),
+          sourceLabel: sourceLabel || '手动导入',
+          items: []
+        };
+        if (!existing) {
+          state.daily.packs[incomingPack.date] = target;
+        } else {
+          target.account = target.account || incomingPack.account;
+        }
+
+        const existingMap = {};
+        target.items.forEach(function (it, idx) { existingMap[it.id] = idx; });
+
+        let added = 0;
+        let updated = 0;
+        let kept = 0;
+
+        incomingPack.items.forEach(function (inc) {
+          const idx = existingMap[inc.id];
+          if (idx === undefined) {
+            target.items.push(inc);
+            added += 1;
+          } else {
+            const choice = conflictChoices && conflictChoices[inc.id];
+            if (choice === 'incoming') {
+              const prev = target.items[idx];
+              target.items[idx] = Object.assign({}, prev, {
+                group: inc.group,
+                form: inc.form,
+                suggestedTime: inc.suggestedTime,
+                sourceUrls: inc.sourceUrls,
+                original: inc.original,
+                angle: inc.angle,
+                draft: inc.draft,
+                initialDraft: inc.draft,
+                updatedAt: Date.now()
+              });
+              updated += 1;
+            } else {
+              kept += 1;
+            }
+          }
+        });
+
+        if (shouldJump) {
+          state.daily.currentDate = incomingPack.date;
+          state.viewMode = 'daily';
+          const picked = pickActiveItemForDate(incomingPack.date);
+          if (picked) setActiveDailyItem(incomingPack.date, picked);
+        }
+
+        saveState();
+        updateNavActive();
+        updateFlowNodes();
+        renderWorkspace();
+        renderQuotesSection();
+        return { added: added, updated: updated, kept: kept, total: target.items.length };
+      }
+
+      function tryAutoFetchDailyPack(dateStr, silent) {
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+          return Promise.resolve({ loaded: false, reason: 'file-protocol' });
+        }
+        return fetch('./daily/' + dateStr + '.json', { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) return { loaded: false, reason: 'not-found' };
+            return res.json().then(function (raw) {
+              const check = validateDailyPackJson(raw);
+              if (!check.ok) {
+                return { loaded: false, reason: 'invalid', errors: check.errors };
+              }
+              if (check.pack.date !== dateStr) {
+                return { loaded: false, reason: 'date-mismatch' };
+              }
+              const analysis = analyzePackMerge(check.pack);
+              if (analysis.toAdd.length === 0 && analysis.conflicts.length === 0) {
+                return { loaded: false, reason: 'already-loaded' };
+              }
+              // 自动拉取永远默认保留本地编辑，绝不覆盖冲突项
+              const result = applyPackMerge(check.pack, '本地 daily/' + dateStr + '.json', {}, false);
+              if (!silent && result.added > 0) {
+                showToast('已自动载入 ' + formatChineseMonthDay(dateStr) + ' 稿件（' + result.added + ' 条）');
+              }
+              return { loaded: true, result: result };
+            });
+          })
+          .catch(function () {
+            return { loaded: false, reason: 'fetch-error' };
+          });
+      }
+
+      /* =========================================================
+         发布确认与撤销（与历史记录 / 反馈 / 复盘打通且不覆盖历史）
+         ========================================================= */
+      function confirmPublishDailyItem(dateStr, itemId) {
+        const pack = getPack(dateStr);
+        if (!pack) return;
+        const item = pack.items.find(function (it) { return it.id === itemId; });
+        if (!item) return;
+        if (!item.draft || !item.draft.trim()) {
+          showToast('成稿还是空的，先写内容再确认发布');
+          return;
+        }
+
+        const now = Date.now();
+        item.status = 'published';
+        item.publishedAt = now;
+        item.publishedDraft = item.draft;
+        item.updatedAt = now;
+
+        // 关联原记录或保存独立发布记录，绝不覆盖已发历史
+        let linked = item.linkedRecordId
+          ? state.records.find(function (r) { return r.id === item.linkedRecordId; })
+          : null;
+
+        if (linked && linked.status !== 'published') {
+          linked.draft = item.draft;
+          linked.status = 'published';
+          linked.publishedAt = now;
+          linked.updatedAt = now;
+          if (item.postUrl) linked.postUrl = item.postUrl;
+          if (item.questionValue) {
+            linked.questionType = item.questionType;
+            linked.questionValue = item.questionValue;
+          }
+          linked.dailyDate = dateStr;
+          linked.dailyItemId = item.id;
+          item.publishedRecordId = linked.id;
+          item.reusedExistingDraftRecord = true;
+        } else {
+          const pubRec = {
+            id: uid('pub_'),
+            createdAt: now,
+            updatedAt: now,
+            quote: item.original || '',
+            sourceUrl: (item.sourceUrls && item.sourceUrls[0]) || '',
+            questionType: item.questionType || 'none',
+            questionValue: item.questionValue || '',
+            draft: item.draft,
+            status: 'published',
+            postUrl: item.postUrl || '',
+            publishedAt: now,
+            feedbackState: item.feedbackState || 'unfilled',
+            feedbackText: item.feedbackText || '',
+            feedbackUpdatedAt: item.feedbackText ? now : null,
+            dailyDate: dateStr,
+            dailyItemId: item.id,
+            sourceRecordId: item.linkedRecordId || null,
+            fromDailyPack: true
+          };
+          state.records.unshift(pubRec);
+          item.publishedRecordId = pubRec.id;
+          item.reusedExistingDraftRecord = false;
+        }
+
+        // 自动进下一条未发
+        const nextItem = findNextUnpublishedAcrossGroups(pack, item.group, item.id);
+        if (nextItem) {
+          setActiveDailyItem(dateStr, nextItem);
+        }
+
+        saveState();
+        renderWorkspace();
+        renderQuotesSection();
+
+        const stats = getPackStats(pack);
+        showToast(
+          '已确认发布（今日已发 ' + stats.published + '/' + stats.total + '）',
+          '撤销',
+          function () { undoPublishDailyItem(dateStr, itemId); }
+        );
+      }
+
+      function undoPublishDailyItem(dateStr, itemId) {
+        const pack = getPack(dateStr);
+        if (!pack) return;
+        const item = pack.items.find(function (it) { return it.id === itemId; });
+        if (!item || item.status !== 'published') return;
+
+        item.status = 'draft';
+        item.publishedAt = null;
+        item.updatedAt = Date.now();
+
+        if (item.publishedRecordId) {
+          const idx = state.records.findIndex(function (r) { return r.id === item.publishedRecordId; });
+          if (idx !== -1) {
+            if (item.reusedExistingDraftRecord) {
+              state.records[idx].status = 'draft';
+              state.records[idx].publishedAt = null;
+            } else {
+              state.records.splice(idx, 1);
+            }
+          }
+          item.publishedRecordId = null;
+          item.reusedExistingDraftRecord = false;
+        }
+
+        setActiveDailyItem(dateStr, item);
+        saveState();
+        renderWorkspace();
+        renderQuotesSection();
+        showToast('已撤销发布，恢复为草稿');
+      }
+
+      function deferDailyItem(dateStr, itemId) {
+        const pack = getPack(dateStr);
+        if (!pack) return;
+        const item = pack.items.find(function (it) { return it.id === itemId; });
+        if (!item) return;
+
+        if (item.status === 'deferred') {
+          item.status = 'draft';
+          item.updatedAt = Date.now();
+          saveState();
+          renderWorkspace();
+          showToast('已恢复为待发');
+          return;
+        }
+
+        item.status = 'deferred';
+        item.updatedAt = Date.now();
+
+        // 暂缓后在同组内跳到下一条未发（不误跳走、若全暂缓则留在本组并列出暂缓项）
+        const nextSame = findNextUnpublishedInGroup(pack, item.group, item.id);
+        if (nextSame) {
+          setActiveDailyItem(dateStr, nextSame);
+        }
+        saveState();
+        renderWorkspace();
+        showToast('已设为「稍后再看」（不计入已发）');
+      }
+
+      function syncDailyItemFeedbackToRecord(item) {
+        if (!item || !item.publishedRecordId) return;
+        const rec = state.records.find(function (r) { return r.id === item.publishedRecordId; });
+        if (!rec) return;
+        rec.postUrl = item.postUrl || '';
+        rec.feedbackText = item.feedbackText || '';
+        rec.feedbackState = item.feedbackState || 'unfilled';
+        rec.feedbackUpdatedAt = Date.now();
+        rec.questionType = item.questionType || 'none';
+        rec.questionValue = item.questionValue || '';
+      }
+
+      /* =========================================================
+         昨日未发稿：主动移入今日空位（绝不挤掉今日稿件）
+         ========================================================= */
+      function getPreviousUnfinishedItems(targetDateStr) {
+        const allDates = Object.keys(state.daily.packs || {})
+          .filter(function (d) { return d < targetDateStr; })
+          .sort(function (a, b) { return b.localeCompare(a); });
+        const result = [];
+        allDates.forEach(function (d) {
+          const pack = state.daily.packs[d];
+          if (!pack || !Array.isArray(pack.items)) return;
+          pack.items.forEach(function (it) {
+            if ((it.status === 'draft' || it.status === 'deferred') && !it.movedToDate) {
+              result.push({ fromDate: d, item: it });
+            }
+          });
+        });
+        return result;
+      }
+
+      function pullItemToDateOpenSlot(fromDate, itemId, targetDateStr) {
+        const srcPack = getPack(fromDate);
+        if (!srcPack) return;
+        const srcItem = srcPack.items.find(function (it) { return it.id === itemId; });
+        if (!srcItem || srcItem.movedToDate) return;
+
+        const targetPack = ensurePackShell(targetDateStr);
+        const groupInfo = GROUP_MAP[srcItem.group] || GROUP_MAP.history;
+        const curGroupItems = getVisibleGroupItems(targetPack, srcItem.group);
+
+        if (curGroupItems.length >= groupInfo.target) {
+          showToast('今日「' + groupInfo.label + '」已有 ' + curGroupItems.length + '/' + groupInfo.target + ' 条，不挤掉今日稿件');
+          return;
+        }
+
+        const newItem = Object.assign({}, srcItem, {
+          id: srcItem.id + '_from_' + fromDate.replace(/-/g, ''),
+          status: 'draft',
+          movedToDate: null,
+          carriedFromDate: fromDate,
+          carriedFromId: srcItem.id,
+          publishedAt: null,
+          publishedRecordId: null,
+          updatedAt: Date.now()
+        });
+
+        srcItem.movedToDate = targetDateStr;
+        srcItem.updatedAt = Date.now();
+        targetPack.items.push(newItem);
+
+        state.daily.currentDate = targetDateStr;
+        state.viewMode = 'daily';
+        setActiveDailyItem(targetDateStr, newItem);
+        saveState();
+        renderDailyManageModal();
+        renderWorkspace();
+        showToast('已移入 ' + formatChineseMonthDay(targetDateStr) + ' 的「' + groupInfo.label + '」空位');
+      }
+
+      /* =========================================================
+         原墙卡片 -> 「加入今日」创作墙（关联原卡 ID，同一素材可再写）
+         ========================================================= */
+      function addWallRecordToToday(recordId) {
+        const rec = state.records.find(function (r) { return r.id === recordId; });
+        if (!rec || !rec.quote || !rec.quote.trim()) return;
+
+        const targetDate = getSelectedDate();
+        const pack = ensurePackShell(targetDate);
+        const wallItems = getVisibleGroupItems(pack, 'wall');
+        if (wallItems.length >= GROUP_MAP.wall.target) {
+          showToast('该日「创作墙」已有 ' + wallItems.length + '/' + GROUP_MAP.wall.target + ' 条，不挤掉已有稿件；可换日或点「写回应」');
+          return;
+        }
+
+        const safeUrl = sanitizeHttpUrl(rec.sourceUrl || '');
+        const newItem = {
+          id: uid('wall_'),
+          group: 'wall',
+          form: safeUrl ? 'reply' : 'post',
+          suggestedTime: null,
+          sourceUrls: safeUrl ? [safeUrl] : [],
+          original: rec.quote.trim(),
+          angle: '',
+          draft: rec.status === 'published' ? '' : (rec.draft || ''),
+          initialDraft: '',
+          status: 'draft',
+          publishedAt: null,
+          publishedDraft: null,
+          publishedRecordId: null,
+          linkedRecordId: rec.id,
+          postUrl: '',
+          questionType: rec.questionType || 'none',
+          questionValue: rec.questionValue || '',
+          feedbackState: 'unfilled',
+          feedbackText: '',
+          notes: '',
+          userEdited: true,
+          updatedAt: Date.now()
+        };
+
+        pack.items.push(newItem);
+        state.viewMode = 'daily';
+        state.daily.currentDate = targetDate;
+        setActiveDailyItem(targetDate, newItem);
+        dailyShowOriginal = true;
+        saveState();
+        updateNavActive();
+        updateFlowNodes();
+        renderWorkspace();
+        renderQuotesSection();
+
+        const ws = document.getElementById('workspaceArea');
+        if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () {
+          const ta = document.getElementById('dailyDraftInput');
+          if (ta) ta.focus();
+        }, 200);
+        showToast('已加入 ' + formatChineseMonthDay(targetDate) + '「创作墙」并关联原卡');
+      }
+
+      /* =========================================================
+         渲染「我的创作约定」常驻区
+         ========================================================= */
+      function renderCovenant() {
+        const container = document.getElementById('covenantArea');
+        if (!container) return;
+        const cov = state.covenant || createDefaultCovenant();
+
+        if (covenantEditing) {
+          container.innerHTML =
+            '<div class="covenant-edit-form">' +
+              '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">' +
+                '<div style="font-size:13px; font-weight:600; color:var(--accent);">编辑「我的创作约定」（仅保存在本站本地）</div>' +
+                '<div style="display:flex; gap:8px;">' +
+                  '<button type="button" class="btn-subtle" id="btnCovenantReset">恢复默认</button>' +
+                  '<button type="button" class="btn-subtle" id="btnCovenantCancel">取消</button>' +
+                  '<button type="button" class="btn-primary" id="btnCovenantSave">保存</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="covenant-edit-grid">' +
+                '<div>' +
+                  '<label class="form-label" for="covDouyin">抖音约定（弱化显示）</label>' +
+                  '<input id="covDouyin" type="text" class="input-field" value="' + escapeHtml(cov.douyinLine) + '" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="form-label" for="covX">X 平台约定（本站加重）</label>' +
+                  '<input id="covX" type="text" class="input-field" value="' + escapeHtml(cov.xLine) + '" />' +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                '<label class="form-label" for="covQuotes">个人原话（每行一句，常驻可读）</label>' +
+                '<textarea id="covQuotes" class="textarea-field" style="min-height:76px;">' + escapeHtml((cov.quotes || []).join('\n')) + '</textarea>' +
+              '</div>' +
+            '</div>';
+
+          document.getElementById('btnCovenantCancel').addEventListener('click', function () {
+            covenantEditing = false;
+            renderCovenant();
+          });
+          document.getElementById('btnCovenantReset').addEventListener('click', function () {
+            state.covenant = createDefaultCovenant();
+            covenantEditing = false;
+            saveState();
+            renderCovenant();
+            showToast('已恢复默认创作约定');
+          });
+          document.getElementById('btnCovenantSave').addEventListener('click', function () {
+            const dy = document.getElementById('covDouyin').value.trim();
+            const xl = document.getElementById('covX').value.trim();
+            const qs = document.getElementById('covQuotes').value
+              .split(/\r?\n/)
+              .map(function (s) { return s.trim(); })
+              .filter(Boolean);
+            state.covenant = {
+              douyinLine: dy || DEFAULT_COVENANT.douyinLine,
+              xLine: xl || DEFAULT_COVENANT.xLine,
+              quotes: qs.length > 0 ? qs : DEFAULT_COVENANT.quotes.slice()
+            };
+            covenantEditing = false;
+            saveState();
+            renderCovenant();
+            showToast('创作约定已保存到本地');
+          });
+          return;
+        }
+
+        // X 平台这一行突出前缀
+        let xLineHtml = escapeHtml(cov.xLine);
+        if (cov.xLine.indexOf('X 平台') === 0) {
+          const rest = cov.xLine.slice(4);
+          xLineHtml = '<span class="covenant-mark">X 平台</span>' + escapeHtml(rest);
+        }
+
+        container.innerHTML =
+          '<div class="covenant-top">' +
+            '<div class="covenant-lines">' +
+              '<div class="covenant-line-muted">' + escapeHtml(cov.douyinLine) + '</div>' +
+              '<div class="covenant-line-active">' + xLineHtml + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn-subtle" id="btnCovenantEdit" style="flex-shrink:0;">编辑约定</button>' +
+          '</div>' +
+          '<div class="covenant-quotes">' +
+            (cov.quotes || []).map(function (q) {
+              return '<p class="covenant-quote-line">' + escapeHtml(q) + '</p>';
+            }).join('') +
+          '</div>';
+
+        document.getElementById('btnCovenantEdit').addEventListener('click', function () {
+          covenantEditing = true;
+          renderCovenant();
+        });
+      }
+
+      /* =========================================================
+         渲染右侧默认视图：「今日稿」主工作台
+         ========================================================= */
+      function renderDailyWorkbench() {
+        const dateStr = getSelectedDate();
+        const pack = getPack(dateStr);
+        const stats = getPackStats(pack);
+        const currentGroup = state.daily.currentGroup || 'history';
+        const activeItem = pickActiveItemForDate(dateStr, null);
+        const groupItems = getVisibleGroupItems(pack, currentGroup);
+        const groupItemIndex = activeItem && activeItem.group === currentGroup
+          ? groupItems.findIndex(function (it) { return it.id === activeItem.id; })
+          : -1;
+        const displayItem = (groupItemIndex !== -1) ? groupItems[groupItemIndex] : (groupItems[0] || null);
+        const displayIdx = displayItem ? groupItems.findIndex(function (it) { return it.id === displayItem.id; }) : -1;
+
+        const preparedText = stats.total < TOTAL_DAILY_TARGET && stats.total > 0
+          ? '已备 <strong>' + stats.total + '/' + TOTAL_DAILY_TARGET + '</strong>（缺 ' + (TOTAL_DAILY_TARGET - stats.total) + '）'
+          : '已备 <strong>' + stats.total + '/' + TOTAL_DAILY_TARGET + '</strong>';
+        const publishedDenom = stats.total > 0 ? stats.total : TOTAL_DAILY_TARGET;
+        const isAllDone = stats.total > 0 && stats.published === stats.total;
+        const prevUnfinished = getPreviousUnfinishedItems(dateStr);
+
+        let html = '<div class="panel-card" id="dailyWorkbenchCard">';
+
+        // 1. 顶部一行：日期 + 已备 + 已发（可展开各形式） + 换日·导入 + 自由写
+        html +=
+          '<div class="daily-head">' +
+            '<div class="daily-head-left">' +
+              '<div class="daily-date-title">' + escapeHtml(getRelativeDateTitle(dateStr)) + '</div>' +
+              '<span class="daily-stat-inline">' + preparedText + '</span>' +
+              '<button type="button" class="daily-stat-toggle" id="btnToggleBreakdown" aria-expanded="' + String(dailyShowBreakdown) + '">' +
+                '<span class="daily-stat-inline' + (isAllDone ? ' is-done' : '') + '">已发 <strong>' + stats.published + '/' + publishedDenom + '</strong> ' + (dailyShowBreakdown ? '▴' : '▾') + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="daily-head-actions">' +
+              '<button type="button" class="btn-ghost" id="btnOpenDailyManage">换日 · 导入' +
+                (prevUnfinished.length > 0 ? '（旧未发 ' + prevUnfinished.length + '）' : '') +
+              '</button>' +
+              '<button type="button" class="btn-subtle" id="btnFreeWrite">自由写</button>' +
+            '</div>' +
+          '</div>';
+
+        // 可展开的各形式统计
+        if (dailyShowBreakdown) {
+          html +=
+            '<div class="form-breakdown">' +
+              '<span>独立帖：已发 ' + stats.byForm.post.published + ' / ' + stats.byForm.post.total + '</span>' +
+              '<span>回复：已发 ' + stats.byForm.reply.published + ' / ' + stats.byForm.reply.total + '</span>' +
+              '<span>引用：已发 ' + stats.byForm.quote.published + ' / ' + stats.byForm.quote.total + '</span>' +
+            '</div>';
+        }
+
+        // 2. 组别栏（可点，互不重复计数）
+        html +=
+          '<div class="group-tabs" role="tablist" aria-label="今日稿分组">' +
+            GROUP_CONFIG.map(function (g) {
+              const gs = stats.byGroup[g.key];
+              let countText = gs.published + '/' + g.target;
+              if (gs.total > 0 && gs.total < g.target) {
+                countText = gs.published + '/' + gs.total + ' · 缺' + (g.target - gs.total);
+              } else if (gs.total === 0 && stats.total > 0) {
+                countText = '0/0 · 缺' + g.target;
+              } else if (gs.total > g.target) {
+                countText = gs.published + '/' + gs.total;
+              }
+              return (
+                '<button type="button" role="tab" class="group-tab' + (currentGroup === g.key ? ' is-active' : '') + '" data-daily-group="' + g.key + '" aria-selected="' + String(currentGroup === g.key) + '">' +
+                  '<span>' + escapeHtml(g.label) + '</span>' +
+                  '<span class="group-tab-count">' + countText + '</span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>';
+
+        // 3. 若当天没有稿包（今日稿未送达）
+        if (!pack || stats.total === 0) {
+          html +=
+            '<div class="daily-empty-box">' +
+              '<div class="daily-empty-title">今日稿未送达</div>' +
+              '<div class="daily-empty-desc">' +
+                '静态页面本身无法每天自动生成新稿。请先完成备稿 JSON，再点击下方按钮手动导入；若通过同源本地服务访问，放入 <code>daily/' + escapeHtml(dateStr) + '.json</code> 后也会自动检查载入。' +
+              '</div>' +
+              '<div class="action-row" style="justify-content:center;">' +
+                '<button type="button" class="btn-primary" id="btnQuickImportPack">导入每日稿件 JSON</button>' +
+                '<button type="button" class="btn-ghost" id="btnEmptyOpenManage">切换日期 / 看昨日未发</button>' +
+              '</div>' +
+            '</div>';
+          html += '</div>';
+          return html;
+        }
+
+        // 三组全部发完的平静回看提示（不清空）
+        if (isAllDone) {
+          html +=
+            '<div class="notice-box is-sage">' +
+              '这一天的 ' + stats.total + ' 条稿件已全部确认发布。所有原文、发布版本和反馈都保留在这里，随时可以切回任意一条回看，不会清空。' +
+            '</div>';
+        }
+
+        // 当前组为空但其他组有条目
+        if (!displayItem) {
+          const gLabel = GROUP_MAP[currentGroup] ? GROUP_MAP[currentGroup].label : currentGroup;
+          const gTarget = GROUP_MAP[currentGroup] ? GROUP_MAP[currentGroup].target : 0;
+          html +=
+            '<div class="daily-empty-box">' +
+              '<div class="daily-empty-title">「' + escapeHtml(gLabel) + '」暂无稿件（缺 ' + gTarget + ' 条）</div>' +
+              '<div class="daily-empty-desc">不会自动拿昨天的旧稿充数。你可以切到其他组继续，或从下方「停下来的话」点「加入今日」，或在「换日 · 导入」里主动移入昨日未发稿。</div>' +
+            '</div>';
+          html += '</div>';
+          return html;
+        }
+
+        // 确保 activeItemByDate 同步为正在展示的条目
+        state.daily.activeItemByDate[dateStr] = { itemId: displayItem.id, group: displayItem.group };
+
+        const curGroupStats = stats.byGroup[currentGroup];
+        const allRemainingDeferred = curGroupStats.draft === 0 && curGroupStats.deferred > 0;
+        const deferredList = groupItems.filter(function (it) { return it.status === 'deferred'; });
+
+        // 4. 当前条目元信息行
+        const statusBadge = displayItem.status === 'published'
+          ? '<span class="status-text status-published">已发 · ' + formatClock(displayItem.publishedAt) + '</span>'
+          : (displayItem.status === 'deferred'
+            ? '<span class="status-text status-deferred">稍后再看</span>'
+            : '');
+
+        html +=
+          '<div class="item-meta-row">' +
+            '<div class="item-meta-left">' +
+              '<span class="item-index">第 ' + (displayIdx + 1) + ' / ' + groupItems.length + ' 条</span>' +
+              '<span class="item-form-label">' + escapeHtml(FORM_LABELS[displayItem.form] || '独立帖') + '</span>' +
+              (displayItem.suggestedTime ? '<span>建议 ' + escapeHtml(displayItem.suggestedTime) + '</span>' : '') +
+              statusBadge +
+              (displayItem.carriedFromDate ? '<span style="color:var(--text-muted);">来自 ' + escapeHtml(formatChineseMonthDay(displayItem.carriedFromDate)) + '</span>' : '') +
+            '</div>' +
+            '<div class="item-meta-right">' +
+              '<button type="button" class="btn-subtle" id="btnPrevItem"' + (displayIdx <= 0 ? ' disabled style="opacity:0.4; cursor:default;"' : '') + '>上一条</button>' +
+              '<button type="button" class="btn-subtle" id="btnNextItem"' + (displayIdx >= groupItems.length - 1 ? ' disabled style="opacity:0.4; cursor:default;"' : '') + '>下一条</button>' +
+              '<button type="button" class="btn-subtle" id="btnToggleAllItems">' + (dailyShowAllList ? '收起列表' : '全部条目') + '</button>' +
+            '</div>' +
+          '</div>';
+
+        // 若本组剩余全为暂缓，明确列出暂缓项，不误报完成
+        if (allRemainingDeferred) {
+          html +=
+            '<div class="notice-box is-accent">' +
+              '<div>本组还有 ' + deferredList.length + ' 条处于「稍后再看」，尚未发完（点任一条可继续处理）：</div>' +
+              '<div class="deferred-list">' +
+                deferredList.map(function (it) {
+                  const idx = groupItems.findIndex(function (x) { return x.id === it.id; });
+                  const snip = (it.angle || it.draft || '').trim();
+                  return (
+                    '<button type="button" class="drawer-item-btn' + (it.id === displayItem.id ? ' is-current' : '') + '" data-jump-item="' + escapeHtml(it.id) + '">' +
+                      '<span class="drawer-item-left">' +
+                        '<span class="tabular" style="color:var(--accent);">#' + (idx + 1) + '</span>' +
+                        '<span class="drawer-item-snippet">' + escapeHtml(snip.slice(0, 46) || '（无正文）') + '</span>' +
+                      '</span>' +
+                      '<span class="status-text status-deferred">稍后再看</span>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>';
+        }
+
+        // 全部条目列表（按原顺序稳定排列，可直接跳转）
+        if (dailyShowAllList) {
+          html +=
+            '<div class="all-items-drawer" aria-label="本组全部条目">' +
+              groupItems.map(function (it, idx) {
+                const stText = it.status === 'published'
+                  ? '<span class="status-text status-published">已发</span>'
+                  : (it.status === 'deferred'
+                    ? '<span class="status-text status-deferred">暂缓</span>'
+                    : '<span class="status-text status-draft">待发</span>');
+                const snip = (it.angle ? it.angle + ' — ' : '') + (it.draft || '');
+                return (
+                  '<button type="button" class="drawer-item-btn' + (it.id === displayItem.id ? ' is-current' : '') + '" data-jump-item="' + escapeHtml(it.id) + '">' +
+                    '<span class="drawer-item-left">' +
+                      '<span class="tabular" style="color:var(--text-muted); width:24px; flex-shrink:0;">' + (idx + 1) + '.</span>' +
+                      '<span style="color:var(--accent); flex-shrink:0;">' + escapeHtml(FORM_LABELS[it.form] || '帖') + '</span>' +
+                      '<span class="drawer-item-snippet">' + escapeHtml(snip.slice(0, 52) || '（空白）') + '</span>' +
+                    '</span>' +
+                    stText +
+                  '</button>'
+                );
+              }).join('') +
+            '</div>';
+        }
+
+        // 5. 原帖链接 + 为什么值得再写（angle）+ 展开原话
+        const urls = Array.isArray(displayItem.sourceUrls) ? displayItem.sourceUrls.filter(Boolean) : [];
+        const needsSource = (displayItem.form === 'reply' || displayItem.form === 'quote') && urls.length === 0;
+        const linkBaseLabel = displayItem.form === 'reply' ? '原评论' : '原帖';
+
+        let sourceLinksHtml = '';
+        if (urls.length > 0) {
+          sourceLinksHtml = urls.map(function (u, i) {
+            const safe = sanitizeHttpUrl(u);
+            if (!safe) return '';
+            const label = urls.length > 1 ? linkBaseLabel + ' ' + (i + 1) + ' ↗' : linkBaseLabel + ' ↗';
+            return '<a class="record-link" href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+          }).join('');
+        } else if (needsSource) {
+          sourceLinksHtml =
+            '<span class="missing-source-warn">缺少目标链接 ' +
+              '<button type="button" class="quote-action-link" id="btnPromptAddSource" style="color:var(--accent); padding:2px 6px;">补来源</button>' +
+            '</span>';
+        }
+
+        const hasOriginal = Boolean(displayItem.original && displayItem.original.trim());
+        html +=
+          '<div class="item-context-row">' +
+            '<div class="item-context-left">' +
+              sourceLinksHtml +
+              (displayItem.angle ? '<span class="item-angle">（' + escapeHtml(displayItem.angle) + '）</span>' : '') +
+            '</div>' +
+            (hasOriginal
+              ? '<button type="button" class="quote-action-link" id="btnToggleOriginal">' + (dailyShowOriginal ? '收起原话' : '展开原话') + '</button>'
+              : '') +
+          '</div>';
+
+        if (hasOriginal && dailyShowOriginal) {
+          html += '<div class="original-drawer">' + escapeHtml(displayItem.original) + '</div>';
+        }
+
+        // 6. 大文本框：直接可改、自动保存、显示保存结果
+        const verifyTip = (displayItem.form === 'reply' || displayItem.form === 'quote')
+          ? '回复/引用前请核对上下文，第一人称与热点事实请本人确认'
+          : '第一人称经历与热点事实请本人核实后再发';
+
+        html +=
+          '<div class="daily-editor-wrap">' +
+            '<textarea id="dailyDraftInput" class="daily-draft-textarea" placeholder="在这里直接修改成稿，输入即自动保存…">' + escapeHtml(displayItem.draft || '') + '</textarea>' +
+            '<div class="editor-status-bar">' +
+              '<span id="dailySaveStatusEl" class="' + (dailySaveStatus.ok ? 'save-status-ok' : 'save-status-err') + '">' + escapeHtml(dailySaveStatus.text) + '</span>' +
+              '<span>' + escapeHtml(verifyTip) + '</span>' +
+            '</div>' +
+          '</div>';
+
+        // 7. 主操作栏（首屏一排清晰可见）
+        const outboundBtnLabel = displayItem.form === 'reply'
+          ? '去 X 打开原评论'
+          : (displayItem.form === 'quote' ? '去 X 打开原帖引用' : '去 X 手动发帖');
+
+        html +=
+          '<div class="daily-actions">' +
+            '<button type="button" class="btn-ghost" id="btnDailyCopy">复制草稿</button>' +
+            '<button type="button" class="btn-outline-accent" id="btnDailyOutbound">' + outboundBtnLabel + '</button>' +
+            (displayItem.status !== 'published'
+              ? '<button type="button" class="btn-subtle" id="btnDailyDefer">' + (displayItem.status === 'deferred' ? '取消暂缓' : '稍后再看') + '</button>' +
+                '<button type="button" class="btn-primary" id="btnDailyConfirm">确认已发，下一条</button>'
+              : '<button type="button" class="btn-subtle" id="btnDailyUndo">撤销已发</button>' +
+                '<button type="button" class="btn-primary" id="btnDailyNextUnpub">跳到下一条未发</button>'
+            ) +
+          '</div>';
+
+        // 出站前核对目标账号 @imfangtang
+        if (dailyShowOutbound) {
+          const targetAccount = (pack && pack.account) || DEFAULT_ACCOUNT;
+          const targetUrl = (displayItem.form === 'reply' || displayItem.form === 'quote')
+            ? (urls[0] || '')
+            : X_COMPOSE_URL;
+          const targetKind = displayItem.form === 'reply'
+            ? '原评论页面（回复前请确认上下文）'
+            : (displayItem.form === 'quote' ? '原帖页面（准备引用）' : 'X 写帖入口');
+
+          html +=
+            '<div class="outbound-bar" role="region" aria-label="出站账号核对">' +
+              '<div class="outbound-text">' +
+                '出站核对：请确认当前 X 登录账号为 <span class="outbound-account">' + escapeHtml(targetAccount) + '</span> · 将打开' + escapeHtml(targetKind) +
+                '<span class="outbound-url">' + escapeHtml(targetUrl) + '</span>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; flex-shrink:0;">' +
+                '<button type="button" class="btn-primary" id="btnConfirmOutbound">确认打开 X ↗</button>' +
+                '<button type="button" class="btn-subtle" id="btnCancelOutbound">取消</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        // 8. 下方可折叠补充信息（本人帖子链接、反馈、关联八问、补充笔记、来源补录）
+        const extraFilledCount = [
+          displayItem.postUrl,
+          displayItem.feedbackText,
+          displayItem.questionValue,
+          displayItem.notes
+        ].filter(function (v) { return Boolean(v && String(v).trim()); }).length;
+
+        let qOptionsHtml = '<option value="none"' + (displayItem.questionType === 'none' ? ' selected' : '') + '>暂不关联八问（选填）</option>';
+        PRESET_QUESTIONS.forEach(function (q, idx) {
+          const sel = (displayItem.questionType === 'preset' && displayItem.questionValue === q) ? ' selected' : '';
+          qOptionsHtml += '<option value="preset_' + idx + '"' + sel + '>' + escapeHtml(q) + '</option>';
+        });
+        qOptionsHtml += '<option value="custom"' + (displayItem.questionType === 'custom' ? ' selected' : '') + '>自由写新问题…</option>';
+
+        html +=
+          '<div class="extra-details">' +
+            '<button type="button" class="extra-toggle" id="btnToggleExtra" aria-expanded="' + String(dailyShowExtra) + '">' +
+              '<span>本人帖子链接、反馈、关联八问、补充笔记' + (extraFilledCount > 0 ? '（已填 ' + extraFilledCount + ' 项）' : '') + '</span>' +
+              '<span>' + (dailyShowExtra ? '收起 ▴' : '展开 ▾') + '</span>' +
+            '</button>';
+
+        if (dailyShowExtra) {
+          html +=
+            '<div class="extra-body">' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="dailyPostUrl">本人已发帖子链接<span class="opt">选填</span></label>' +
+                '<input id="dailyPostUrl" type="url" class="input-field" placeholder="https://x.com/imfangtang/status/..." value="' + escapeHtml(displayItem.postUrl || '') + '" />' +
+              '</div>' +
+
+              '<div class="form-group">' +
+                '<label class="form-label" for="dailySourceUrlsInput">目标 / 来源链接（每行一条）<span class="opt">回复与引用需填写</span></label>' +
+                '<textarea id="dailySourceUrlsInput" class="textarea-field" style="min-height:58px;" placeholder="https://x.com/...">' + escapeHtml(urls.join('\n')) + '</textarea>' +
+              '</div>' +
+
+              '<div class="form-group">' +
+                '<label class="form-label" for="dailyAngleInput">切入角度<span class="opt">与原话分开存放</span></label>' +
+                '<input id="dailyAngleInput" type="text" class="input-field" placeholder="为什么值得再写 / 切入角度…" value="' + escapeHtml(displayItem.angle || '') + '" />' +
+              '</div>' +
+
+              '<div class="form-group">' +
+                '<label class="form-label" for="dailySelectQuestion">关联八问之一，或自由写新问题<span class="opt">选填</span></label>' +
+                '<select id="dailySelectQuestion" class="select-field">' + qOptionsHtml + '</select>' +
+                '<input id="dailyCustomQuestion" type="text" class="input-field" style="margin-top:8px;' + (displayItem.questionType === 'custom' ? '' : 'display:none;') + '" placeholder="写下你的新问题…" value="' + escapeHtml(displayItem.questionType === 'custom' ? displayItem.questionValue : '') + '" />' +
+              '</div>' +
+
+              '<div class="form-group">' +
+                '<label class="form-label" for="dailyFeedbackInput">发后反馈<span class="opt">随时可补</span></label>' +
+                '<textarea id="dailyFeedbackInput" class="textarea-field" style="min-height:68px;" placeholder="谁接着聊了？有没有追问？">' + escapeHtml(displayItem.feedbackText || '') + '</textarea>' +
+                '<div class="action-row" style="margin-top:8px;">' +
+                  '<button type="button" class="btn-subtle" id="btnDailyNoReply">填「暂时没人回应」</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="form-group">' +
+                '<label class="form-label" for="dailyNotesInput">补充笔记<span class="opt">仅自己可见</span></label>' +
+                '<textarea id="dailyNotesInput" class="textarea-field" style="min-height:64px;" placeholder="记录核实情况、后续想法或数据…">' + escapeHtml(displayItem.notes || '') + '</textarea>' +
+              '</div>' +
+
+              (displayItem.status === 'published' && displayItem.publishedDraft
+                ? '<div class="form-group">' +
+                    '<div class="form-label">发布时稿件版本快照<span class="opt">发布于 ' + formatTime(displayItem.publishedAt) + '</span></div>' +
+                    '<div class="original-drawer" style="margin-top:0; font-family:var(--font-sans); font-size:13.5px;">' + escapeHtml(displayItem.publishedDraft) + '</div>' +
+                  '</div>'
+                : '') +
+            '</div>';
+        }
+
+        html += '</div></div>';
+        return html;
+      }
+
+      function bindDailyWorkbenchEvents() {
+        const dateStr = getSelectedDate();
+        const pack = getPack(dateStr);
+        const currentGroup = state.daily.currentGroup || 'history';
+        const groupItems = getVisibleGroupItems(pack, currentGroup);
+        const saved = state.daily.activeItemByDate[dateStr];
+        const displayItem = (saved && groupItems.find(function (it) { return it.id === saved.itemId; })) || groupItems[0] || null;
+        const displayIdx = displayItem ? groupItems.findIndex(function (it) { return it.id === displayItem.id; }) : -1;
+
+        const btnToggleBreakdown = document.getElementById('btnToggleBreakdown');
+        if (btnToggleBreakdown) {
+          btnToggleBreakdown.addEventListener('click', function () {
+            dailyShowBreakdown = !dailyShowBreakdown;
+            renderWorkspace();
+          });
+        }
+
+        const btnOpenDailyManage = document.getElementById('btnOpenDailyManage');
+        if (btnOpenDailyManage) {
+          btnOpenDailyManage.addEventListener('click', openDailyManageModal);
+        }
+
+        const btnEmptyOpenManage = document.getElementById('btnEmptyOpenManage');
+        if (btnEmptyOpenManage) {
+          btnEmptyOpenManage.addEventListener('click', openDailyManageModal);
+        }
+
+        const btnQuickImportPack = document.getElementById('btnQuickImportPack');
+        if (btnQuickImportPack) {
+          btnQuickImportPack.addEventListener('click', function () {
+            const fileInput = document.getElementById('inputDailyPackFile');
+            if (fileInput) fileInput.click();
+          });
+        }
+
+        const btnFreeWrite = document.getElementById('btnFreeWrite');
+        if (btnFreeWrite) {
+          btnFreeWrite.addEventListener('click', function () {
+            state.viewMode = 'flow';
+            currentNode = 'respond';
+            editorVisible = true;
+            saveState();
+            updateNavActive();
+            updateFlowNodes();
+            renderWorkspace();
+          });
+        }
+
+        // 切组前自动保存
+        document.querySelectorAll('[data-daily-group]').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            const nextGroup = tab.getAttribute('data-daily-group');
+            if (!GROUP_MAP[nextGroup]) return;
+            saveState();
+            state.daily.currentGroup = nextGroup;
+            dailyShowAllList = false;
+            dailyShowOutbound = false;
+            dailyShowOriginal = false;
+            const picked = pickActiveItemForDate(dateStr, nextGroup);
+            if (picked) setActiveDailyItem(dateStr, picked);
+            saveState();
+            renderWorkspace();
+          });
+        });
+
+        if (!displayItem) return;
+
+        // 上一条 / 下一条
+        const btnPrev = document.getElementById('btnPrevItem');
+        if (btnPrev && displayIdx > 0) {
+          btnPrev.addEventListener('click', function () {
+            saveState();
+            dailyShowOriginal = false;
+            setActiveDailyItem(dateStr, groupItems[displayIdx - 1]);
+            saveState();
+            renderWorkspace();
+          });
+        }
+
+        const btnNext = document.getElementById('btnNextItem');
+        if (btnNext && displayIdx >= 0 && displayIdx < groupItems.length - 1) {
+          btnNext.addEventListener('click', function () {
+            saveState();
+            dailyShowOriginal = false;
+            setActiveDailyItem(dateStr, groupItems[displayIdx + 1]);
+            saveState();
+            renderWorkspace();
+          });
+        }
+
+        // 全部条目列表切换 & 跳转
+        const btnToggleAllItems = document.getElementById('btnToggleAllItems');
+        if (btnToggleAllItems) {
+          btnToggleAllItems.addEventListener('click', function () {
+            dailyShowAllList = !dailyShowAllList;
+            renderWorkspace();
+          });
+        }
+
+        document.querySelectorAll('[data-jump-item]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const targetId = btn.getAttribute('data-jump-item');
+            const found = groupItems.find(function (it) { return it.id === targetId; });
+            if (!found) return;
+            saveState();
+            dailyShowAllList = false;
+            dailyShowOriginal = false;
+            setActiveDailyItem(dateStr, found);
+            saveState();
+            renderWorkspace();
+          });
+        });
+
+        // 展开/收起原话
+        const btnToggleOriginal = document.getElementById('btnToggleOriginal');
+        if (btnToggleOriginal) {
+          btnToggleOriginal.addEventListener('click', function () {
+            dailyShowOriginal = !dailyShowOriginal;
+            renderWorkspace();
+          });
+        }
+
+        // 补来源链接
+        const btnPromptAddSource = document.getElementById('btnPromptAddSource');
+        if (btnPromptAddSource) {
+          btnPromptAddSource.addEventListener('click', function () {
+            dailyShowExtra = true;
+            renderWorkspace();
+            const srcEl = document.getElementById('dailySourceUrlsInput');
+            if (srcEl) srcEl.focus();
+          });
+        }
+
+        // 成稿大文本框自动保存
+        const draftTa = document.getElementById('dailyDraftInput');
+        if (draftTa) {
+          draftTa.addEventListener('input', function () {
+            displayItem.draft = draftTa.value;
+            displayItem.userEdited = true;
+            displayItem.updatedAt = Date.now();
+            setActiveDailyItem(dateStr, displayItem);
+            saveState();
+            updateSaveStatusInline();
+          });
+        }
+
+        // 复制草稿（不算发布）
+        const btnCopy = document.getElementById('btnDailyCopy');
+        if (btnCopy) {
+          btnCopy.addEventListener('click', function () {
+            copyTextSafe(displayItem.draft, '已复制草稿（未计入已发）');
+          });
+        }
+
+        // 去 X 发帖 / 回复 / 引用（先核对来源与 @imfangtang）
+        const btnOutbound = document.getElementById('btnDailyOutbound');
+        if (btnOutbound) {
+          btnOutbound.addEventListener('click', function () {
+            const urls = Array.isArray(displayItem.sourceUrls) ? displayItem.sourceUrls.filter(Boolean) : [];
+            if ((displayItem.form === 'reply' || displayItem.form === 'quote') && urls.length === 0) {
+              dailyShowExtra = true;
+              renderWorkspace();
+              showToast('该条是' + FORM_LABELS[displayItem.form] + '，请先补充目标链接');
+              const srcEl = document.getElementById('dailySourceUrlsInput');
+              if (srcEl) srcEl.focus();
+              return;
+            }
+            dailyShowOutbound = !dailyShowOutbound;
+            renderWorkspace();
+          });
+        }
+
+        const btnCancelOutbound = document.getElementById('btnCancelOutbound');
+        if (btnCancelOutbound) {
+          btnCancelOutbound.addEventListener('click', function () {
+            dailyShowOutbound = false;
+            renderWorkspace();
+          });
+        }
+
+        const btnConfirmOutbound = document.getElementById('btnConfirmOutbound');
+        if (btnConfirmOutbound) {
+          btnConfirmOutbound.addEventListener('click', function () {
+            const urls = Array.isArray(displayItem.sourceUrls) ? displayItem.sourceUrls.filter(Boolean) : [];
+            const targetUrl = (displayItem.form === 'reply' || displayItem.form === 'quote')
+              ? sanitizeHttpUrl(urls[0] || '')
+              : X_COMPOSE_URL;
+            if (!targetUrl) {
+              showToast('目标链接无效，请先更正来源链接');
+              return;
+            }
+            dailyShowOutbound = false;
+            renderWorkspace();
+            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            showToast('已打开 X（未计入已发，发完请点「确认已发」）');
+          });
+        }
+
+        // 稍后再看
+        const btnDefer = document.getElementById('btnDailyDefer');
+        if (btnDefer) {
+          btnDefer.addEventListener('click', function () {
+            deferDailyItem(dateStr, displayItem.id);
+          });
+        }
+
+        // 确认已发，下一条
+        const btnConfirm = document.getElementById('btnDailyConfirm');
+        if (btnConfirm) {
+          btnConfirm.addEventListener('click', function () {
+            confirmPublishDailyItem(dateStr, displayItem.id);
+          });
+        }
+
+        // 撤销已发
+        const btnUndo = document.getElementById('btnDailyUndo');
+        if (btnUndo) {
+          btnUndo.addEventListener('click', function () {
+            undoPublishDailyItem(dateStr, displayItem.id);
+          });
+        }
+
+        const btnNextUnpub = document.getElementById('btnDailyNextUnpub');
+        if (btnNextUnpub) {
+          btnNextUnpub.addEventListener('click', function () {
+            const nxt = findNextUnpublishedAcrossGroups(pack, displayItem.group, displayItem.id);
+            if (!nxt) {
+              showToast('已经没有未发条目了');
+              return;
+            }
+            setActiveDailyItem(dateStr, nxt);
+            saveState();
+            renderWorkspace();
+          });
+        }
+
+        // 折叠补充信息
+        const btnToggleExtra = document.getElementById('btnToggleExtra');
+        if (btnToggleExtra) {
+          btnToggleExtra.addEventListener('click', function () {
+            dailyShowExtra = !dailyShowExtra;
+            renderWorkspace();
+          });
+        }
+
+        const postUrlInput = document.getElementById('dailyPostUrl');
+        if (postUrlInput) {
+          postUrlInput.addEventListener('input', function () {
+            displayItem.postUrl = postUrlInput.value.trim();
+            displayItem.updatedAt = Date.now();
+            syncDailyItemFeedbackToRecord(displayItem);
+            saveState();
+            updateSaveStatusInline();
+          });
+        }
+
+        const srcUrlsInput = document.getElementById('dailySourceUrlsInput');
+        if (srcUrlsInput) {
+          srcUrlsInput.addEventListener('blur', function () {
+            const lines = srcUrlsInput.value.split(/\r?\n/).map(function (s) { return sanitizeHttpUrl(s); }).filter(Boolean);
+            displayItem.sourceUrls = lines;
+            displayItem.userEdited = true;
+            displayItem.updatedAt = Date.now();
+            saveState();
+            renderWorkspace();
+          });
+        }
+
+        const angleInput = document.getElementById('dailyAngleInput');
+        if (angleInput) {
+          angleInput.addEventListener('input', function () {
+            displayItem.angle = angleInput.value;
+            displayItem.userEdited = true;
+            displayItem.updatedAt = Date.now();
+            saveState();
+            updateSaveStatusInline();
+          });
+        }
+
+        const qSelect = document.getElementById('dailySelectQuestion');
+        const qCustom = document.getElementById('dailyCustomQuestion');
+        if (qSelect) {
+          qSelect.addEventListener('change', function () {
+            const val = qSelect.value;
+            if (val === 'none') {
+              qCustom.style.display = 'none';
+              displayItem.questionType = 'none';
+              displayItem.questionValue = '';
+            } else if (val === 'custom') {
+              qCustom.style.display = 'block';
+              qCustom.focus();
+              displayItem.questionType = 'custom';
+              displayItem.questionValue = qCustom.value;
+            } else if (val.indexOf('preset_') === 0) {
+              qCustom.style.display = 'none';
+              const i = Number(val.replace('preset_', ''));
+              displayItem.questionType = 'preset';
+              displayItem.questionValue = PRESET_QUESTIONS[i] || '';
+            }
+            displayItem.updatedAt = Date.now();
+            syncDailyItemFeedbackToRecord(displayItem);
+            saveState();
+            updateSaveStatusInline();
+          });
+        }
+        if (qCustom) {
+          qCustom.addEventListener('input', function () {
+            displayItem.questionType = 'custom';
+            displayItem.questionValue = qCustom.value;
+            displayItem.updatedAt = Date.now();
+            syncDailyItemFeedbackToRecord(displayItem);
+            saveState();
+            updateSaveStatusInline();
+          });
+        }
+
+        const fbInput = document.getElementById('dailyFeedbackInput');
+        if (fbInput) {
+          fbInput.addEventListener('input', function () {
+            displayItem.feedbackText = fbInput.value;
+            const trimmed = fbInput.value.trim();
+            displayItem.feedbackState = !trimmed ? 'unfilled' : (trimmed === '暂时没人回应' ? 'none' : 'replied');
+            displayItem.updatedAt = Date.now();
+            syncDailyItemFeedbackToRecord(displayItem);
+            saveState();
+            updateSaveStatusInline();
+          });
+        }
+
+        const btnNoReply = document.getElementById('btnDailyNoReply');
+        if (btnNoReply) {
+          btnNoReply.addEventListener('click', function () {
+            displayItem.feedbackText = '暂时没人回应';
+            displayItem.feedbackState = 'none';
+            displayItem.updatedAt = Date.now();
+            syncDailyItemFeedbackToRecord(displayItem);
+            saveState();
+            renderWorkspace();
+            showToast('已填「暂时没人回应」');
+          });
+        }
+
+        const notesInput = document.getElementById('dailyNotesInput');
+        if (notesInput) {
+          notesInput.addEventListener('input', function () {
+            displayItem.notes = notesInput.value;
+            displayItem.updatedAt = Date.now();
+            saveState();
+            updateSaveStatusInline();
+          });
+        }
+      }
+
+      /* =========================================================
+         弹窗：换日 · 导入每日稿件 · 冲突预览 · 昨日未发
+         ========================================================= */
+      function openDailyManageModal() {
+        pendingImportConflict = null;
+        lastImportReportHtml = '';
+        renderDailyManageModal();
+        document.getElementById('modalDailyManage').classList.add('open');
+      }
+
+      function renderDailyManageModal() {
+        const box = document.getElementById('dailyManageContent');
+        if (!box) return;
+
+        const curDate = getSelectedDate();
+        const today = getBeijingDateStr();
+        const yesterday = shiftDateStr(today, -1);
+        const savedDates = Object.keys(state.daily.packs || {}).sort(function (a, b) { return b.localeCompare(a); });
+        const prevUnfinished = getPreviousUnfinishedItems(curDate);
+        const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+
+        let html = '';
+
+        // 1. 切换日期
+        html +=
+          '<div class="form-group">' +
+            '<label class="form-label" for="dailyDatePicker">选择查看日期（北京时间）<span class="opt">可切回旧日期看原文与反馈</span></label>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">' +
+              '<input id="dailyDatePicker" type="date" class="input-field" style="width:auto; min-width:170px;" value="' + escapeHtml(curDate) + '" />' +
+              '<button type="button" class="btn-subtle" data-switch-date="' + today + '">今天（' + formatChineseMonthDay(today) + '）</button>' +
+              '<button type="button" class="btn-subtle" data-switch-date="' + yesterday + '">昨天（' + formatChineseMonthDay(yesterday) + '）</button>' +
+            '</div>';
+
+        if (savedDates.length > 0) {
+          html +=
+            '<div class="date-list-row">' +
+              savedDates.map(function (d) {
+                const st = getPackStats(state.daily.packs[d]);
+                const activeStyle = d === curDate ? 'border-color:var(--accent-border); color:var(--accent);' : '';
+                return '<button type="button" class="btn-subtle tabular" style="' + activeStyle + '" data-switch-date="' + escapeHtml(d) + '">' +
+                  escapeHtml(d) + '（' + st.published + '/' + st.total + '）' +
+                '</button>';
+              }).join('') +
+            '</div>';
+        }
+        html += '</div><div class="divider"></div>';
+
+        // 2. 导入每日稿件 JSON
+        html +=
+          '<div class="form-group">' +
+            '<div class="form-label">导入每日稿件 JSON<span class="opt">按日期与稳定 ID 合并，绝不自动覆盖本地编辑</span></div>' +
+            '<div class="action-row" style="margin-top:6px;">' +
+              '<button type="button" class="btn-primary" id="btnModalPickDailyJson">选择每日稿件 JSON 文件</button>' +
+              (isHttp
+                ? '<button type="button" class="btn-ghost" id="btnModalAutoFetch">检查本地 daily/' + escapeHtml(curDate) + '.json</button>'
+                : '') +
+            '</div>' +
+            lastImportReportHtml +
+          '</div>';
+
+        // 冲突预览
+        if (pendingImportConflict) {
+          const pc = pendingImportConflict;
+          html +=
+            '<div class="conflict-card">' +
+              '<div style="font-weight:600; color:var(--accent);">检测到 ' + pc.conflicts.length + ' 条内容差异（默认保留本地版本，可逐条选择）</div>' +
+              pc.conflicts.map(function (c) {
+                const sel = pc.selections[c.id] || 'local';
+                return (
+                  '<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-subtle);">' +
+                    '<div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap;">' +
+                      '<strong class="tabular">' + escapeHtml(c.id) + '（' + escapeHtml(GROUP_MAP[c.incoming.group].label) + '）</strong>' +
+                      '<div style="display:flex; gap:10px;">' +
+                        '<label style="cursor:pointer;"><input type="radio" name="conf_' + escapeHtml(c.id) + '" value="local"' + (sel === 'local' ? ' checked' : '') + ' data-conflict-id="' + escapeHtml(c.id) + '" /> 保留本地</label>' +
+                        '<label style="cursor:pointer;"><input type="radio" name="conf_' + escapeHtml(c.id) + '" value="incoming"' + (sel === 'incoming' ? ' checked' : '') + ' data-conflict-id="' + escapeHtml(c.id) + '" /> 采用新包</label>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="conflict-compare">' +
+                      '<div class="conflict-col"><div style="color:var(--text-muted); margin-bottom:4px;">本地版本（' + (c.local.status === 'published' ? '已发' : c.local.status === 'deferred' ? '暂缓' : '草稿') + '）</div>' + escapeHtml(c.local.draft) + '</div>' +
+                      '<div class="conflict-col"><div style="color:var(--accent); margin-bottom:4px;">新包版本</div>' + escapeHtml(c.incoming.draft) + '</div>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('') +
+              '<div class="action-row">' +
+                '<button type="button" class="btn-primary" id="btnApplyConflictImport">确认并合并导入</button>' +
+                '<button type="button" class="btn-subtle" id="btnCancelConflictImport">取消本次导入</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        html += '<div class="divider"></div>';
+
+        // 3. 昨日 / 之前未发稿（可主动移入当前查看日期的空位）
+        html +=
+          '<div class="form-group">' +
+            '<div class="form-label">先前日期未发稿<span class="opt">留在原日期，可主动移入当前日期的空位，不挤掉已有稿件</span></div>';
+
+        if (prevUnfinished.length === 0) {
+          html += '<div style="font-size:13px; color:var(--text-muted); padding:6px 0;">先前日期没有未发稿件。</div>';
+        } else {
+          html += '<div style="display:flex; flex-direction:column; gap:8px; margin-top:8px; max-height:220px; overflow-y:auto;">' +
+            prevUnfinished.map(function (entry) {
+              const gInfo = GROUP_MAP[entry.item.group] || GROUP_MAP.history;
+              const snip = (entry.item.angle ? entry.item.angle + '：' : '') + (entry.item.draft || '');
+              return (
+                '<div class="carryover-item">' +
+                  '<div class="carryover-text">' +
+                    '<div style="color:var(--text-muted); margin-bottom:2px;" class="tabular">' +
+                      escapeHtml(entry.fromDate) + ' · ' + escapeHtml(gInfo.label) + ' · ' + (entry.item.status === 'deferred' ? '暂缓' : '待发') +
+                    '</div>' +
+                    '<div>' + escapeHtml(snip.slice(0, 64) + (snip.length > 64 ? '…' : '')) + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="btn-outline-accent" style="flex-shrink:0;" data-pull-from="' + escapeHtml(entry.fromDate) + '" data-pull-id="' + escapeHtml(entry.item.id) + '">移入 ' + escapeHtml(formatChineseMonthDay(curDate)) + '</button>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>';
+        }
+        html += '</div>';
+
+        box.innerHTML = html;
+
+        // 绑定弹窗事件
+        const datePicker = document.getElementById('dailyDatePicker');
+        if (datePicker) {
+          datePicker.addEventListener('change', function () {
+            if (isValidDateStr(datePicker.value)) {
+              switchDailyDate(datePicker.value);
+            }
+          });
+        }
+
+        box.querySelectorAll('[data-switch-date]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const d = btn.getAttribute('data-switch-date');
+            if (isValidDateStr(d)) switchDailyDate(d);
+          });
+        });
+
+        const btnPick = document.getElementById('btnModalPickDailyJson');
+        if (btnPick) {
+          btnPick.addEventListener('click', function () {
+            const fi = document.getElementById('inputDailyPackFile');
+            if (fi) fi.click();
+          });
+        }
+
+        const btnAuto = document.getElementById('btnModalAutoFetch');
+        if (btnAuto) {
+          btnAuto.addEventListener('click', function () {
+            tryAutoFetchDailyPack(curDate, true).then(function (res) {
+              if (res.loaded) {
+                lastImportReportHtml = '<div class="validation-list" style="color:var(--sage);">已从本地 daily/' + escapeHtml(curDate) + '.json 载入新增 ' + res.result.added + ' 条（保留已有 ' + res.result.kept + ' 条）。</div>';
+              } else if (res.reason === 'already-loaded') {
+                lastImportReportHtml = '<div class="validation-list">本地 daily/' + escapeHtml(curDate) + '.json 已全部合并，无需重复导入。</div>';
+              } else if (res.reason === 'invalid') {
+                lastImportReportHtml = '<div class="validation-list" style="color:var(--danger);">校验失败：' + escapeHtml((res.errors || []).join('；')) + '</div>';
+              } else {
+                lastImportReportHtml = '<div class="validation-list">未找到 daily/' + escapeHtml(curDate) + '.json（今日稿未送达）。</div>';
+              }
+              renderDailyManageModal();
+              renderWorkspace();
+            });
+          });
+        }
+
+        box.querySelectorAll('[data-conflict-id]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            if (!pendingImportConflict) return;
+            const cid = radio.getAttribute('data-conflict-id');
+            pendingImportConflict.selections[cid] = radio.value;
+          });
+        });
+
+        const btnApplyConf = document.getElementById('btnApplyConflictImport');
+        if (btnApplyConf && pendingImportConflict) {
+          btnApplyConf.addEventListener('click', function () {
+            const pc = pendingImportConflict;
+            const res = applyPackMerge(pc.pack, pc.sourceLabel, pc.selections, true);
+            pendingImportConflict = null;
+            lastImportReportHtml =
+              '<div class="validation-list" style="color:var(--sage);">合并完成：新增 ' + res.added + ' 条，更新 ' + res.updated + ' 条，保留本地 ' + res.kept + ' 条（该日共 ' + res.total + ' 条）。</div>';
+            renderDailyManageModal();
+            showToast('已合并 ' + formatChineseMonthDay(pc.pack.date) + ' 稿件（共 ' + res.total + ' 条）');
+          });
+        }
+
+        const btnCancelConf = document.getElementById('btnCancelConflictImport');
+        if (btnCancelConf) {
+          btnCancelConf.addEventListener('click', function () {
+            pendingImportConflict = null;
+            lastImportReportHtml = '<div class="validation-list">已取消本次导入，本地数据未改动。</div>';
+            renderDailyManageModal();
+          });
+        }
+
+        box.querySelectorAll('[data-pull-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const fd = btn.getAttribute('data-pull-from');
+            const pid = btn.getAttribute('data-pull-id');
+            pullItemToDateOpenSlot(fd, pid, curDate);
+          });
+        });
+      }
+
+      function switchDailyDate(dateStr) {
+        saveState();
+        state.daily.currentDate = dateStr;
+        state.viewMode = 'daily';
+        dailyShowAllList = false;
+        dailyShowOutbound = false;
+        dailyShowOriginal = false;
+        const picked = pickActiveItemForDate(dateStr, null);
+        if (picked) setActiveDailyItem(dateStr, picked);
+        saveState();
+        updateNavActive();
+        updateFlowNodes();
+        renderWorkspace();
+        renderDailyManageModal();
+        tryAutoFetchDailyPack(dateStr, false).then(function () {
+          renderDailyManageModal();
+        });
+      }
+
+      function handleDailyPackFileSelected(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          let parsed;
+          try {
+            parsed = JSON.parse(reader.result);
+          } catch (err) {
+            lastImportReportHtml = '<div class="validation-list" style="color:var(--danger);">JSON 解析失败，未改动本地数据。</div>';
+            openDailyManageModal();
+            showToast('JSON 解析失败，未覆盖原有数据');
+            return;
+          }
+
+          const check = validateDailyPackJson(parsed);
+          if (!check.ok) {
+            lastImportReportHtml =
+              '<div class="validation-list" style="color:var(--danger);">' +
+                '<div><strong>校验未通过，未导入（原有数据未受影响）：</strong></div>' +
+                check.errors.map(function (e) { return '<div>· ' + escapeHtml(e) + '</div>'; }).join('') +
+              '</div>';
+            pendingImportConflict = null;
+            document.getElementById('modalDailyManage').classList.add('open');
+            renderDailyManageModal();
+            showToast('稿包校验未通过，未覆盖数据');
+            return;
+          }
+
+          const analysis = analyzePackMerge(check.pack);
+          const warnHtml = check.warnings.length > 0
+            ? check.warnings.map(function (w) { return '<div style="color:var(--accent);">提示：' + escapeHtml(w) + '</div>'; }).join('')
+            : '';
+
+          if (analysis.conflicts.length > 0) {
+            const defaultSelections = {};
+            analysis.conflicts.forEach(function (c) { defaultSelections[c.id] = 'local'; });
+            pendingImportConflict = {
+              pack: check.pack,
+              sourceLabel: file.name,
+              conflicts: analysis.conflicts,
+              selections: defaultSelections
+            };
+            lastImportReportHtml =
+              '<div class="validation-list">' +
+                '<div>已读取 ' + escapeHtml(check.pack.date) + '（共 ' + check.pack.items.length + ' 条）：新增 ' + analysis.toAdd.length + ' 条，已存在 ' + analysis.skippedSame.length + ' 条，内容差异 ' + analysis.conflicts.length + ' 条。</div>' +
+                warnHtml +
+              '</div>';
+            document.getElementById('modalDailyManage').classList.add('open');
+            renderDailyManageModal();
+            return;
+          }
+
+          const res = applyPackMerge(check.pack, file.name, {}, true);
+          pendingImportConflict = null;
+          lastImportReportHtml =
+            '<div class="validation-list" style="color:var(--sage);">' +
+              '<div>导入成功（' + escapeHtml(check.pack.date) + '）：新增 ' + res.added + ' 条，跳过重复 ' + res.kept + ' 条，当前该日共 ' + res.total + ' 条。</div>' +
+              warnHtml +
+            '</div>';
+          if (document.getElementById('modalDailyManage').classList.contains('open')) {
+            renderDailyManageModal();
+          }
+          showToast('已导入 ' + formatChineseMonthDay(check.pack.date) + '（共 ' + res.total + ' 条）');
+        };
+        reader.onerror = function () {
+          showToast('读取文件失败，原有数据未改动');
+        };
+        reader.readAsText(file);
+      }
+
+      /* =========================================================
+         原有记录操作逻辑（保留并兼容）
          ========================================================= */
       function getActiveRecord() {
         if (!state.activeRecordId) return null;
@@ -1819,7 +4415,7 @@
       function createRecordObj(defaults) {
         const now = Date.now();
         return {
-          id: uid(),
+          id: uid('rec_'),
           createdAt: now,
           updatedAt: now,
           quote: (defaults && defaults.quote) || '',
@@ -1867,21 +4463,29 @@
         }
       }
 
+      // 仅展示用户收进墙的「停下来的话」，不因导入/发布每日稿件而批量往墙里塞 40 张卡
       function getQuoteRecords() {
         return state.records
-          .filter(function (r) { return r.quote && r.quote.trim(); })
+          .filter(function (r) { return r.quote && r.quote.trim() && !r.fromDailyPack; })
           .slice()
           .sort(function (a, b) { return (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0); });
       }
 
       /* =========================================================
-         流程图高亮更新
+         导航与流程图高亮更新
          ========================================================= */
+      function updateNavActive() {
+        const btnDaily = document.getElementById('btnNavDaily');
+        if (btnDaily) {
+          btnDaily.classList.toggle('is-current', state.viewMode === 'daily');
+        }
+      }
+
       function updateFlowNodes() {
         const nodes = document.querySelectorAll('.flow-node');
         nodes.forEach(function (btn) {
           const nodeKey = btn.getAttribute('data-node');
-          btn.classList.toggle('is-active', nodeKey === currentNode);
+          btn.classList.toggle('is-active', state.viewMode === 'flow' && nodeKey === currentNode);
 
           const oldTag = btn.querySelector('.stop-tag');
           if (oldTag) oldTag.remove();
@@ -1898,7 +4502,7 @@
       }
 
       /* =========================================================
-         渲染「停下来的话」浮卡墙与时间线
+         渲染「停下来的话」浮卡墙与时间线（新增「加入今日」）
          ========================================================= */
       function renderQuotesSection() {
         const quoteRecords = getQuoteRecords();
@@ -1929,7 +4533,7 @@
           board.innerHTML =
             '<div class="quotes-empty">' +
               '<div class="quotes-empty-title">这里还是空的，等你收进第一句</div>' +
-              '<div class="quotes-empty-desc">无论是在上方「随手记」里写下原话，还是直接在上面输入框贴入，都会自动陈列在这里。</div>' +
+              '<div class="quotes-empty-desc">刷到让你停下来的话可以随手贴在上方输入框；之后随时点「加入今日」放进今日创作墙，或点「写回应」自由写。</div>' +
             '</div>';
           return;
         }
@@ -1956,6 +4560,7 @@
                     '<div class="timeline-track">' +
                       group.items.map(function (r) {
                         const isActive = state.activeRecordId === r.id;
+                        const safeSrc = sanitizeHttpUrl(r.sourceUrl || '');
                         const statusHtml = r.status === 'published'
                           ? '<span class="status-text status-published">已发帖</span>'
                           : (r.draft && r.draft.trim() ? '<span class="status-text status-draft">已写草稿</span>' : '');
@@ -1975,13 +4580,14 @@
                               : '') +
                             '<div class="timeline-entry-foot">' +
                               '<div>' +
-                                (r.sourceUrl
-                                  ? '<a class="record-link" href="' + escapeHtml(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>'
+                                (safeSrc
+                                  ? '<a class="record-link" href="' + escapeHtml(safeSrc) + '" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>'
                                   : '<span style="font-size:13px; color:var(--text-muted);">未附原帖链接</span>') +
                               '</div>' +
                               '<div class="quote-card-actions">' +
-                                '<button type="button" class="quote-action-link" data-quote-respond="' + r.id + '">顺着写回应</button>' +
-                                '<button type="button" class="btn-danger-text" data-quote-delete="' + r.id + '">' +
+                                '<button type="button" class="quote-action-link" style="color:var(--accent);" data-quote-to-today="' + escapeHtml(r.id) + '">加入今日</button>' +
+                                '<button type="button" class="quote-action-link" data-quote-respond="' + escapeHtml(r.id) + '">写回应</button>' +
+                                '<button type="button" class="btn-danger-text" data-quote-delete="' + escapeHtml(r.id) + '">' +
                                   (isConfirmingDel ? '确认移除？' : '移除') +
                                 '</button>' +
                               '</div>' +
@@ -1999,6 +4605,7 @@
             '<div class="quotes-masonry">' +
               quoteRecords.map(function (r) {
                 const isActive = state.activeRecordId === r.id;
+                const safeSrc = sanitizeHttpUrl(r.sourceUrl || '');
                 const statusLabel = r.status === 'published'
                   ? '<span class="status-text status-published">已发帖</span>'
                   : (r.draft && r.draft.trim() ? '<span class="status-text status-draft">已写草稿</span>' : '');
@@ -2017,13 +4624,14 @@
                       '<div class="quote-meta-left">' +
                         '<span>' + formatTime(r.createdAt || r.updatedAt) + '</span>' +
                         statusLabel +
-                        (r.sourceUrl
-                          ? '<a class="record-link" href="' + escapeHtml(r.sourceUrl) + '" target="_blank" rel="noopener noreferrer">原帖 ↗</a>'
+                        (safeSrc
+                          ? '<a class="record-link" href="' + escapeHtml(safeSrc) + '" target="_blank" rel="noopener noreferrer">原帖 ↗</a>'
                           : '') +
                       '</div>' +
                       '<div class="quote-card-actions">' +
-                        '<button type="button" class="quote-action-link" data-quote-respond="' + r.id + '">写回应</button>' +
-                        '<button type="button" class="btn-danger-text" data-quote-delete="' + r.id + '">' +
+                        '<button type="button" class="quote-action-link" style="color:var(--accent);" data-quote-to-today="' + escapeHtml(r.id) + '">加入今日</button>' +
+                        '<button type="button" class="quote-action-link" data-quote-respond="' + escapeHtml(r.id) + '">写回应</button>' +
+                        '<button type="button" class="btn-danger-text" data-quote-delete="' + escapeHtml(r.id) + '">' +
                           (isConfirmingDel ? '确认？' : '移除') +
                         '</button>' +
                       '</div>' +
@@ -2038,16 +4646,24 @@
       }
 
       function bindQuotesBoardEvents() {
+        document.querySelectorAll('[data-quote-to-today]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            addWallRecordToToday(btn.getAttribute('data-quote-to-today'));
+          });
+        });
+
         document.querySelectorAll('[data-quote-respond]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-quote-respond');
             pendingDeleteQuoteId = null;
             state.activeRecordId = id;
+            state.viewMode = 'flow';
             currentNode = 'respond';
             state.lastNode = 'respond';
             editorVisible = true;
             showResumeBanner = false;
             saveState();
+            updateNavActive();
             updateFlowNodes();
             renderWorkspace();
             renderQuotesSection();
@@ -2113,7 +4729,7 @@
       }
 
       /* =========================================================
-         渲染共享随手记输入区
+         渲染原共享随手记输入区（由「自由写」「写回应」及历史记录到达）
          ========================================================= */
       function renderQuickNoteCard(mode) {
         const rec = getActiveRecord();
@@ -2139,7 +4755,7 @@
                   const activeStyle = (rec && r.id === rec.id) ? 'border-color:var(--accent-border); color:var(--accent);' : '';
                   const snippet = getFirstSentence(r) || '（空白草稿）';
                   const shortText = snippet.length > 16 ? snippet.slice(0, 16) + '…' : snippet;
-                  return '<button type="button" class="btn-subtle" style="' + activeStyle + '" data-select-record="' + r.id + '">' +
+                  return '<button type="button" class="btn-subtle" style="' + activeStyle + '" data-select-record="' + escapeHtml(r.id) + '">' +
                     escapeHtml(shortText) +
                   '</button>';
                 }).join('') +
@@ -2151,11 +4767,12 @@
           '<div class="panel-card" id="quickNoteCard">' +
             '<div class="panel-header">' +
               '<div>' +
-                '<div class="panel-title">' + (isPublishMode ? '写下想法 · 去 X 发帖' : '随手记') + '</div>' +
+                '<div class="panel-title">' + (isPublishMode ? '写下想法 · 去 X 发帖' : '自由写 / 随手记') + '</div>' +
                 '<div class="panel-desc">一条记录贯穿全流程，输入即自动保存；原话会自动同步到下方「停下来的话」。</div>' +
               '</div>' +
-              '<div style="display:flex; gap:8px; align-items:center;">' +
+              '<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">' +
                 (rec ? '<span class="status-text ' + (isPublished ? 'status-published' : 'status-draft') + '">' + (isPublished ? '已发 · 等反馈' : '草稿中') + '</span>' : '') +
+                '<button type="button" class="btn-subtle" id="btnBackToDaily">返回今日稿</button>' +
                 '<button type="button" class="btn-subtle" id="btnNewRecord">另起一条</button>' +
                 (!isPublishMode ? '<button type="button" class="btn-subtle" id="btnCloseEditor">先收起</button>' : '') +
               '</div>' +
@@ -2209,13 +4826,22 @@
       }
 
       /* =========================================================
-         渲染右侧工作区
+         渲染右侧工作区（入口：renderWorkspace）
          ========================================================= */
       function renderWorkspace() {
         const container = document.getElementById('workspaceArea');
+        if (!container) return;
+
+        // 默认主视图：今日稿工作台
+        if (state.viewMode === 'daily') {
+          container.innerHTML = renderDailyWorkbench();
+          bindDailyWorkbenchEvents();
+          return;
+        }
+
+        // 原流程视图（点左侧节点 / 自由写 / 写回应进入）
         let html = '';
 
-        // 1. 重开时的「上次停在这里」轻提示卡
         if (showResumeBanner && state.lastNode) {
           const activeRec = getActiveRecord();
           const snippet = getFirstSentence(activeRec);
@@ -2235,7 +4861,8 @@
           }
         }
 
-        // 2. 根据当前节点渲染主面板
+        const backDailyBtn = '<button type="button" class="btn-subtle" data-back-daily="1">返回今日稿</button>';
+
         if (currentNode === 'why') {
           html +=
             '<div class="panel-card">' +
@@ -2244,6 +4871,7 @@
                   '<div class="panel-title">观众愿意接着聊什么？</div>' +
                   '<div class="panel-desc">为什么要做这件事（执行原话）</div>' +
                 '</div>' +
+                backDailyBtn +
               '</div>' +
               '<div class="quote-box">' +
                 ORIGINALS.why.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
@@ -2262,7 +4890,10 @@
                   '<div class="panel-title">第一件事：向外观察</div>' +
                   '<div class="panel-desc">看卡兹克和评论区，找一句让我停下来的话</div>' +
                 '</div>' +
-                '<button type="button" class="btn-outline-accent" id="btnOpenKhazix">打开卡兹克主页 ↗</button>' +
+                '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                  backDailyBtn +
+                  '<button type="button" class="btn-outline-accent" id="btnOpenKhazix">打开卡兹克主页 ↗</button>' +
+                '</div>' +
               '</div>' +
               '<div class="quote-box">' +
                 '<div class="quote-subtitle">第一件事：向外观察</div>' +
@@ -2286,6 +4917,7 @@
                   '<div class="panel-title">第二件事：向内实验</div>' +
                   '<div class="panel-desc">点击任意问题查看过去写过的内容，同一问题允许聊很多次</div>' +
                 '</div>' +
+                backDailyBtn +
               '</div>' +
               '<div class="quote-box">' +
                 ORIGINALS.experimentIntro.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
@@ -2301,7 +4933,7 @@
                     ? '<div class="mini-record-list">' + related.map(function (r) {
                         const snippet = getFirstSentence(r) || '（无正文）';
                         return (
-                          '<div class="mini-record" data-open-record="' + r.id + '">' +
+                          '<div class="mini-record" data-open-record="' + escapeHtml(r.id) + '">' +
                             '<div class="mini-record-top">' +
                               '<span>' + formatTime(r.updatedAt) + '</span>' +
                               '<span class="status-text ' + (r.status === 'published' ? 'status-published' : 'status-draft') + '">' +
@@ -2347,9 +4979,10 @@
                   '<div class="panel-title">回来看，谁又接着聊了？</div>' +
                   '<div class="panel-desc">前几天的帖子今天随时可以补反馈。没填不算零反馈，可留空或标记「暂时没人回应」。</div>' +
                 '</div>' +
+                backDailyBtn +
               '</div>' +
               (publishedRecords.length === 0
-                ? '<div class="empty-hint">还没有已确认发布的帖子。发完贴并在「写下想法 · 去 X 发帖」里确认已发后，会出现在这里。</div>'
+                ? '<div class="empty-hint">还没有已确认发布的帖子。发完贴并在「今日稿」或「写下想法 · 去 X 发帖」里确认已发后，会出现在这里。</div>'
                 : publishedRecords.map(function (r) {
                     let fbStatus = '<span class="status-text status-unfilled">未填写反馈</span>';
                     if (r.feedbackState === 'none') {
@@ -2357,20 +4990,23 @@
                     } else if (r.feedbackState === 'replied') {
                       fbStatus = '<span class="status-text status-replied">已有交流记录</span>';
                     }
+                    const safePost = sanitizeHttpUrl(r.postUrl || '');
                     return (
                       '<div class="record-item">' +
                         '<div class="record-meta-row">' +
-                          '<span>' + escapeHtml(getRecordQuestionLabel(r)) + ' · 发布于 ' + formatTime(r.publishedAt || r.updatedAt) + '</span>' +
+                          '<span>' + escapeHtml(getRecordQuestionLabel(r)) +
+                            (r.dailyDate ? ' · ' + escapeHtml(r.dailyDate) : '') +
+                            ' · 发布于 ' + formatTime(r.publishedAt || r.updatedAt) + '</span>' +
                           fbStatus +
                         '</div>' +
                         (r.quote ? '<div class="record-quote">' + escapeHtml(r.quote) + '</div>' : '') +
                         (r.draft ? '<div class="record-draft">' + escapeHtml(r.draft) + '</div>' : '') +
-                        (r.postUrl ? '<div style="margin-bottom:10px;"><a class="record-link" href="' + escapeHtml(r.postUrl) + '" target="_blank" rel="noopener noreferrer">查看本人帖子 ↗</a></div>' : '') +
-                        '<textarea class="textarea-field" style="min-height:72px;" data-feedback-input="' + r.id + '" placeholder="有人追问了什么？后来又来聊了吗？">' + escapeHtml(r.feedbackText || '') + '</textarea>' +
+                        (safePost ? '<div style="margin-bottom:10px;"><a class="record-link" href="' + escapeHtml(safePost) + '" target="_blank" rel="noopener noreferrer">查看本人帖子 ↗</a></div>' : '') +
+                        '<textarea class="textarea-field" style="min-height:72px;" data-feedback-input="' + escapeHtml(r.id) + '" placeholder="有人追问了什么？后来又来聊了吗？">' + escapeHtml(r.feedbackText || '') + '</textarea>' +
                         '<div class="action-row">' +
-                          '<button type="button" class="btn-subtle" data-mark-no-reply="' + r.id + '">填「暂时没人回应」</button>' +
-                          '<button type="button" class="btn-outline-accent" data-followup-record="' + r.id + '">顺着这个继续观察 / 追问</button>' +
-                          '<button type="button" class="btn-subtle" data-edit-published="' + r.id + '">更正帖子/链接</button>' +
+                          '<button type="button" class="btn-subtle" data-mark-no-reply="' + escapeHtml(r.id) + '">填「暂时没人回应」</button>' +
+                          '<button type="button" class="btn-outline-accent" data-followup-record="' + escapeHtml(r.id) + '">顺着这个继续观察 / 追问</button>' +
+                          '<button type="button" class="btn-subtle" data-edit-published="' + escapeHtml(r.id) + '">更正帖子/链接</button>' +
                         '</div>' +
                       '</div>'
                     );
@@ -2378,7 +5014,7 @@
               ) +
             '</div>';
         } else if (currentNode === 'review') {
-          html += renderReviewPanel();
+          html += renderReviewPanel(backDailyBtn);
         }
 
         container.innerHTML = html;
@@ -2388,7 +5024,7 @@
       /* =========================================================
          渲染「周日 · 三问复盘」面板
          ========================================================= */
-      function renderReviewPanel() {
+      function renderReviewPanel(backDailyBtn) {
         const groups = {};
         PRESET_QUESTIONS.forEach(function (q) { groups[q] = []; });
         const customGroups = {};
@@ -2472,6 +5108,7 @@
                 '<div class="panel-title">一周之后，我们只需要坐下来回答三个问题。</div>' +
                 '<div class="panel-desc">由本人作答，自动保存，随时可回看。允许结论是「还不知道」。</div>' +
               '</div>' +
+              (backDailyBtn || '') +
             '</div>' +
             REVIEW_QUESTIONS.map(function (q, idx) {
               return (
@@ -2493,9 +5130,21 @@
       }
 
       /* =========================================================
-         事件绑定（工作区）
+         事件绑定（原流程工作区）
          ========================================================= */
+      function returnToDailyView() {
+        state.viewMode = 'daily';
+        saveState();
+        updateNavActive();
+        updateFlowNodes();
+        renderWorkspace();
+      }
+
       function bindWorkspaceEvents() {
+        document.querySelectorAll('[data-back-daily], #btnBackToDaily').forEach(function (btn) {
+          btn.addEventListener('click', returnToDailyView);
+        });
+
         const btnContinue = document.getElementById('btnResumeContinue');
         if (btnContinue) {
           btnContinue.addEventListener('click', function () {
@@ -2596,13 +5245,7 @@
             if (!rec) return;
             rec.feedbackText = ta.value;
             const trimmed = ta.value.trim();
-            if (!trimmed) {
-              rec.feedbackState = 'unfilled';
-            } else if (trimmed === '暂时没人回应') {
-              rec.feedbackState = 'none';
-            } else {
-              rec.feedbackState = 'replied';
-            }
+            rec.feedbackState = !trimmed ? 'unfilled' : (trimmed === '暂时没人回应' ? 'none' : 'replied');
             rec.feedbackUpdatedAt = Date.now();
             state.lastNode = 'feedback';
             saveState();
@@ -2686,9 +5329,7 @@
           state.lastNode = currentNode;
           saveState();
           updateFlowNodes();
-          if (refreshWall) {
-            renderQuotesSection();
-          }
+          if (refreshWall) renderQuotesSection();
         }
 
         if (inputQuote) {
@@ -2737,8 +5378,7 @@
         const btnCopyDraft = document.getElementById('btnCopyDraft');
         if (btnCopyDraft) {
           btnCopyDraft.addEventListener('click', function () {
-            const text = inputDraft ? inputDraft.value : '';
-            copyTextSafe(text);
+            copyTextSafe(inputDraft ? inputDraft.value : '', '已复制草稿（未标记为已发布）');
           });
         }
 
@@ -2746,7 +5386,7 @@
         if (btnGoXCompose) {
           btnGoXCompose.addEventListener('click', function () {
             window.open(X_COMPOSE_URL, '_blank', 'noopener,noreferrer');
-            showToast('已打开 X 发帖页（发完后请回来手动确认已发）');
+            showToast('请核对账号为 ' + DEFAULT_ACCOUNT + '（发完后请回来手动确认已发）');
           });
         }
 
@@ -2836,10 +5476,12 @@
          节点切换主函数
          ========================================================= */
       function selectNode(nodeKey, shouldOpenKhazix) {
+        state.viewMode = 'flow';
         currentNode = nodeKey;
         state.lastNode = nodeKey;
         showResumeBanner = false;
         saveState();
+        updateNavActive();
         updateFlowNodes();
         renderWorkspace();
 
@@ -2873,25 +5515,66 @@
          ========================================================= */
       function init() {
         loadState();
+        renderCovenant();
         renderOriginalsModal();
         renderFrictions();
 
+        // 默认优先进入今日稿（首次打开无需从头读流程）
+        if (!isValidDateStr(state.daily.currentDate)) {
+          state.daily.currentDate = getBeijingDateStr();
+        }
         if (state.lastNode && NODE_LABELS[state.lastNode]) {
           currentNode = state.lastNode;
-          showResumeBanner = true;
         } else {
-          currentNode = 'why';
-          showResumeBanner = false;
+          currentNode = 'observe';
         }
 
+        updateNavActive();
         updateFlowNodes();
         renderWorkspace();
         renderQuotesSection();
 
-        // 顶部快捷跳转到「停下来的话」
+        // 若通过同源本地服务访问，打开时自动检查当天 daily/YYYY-MM-DD.json
+        tryAutoFetchDailyPack(getSelectedDate(), false);
+
+        // 跨日返回自动检查
+        function checkDayRollover() {
+          const nowBj = getBeijingDateStr();
+          if (nowBj !== lastCheckedBeijingDate) {
+            const wasViewingOldToday = state.daily.currentDate === lastCheckedBeijingDate;
+            lastCheckedBeijingDate = nowBj;
+            if (wasViewingOldToday) {
+              state.daily.currentDate = nowBj;
+              saveState();
+              renderWorkspace();
+            }
+            tryAutoFetchDailyPack(nowBj, false);
+          }
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') checkDayRollover();
+        });
+        window.addEventListener('focus', checkDayRollover);
+        window.addEventListener('beforeunload', function () { saveState(); });
+        window.addEventListener('pagehide', function () { saveState(); });
+
+        // 顶部导航
+        document.getElementById('btnNavDaily').addEventListener('click', function () {
+          returnToDailyView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
         document.getElementById('btnJumpQuotes').addEventListener('click', function () {
           const sec = document.getElementById('quotesSection');
           if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // 每日稿件文件选择器
+        const dailyFileInput = document.getElementById('inputDailyPackFile');
+        dailyFileInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleDailyPackFileSelected(file);
+          e.target.value = '';
         });
 
         // 浮卡墙 / 时间线切换
@@ -2937,7 +5620,7 @@
           }
         });
 
-        // 绑定流程图节点点击
+        // 流程图节点点击
         document.querySelectorAll('.flow-node').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const nodeKey = btn.getAttribute('data-node');
@@ -2980,11 +5663,11 @@
         function saveFriction() {
           const val = fInput.value.trim();
           if (!val) return;
-          state.frictions.unshift({ id: uid(), text: val, createdAt: Date.now() });
+          state.frictions.unshift({ id: uid('fric_'), text: val, createdAt: Date.now() });
           fInput.value = '';
           saveState();
           renderFrictions();
-          if (currentNode === 'review') renderWorkspace();
+          if (state.viewMode === 'flow' && currentNode === 'review') renderWorkspace();
           showToast('已记下，周末一起看');
         }
         document.getElementById('btnFrictionSave').addEventListener('click', saveFriction);
@@ -2992,48 +5675,70 @@
           if (e.key === 'Enter') saveFriction();
         });
 
-        // 导出 JSON 备份
+        // 导出完整 JSON 备份
         document.getElementById('btnExportJson').addEventListener('click', function () {
           try {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const payload = Object.assign({ backupVersion: 2, exportedAt: new Date().toISOString() }, state);
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            const dateStr = new Date().toISOString().slice(0, 10);
+            const dateStr = getBeijingDateStr();
             a.href = url;
             a.download = 'x-week-experiment-backup-' + dateStr + '.json';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            document.getElementById('backupMsg').textContent = '已导出备份文件。';
+            document.getElementById('backupMsg').style.color = 'var(--sage)';
+            document.getElementById('backupMsg').textContent = '已导出完整备份文件（含每日稿件、创作约定与历史记录）。';
           } catch (err) {
+            document.getElementById('backupMsg').style.color = 'var(--danger)';
             document.getElementById('backupMsg').textContent = '导出失败，请重试。';
           }
         });
 
-        // 导入 JSON 恢复
+        // 导入 JSON 恢复（兼容旧版，失败绝不覆盖原有数据）
         document.getElementById('inputImportJson').addEventListener('change', function (e) {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
+          const msgEl = document.getElementById('backupMsg');
           const reader = new FileReader();
           reader.onload = function () {
             try {
               const parsed = JSON.parse(reader.result);
-              if (!parsed || !Array.isArray(parsed.records)) {
-                document.getElementById('backupMsg').textContent = '文件格式不对，无法恢复。';
+              if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Array.isArray(parsed.records)) {
+                msgEl.style.color = 'var(--danger)';
+                msgEl.textContent = '文件不是有效的备份格式，已取消恢复（原有数据未受影响）。';
                 return;
               }
-              state = Object.assign(createEmptyState(), parsed);
-              saveState();
+              const normalized = normalizeState(parsed);
+              // 保留旧版备份中未包含今日稿时的合理默认日期
+              if (!normalized.daily.currentDate) {
+                normalized.daily.currentDate = getBeijingDateStr();
+              }
+              state = normalized;
+              if (!saveState()) {
+                msgEl.style.color = 'var(--danger)';
+                msgEl.textContent = '写入本地存储失败。';
+                return;
+              }
+              renderCovenant();
               renderFrictions();
+              updateNavActive();
               updateFlowNodes();
               renderWorkspace();
               renderQuotesSection();
-              document.getElementById('backupMsg').textContent = '已成功恢复本地数据。';
+              msgEl.style.color = 'var(--sage)';
+              msgEl.textContent = '已成功恢复本地数据（共 ' + state.records.length + ' 条原记录，' + Object.keys(state.daily.packs || {}).length + ' 天每日稿包）。';
               showToast('备份已恢复');
             } catch (err) {
-              document.getElementById('backupMsg').textContent = '解析 JSON 失败，请检查文件。';
+              msgEl.style.color = 'var(--danger)';
+              msgEl.textContent = '解析 JSON 失败，已中止恢复（原有数据未覆盖）。';
             }
+          };
+          reader.onerror = function () {
+            msgEl.style.color = 'var(--danger)';
+            msgEl.textContent = '读取文件失败，原有数据未改动。';
           };
           reader.readAsText(file);
           e.target.value = '';
