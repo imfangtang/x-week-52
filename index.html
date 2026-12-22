@@ -2275,6 +2275,47 @@
         scroll-behavior: auto !important;
       }
     }
+    #gptDesk {background:linear-gradient(115deg,var(--accent-soft),transparent 56%),var(--bg-surface);border:1px solid var(--accent-border);border-radius:16px;padding:15px 18px;color:var(--text-reading);font-size:14px;line-height:1.65}
+    #gptDesk summary {cursor:pointer;color:var(--text-main);font-size:16px;font-weight:600}
+    #gptDesk summary span {color:var(--accent);float:right;font-size:14px}
+    #gptDesk .row-gpt {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+    #gptDesk button {border:1px solid var(--border-strong);border-radius:8px;padding:5px 10px;font:inherit;color:var(--text-reading);cursor:pointer;background:transparent}
+    #gptDesk button:hover,#gptDesk button[aria-pressed=true] {color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft)}
+    #gptDesk button.primary-gpt {background:var(--accent);color:var(--accent-ink);font-weight:600}
+    #gptDesk small {font-size:13px;color:var(--text-sub)}
+    #gptDesk .gpt-example {white-space:pre-wrap;border-left:2px solid var(--sage);padding-left:12px;margin:10px 0;overflow-wrap:anywhere}
+    #gptDesk textarea {width:100%;min-width:0;flex:1 1 230px;resize:vertical;color:var(--text-main);background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:8px;padding:8px;font:inherit}
+    #gptDesk input {width:68px;font:inherit;color:inherit;background:transparent;border:1px solid var(--border-strong);border-radius:6px;padding:4px}
+    #gptDesk b {color:var(--accent);font-weight:600}
+    #gptDesk .gpt-meter {height:4px;background:var(--line-flow);border-radius:4px;margin:9px 0 5px}
+    #gptFill {height:100%;background:var(--sage);border-radius:4px}
+    #gptSteps {margin:10px 0}
+    @media(max-width:550px){#gptDesk summary span{float:none;display:block}#gptDesk{padding:12px}}
+    #gptDesk details {margin-top:10px;border-top:1px solid var(--line-flow);padding-top:9px}
+    #gptDesk details summary,.review-fold summary {font-size:14px;font-weight:500;color:var(--accent);cursor:pointer}
+    #gptDesk .gpt-intent {font-size:13px;color:var(--text-sub);margin-top:4px}
+    #gptDesk .gpt-beliefs p {margin:9px 0;line-height:1.8}
+    .review-fold {padding:12px 0;border-bottom:1px solid var(--line-flow)}
+    .review-fold summary {color:var(--text-main);line-height:1.7}
+    .review-fold textarea.textarea-field {margin-top:10px;min-height:84px}
+    .review-fold.has-note summary::after {content:" · 已记录";color:var(--sage);font-size:12px}
+    #guideBook {margin:auto;padding:0;width:min(710px,94vw);max-height:90dvh;overflow:auto;background:var(--bg-surface);color:var(--text-reading);border:1px solid var(--accent-border);border-radius:20px;box-shadow:0 24px 90px #0005}
+    #guideBook::backdrop {background:rgba(0,0,0,.58)}
+    #guideBook header {position:sticky;top:0;padding:20px 24px 14px;background:var(--bg-surface);border-bottom:1px solid var(--line-flow)}
+    #guideBook nav {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+    #guideBook button {padding:8px;border:1px solid var(--line-flow);border-radius:9px;font-size:14px;color:var(--text-reading);background:transparent;cursor:pointer}
+    #guideBook button:hover,#guideBook button[aria-current=true] {background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
+    #guideBook article {padding:20px 26px 28px;line-height:1.85;font-size:16px}
+    #guideBook h2 {font-size:20px;margin:0 0 12px;color:var(--text-main)}
+    #guideBook p {margin:10px 0}
+    #guideBook strong {color:var(--accent)}
+    #guideBook ul,#guideBook ol {padding-left:1.5em;list-style:revert}
+    #guideBook li {padding:4px 0}
+    #guideBook table {width:100%;border-collapse:collapse;font-size:15px}
+    #guideBook th,#guideBook td {text-align:left;padding:8px 6px;border-bottom:1px solid var(--line-flow)}
+    #guideBook th:first-child {white-space:nowrap;color:var(--accent)}
+    #workspaceArea {scroll-margin-top:125px}
+    @media(max-width:600px){#guideBook header,#guideBook article{padding:14px}#guideBook nav{grid-template-columns:1fr 1fr}#guideBook button,#guideBook table{font-size:13px}}
   </style>
 </head>
 <body>
@@ -2293,12 +2334,83 @@
     </div>
     <nav class="topbar-right" aria-label="页面导航">
       <button type="button" class="nav-link is-current" id="btnNavDaily">今日稿</button>
+      <button type="button" class="nav-link nav-link-accent" data-book="0" aria-haspopup="dialog">GPT 创作指南</button>
       <button type="button" class="nav-link nav-link-accent tabular" id="btnJumpQuotes">停下来的话</button>
       <button type="button" class="nav-link" id="btnOpenOriginals">本周原话</button>
       <button type="button" class="nav-link" id="btnOpenBackup">导出/导入备份</button>
       <button type="button" class="theme-toggle" id="btnThemeToggle" title="切换白天/夜间模式">白天</button>
     </nav>
   </header>
+
+  <dialog id="guideBook" aria-labelledby="bookName">
+    <header>
+      <form method="dialog" style="float:right"><button>关闭</button></form>
+      <b id="bookName">GPT 创作理念 V1.0</b>
+      <div class="local-note">2026年12月22日确立</div>
+      <nav aria-label="指南章节">
+        <button data-book="0">核心定位</button><button data-book="1">四条创作理念</button><button data-book="2">八条长期原则</button>
+        <button data-book="3">日常创作方式</button><button data-book="4">复盘六问</button><button data-book="5">长期经营目标</button>
+      </nav>
+    </header>
+    <article>
+      <h2>一、唯一核心定位</h2>
+      <p><strong>大家一想到我，就想到 GPT。<br>一想到 GPT，就想到我。</strong></p>
+      <p>如果所有内容只能选择一个方向，那就是 <b>GPT 教程与用法展示</b>。</p>
+      <p>让别人能够用一句话介绍你：</p>
+      <p>他就是那个特别会用 GPT，而且能把 GPT 讲得特别明白的人。</p>
+    </article>
+    <article hidden>
+      <h2>二、四条底层创作理念</h2>
+      <ul><li>对世界保持好奇。</li><li>对别人保持兴趣。</li><li>把复杂的东西讲得简单。</li><li>把自己觉得有意思的东西分享给别人。</li></ul>
+    </article>
+    <article hidden>
+      <h2>三、八条长期创作原则</h2>
+      <table><thead><tr><th>原则</th><th>核心思想</th></tr></thead><tbody>
+        <tr><th>好奇</th><td>自己首先拥有探索欲</td></tr>
+        <tr><th>关心</th><td>对观众正在经历的事情感兴趣</td></tr>
+        <tr><th>简单</th><td>降低不必要的理解门槛</td></tr>
+        <tr><th>惊喜</th><td>分享别人没见过、没想过的东西</td></tr>
+        <tr><th>参与</th><td>给别人留下表达和尝试的空间</td></tr>
+        <tr><th>尊重</th><td>尊重成年人的智商和尊严</td></tr>
+        <tr><th>深度</th><td>深入浅出，保留真正的价值</td></tr>
+        <tr><th>自我</th><td>保留个人经历、判断和个性</td></tr>
+      </tbody></table>
+      <p>同时提供丰富的情绪体验，包括快乐、好奇、共鸣、希望、安全感、归属感、成就感、敬佩、感动等。</p>
+    </article>
+    <article hidden>
+      <h2>四、日常创作方式</h2>
+      <strong>自由创作，理性复盘。</strong>
+      <p>平时想到什么就写什么，围绕 GPT 自然展开，像跟朋友聊天一样。</p>
+      <table><thead><tr><th></th><th>X</th><th>抖音</th></tr></thead><tbody>
+        <tr><th>核心定位</th><td>GPT</td><td>GPT</td></tr>
+        <tr><th>主要形式</th><td>聊天、发现、经验分享</td><td>教程、演示、实际效果</td></tr>
+        <tr><th>表达方式</th><td>自然、即兴</td><td>直观、易懂</td></tr>
+        <tr><th>重点研究</th><td>人与人之间的吸引力</td><td>人与内容之间的吸引力</td></tr>
+      </tbody></table>
+      <p>两个平台共享创作理念，分别进行数据分析和实验验证。</p>
+    </article>
+    <article hidden>
+      <h2>五、复盘六问</h2>
+      <p>只用于复盘，不作为创作前和发布前的审核流程。</p>
+      <ol id="bookQuestions"></ol>
+      <button id="goReview">去 X 复盘区记录 →</button>
+    </article>
+    <article hidden>
+      <h2>六、长期经营目标</h2>
+      <p>今后所有经营活动都围绕同一个核心展开。</p>
+      <ul>
+        <li><strong>人设</strong> — 建立 GPT 与你的双向关联。</li>
+        <li><strong>内容</strong> — 持续分享 GPT 教程和真实用法。</li>
+        <li><strong>增长</strong> — 提升曝光、涨粉量、涨粉率，实现平台数据达标。</li>
+        <li><strong>信任</strong> — 让别人遇到 GPT 相关问题时主动想到你。</li>
+        <li><strong>商业化</strong> — 围绕这个定位持续获得商业合作与商单。</li>
+      </ul>
+      <p>具体数据指标和商业化效果后续分别验证。</p>
+      <p><strong>从今天开始，定位先定住，具体打法可以不断迭代。</strong></p>
+      <p>以后无论是研究流量、研究选题、研究人性、研究平台算法，还是探索商业化，都服务于这个长期目标。</p>
+      <p>成为一个大家一想到 GPT，就会想到的创作者。</p>
+    </article>
+  </dialog>
 
   <div class="page-container">
     <!-- 我的创作约定（紧接站名之下，常驻可读、可就地编辑） -->
@@ -2371,8 +2483,8 @@
           </svg>
 
           <button type="button" class="flow-node" data-node="review" id="node-review">
-            <div class="node-title">周日 · 三问复盘</div>
-            <div class="node-sub">按问题回看一周记录，回答三个问题</div>
+            <div class="node-title">创作复盘</div>
+            <div class="node-sub">GPT 六问 · 本周交流与发现</div>
           </button>
         </div>
       </section>
@@ -2380,6 +2492,50 @@
       <!-- 右侧：独立发帖节奏器 + 默认展示「今日稿」，也可切换至原流程节点 / 自由写 -->
       <div class="workspace-column">
         <section class="pacer-bar" id="pacerArea" aria-label="发帖节奏器"></section>
+        <details id="gptDesk" open>
+          <summary><span id="gptScore"></span>大家一想到我，就想到 GPT。一想到 GPT，就想到我。</summary>
+          <div class="gpt-intent"><b>方糖 · GPT 教程与用法展示</b>　自由创作，理性复盘。</div>
+          <div class="gpt-meter"><div id="gptFill"></div></div>
+          <small id="gptTotals"></small>
+          <div class="row-gpt">
+            <small>站外补记</small>
+            <button data-add="5">回复 +5</button><button data-add="50">回复 +50</button>
+            <button data-add="post">主帖 +1</button>
+            <button id="gptAdjust" aria-expanded="false">校正</button>
+          </div>
+          <div id="gptCounts" hidden>
+            <label>补记回复 <input id="gptReplies" type="number" min="0"></label>
+            <label>补记主帖 <input id="gptPosts" type="number" min="0"></label>
+            <button id="gptApply">保存</button>
+          </div>
+          <small>墙内确认已发自动计入，别重复补记。5 回复折 1 主帖，只计工作量。</small>
+          <div class="row-gpt">
+            <textarea id="gptNote" rows="2" aria-label="对话灵感" placeholder="记一句刚聊到的话，或一个想分享的 GPT 用法…"></textarea>
+            <button class="primary-gpt" id="gptStart">带去写主帖 →</button>
+          </div>
+
+          <details id="gptGuides">
+            <summary>想找个开头？看评论、教程和实测示例</summary>
+          <div class="row-gpt" aria-label="写作场景">
+            <button data-guide="0">随手评论</button><button data-guide="1">GPT 小教程</button><button data-guide="2">实测与踩坑</button>
+          </div>
+          <div id="gptSteps"></div>
+          <div class="gpt-example" id="gptExample"></div>
+          <div id="gptPrompt" hidden></div>
+          <div class="row-gpt">
+            <button id="gptPreview">看提示词</button><button id="gptNext">换个例子</button><button id="gptCopy">复制提示词</button>
+            <button id="gptEdit">编辑写法</button>
+          </div>
+            <small>像跟朋友聊天一样，想说多少就说多少。没试过的用法，留作想法。</small>
+          </details>
+          <details class="gpt-beliefs">
+            <summary>每天约 4 小时 · 我的 X 节奏</summary>
+            <p><b>发帖与交流</b>　每小时参考 4 条主帖，约 15 分钟一条。回复按每小时约 50 条估算，写帖和交流共用时间，忙时少排一些。</p>
+            <p><b>刷 X，留素材</b>　逛时间线，回看另一个 AI 账号的收藏。把有意思的原话和链接放进「停下来的话」，再写自己想拿 GPT 试什么。</p>
+            <p><b>留时间做教程</b>　挑一个值得深挖的用法，亲手试一次。在 X 聊发现，把过程和结果留给抖音演示。</p>
+            <button type="button" data-book="3">查看日常创作方式 ↗</button>
+          </details>
+        </details>
         <section id="workspaceArea" aria-live="polite"></section>
       </div>
     </main>
@@ -2522,7 +2678,7 @@
       const LEGACY_COVENANT_XLINE = 'X 平台  10＋10＋20　10 条历史改写 · 10 条创作墙回应 · 20 条 GPT 内容';
       const DEFAULT_COVENANT = {
         douyinLine: '抖音  1＋1＋X　1 张观点卡 · 1 张热点卡 · 1 条热点视频',
-        xLine: 'X 平台  10＋20＋10　10 条历史改写 · 20 条创作墙回应 · 10 条 GPT 内容',
+        xLine: 'X 每天 40 份 · 5 条回复折 1 份 · 分享能直接上手的 GPT 教程和实测',
         quotes: [
           '抖音走精品路线，一个东西一定是我反复打磨、精选出来的。',
           '我抱着做1000条内容、全部没人看、全部被算法打死、全部是垃圾的那种心态去做，心无旁骛，全身心地做。'
@@ -2540,6 +2696,14 @@
         '普通人能不能在X上做到每周500美元？'
       ];
 
+      const GPT_REVIEW = [
+        '一个完全不了解这件事的人，能看懂吗？',
+        '这件事跟他有什么关系？',
+        '这里面有什么东西能让他感到惊喜？',
+        '他看完之后，有没有什么话想说，或者有什么事想试？',
+        '他为什么会记住我？',
+        '如果没有流量，我自己还觉得这件事有意思吗？'
+      ];
       const REVIEW_QUESTIONS = [
         '1. 我有没有比一周前更了解观众喜欢看什么？',
         '2. 我有没有发现一些以前自己想不到的选题，并且实际发出去验证过？',
@@ -2553,7 +2717,7 @@
         respond: '我有什么亲身经历可以回应？',
         publish: '写下想法 · 去 X 发帖',
         feedback: '回来看，谁又接着聊了？',
-        review: '周日 · 三问复盘'
+        review: '创作复盘'
       };
 
       const ORIGINALS = {
@@ -2748,9 +2912,11 @@
 
       function createEmptyState() {
         return {
+          gptDesk: { days: {}, guides: {}, note: '', mode: 0 },
           records: [],
           activeRecordId: null,
           lastNode: null,
+          gptReview: GPT_REVIEW.map(() => ''),
           reviewAnswers: ['', '', ''],
           frictions: [],
           quoteViewMode: 'cards',
@@ -2771,9 +2937,21 @@
         const base = createEmptyState();
         if (!rawObj || typeof rawObj !== 'object') return base;
 
+        const desk = rawObj.gptDesk;
+        if (desk && typeof desk === 'object') {
+          for (const key of ['days','guides']) {
+            if (desk[key] && typeof desk[key] === 'object' && !Array.isArray(desk[key])) base.gptDesk[key] = desk[key];
+          }
+          if (typeof desk.note === 'string') base.gptDesk.note = desk.note;
+          if ([0,1,2].includes(desk.mode)) base.gptDesk.mode = desk.mode;
+          base.gptDesk.closed = !!desk.closed;
+        }
         base.records = Array.isArray(rawObj.records) ? rawObj.records : [];
         base.activeRecordId = typeof rawObj.activeRecordId === 'string' ? rawObj.activeRecordId : null;
         base.lastNode = (typeof rawObj.lastNode === 'string' && NODE_LABELS[rawObj.lastNode]) ? rawObj.lastNode : null;
+        if (Array.isArray(rawObj.gptReview)) {
+          base.gptReview = GPT_REVIEW.map((_,i) => typeof rawObj.gptReview[i] === 'string' ? rawObj.gptReview[i] : '');
+        }
         base.reviewAnswers = (Array.isArray(rawObj.reviewAnswers) && rawObj.reviewAnswers.length === 3)
           ? rawObj.reviewAnswers.map(function (x) { return typeof x === 'string' ? x : ''; })
           : ['', '', ''];
@@ -2785,7 +2963,7 @@
             douyinLine: typeof rawObj.covenant.douyinLine === 'string' && rawObj.covenant.douyinLine.trim()
               ? rawObj.covenant.douyinLine
               : DEFAULT_COVENANT.douyinLine,
-            xLine: (typeof rawObj.covenant.xLine === 'string' && rawObj.covenant.xLine.trim() && rawObj.covenant.xLine !== LEGACY_COVENANT_XLINE)
+            xLine: (typeof rawObj.covenant.xLine === 'string' && rawObj.covenant.xLine.trim() && rawObj.covenant.xLine !== LEGACY_COVENANT_XLINE && rawObj.covenant.xLine !== 'X 平台  10＋20＋10　10 条历史改写 · 20 条创作墙回应 · 10 条 GPT 内容')
               ? rawObj.covenant.xLine
               : DEFAULT_COVENANT.xLine,
             quotes: Array.isArray(rawObj.covenant.quotes) && rawObj.covenant.quotes.length > 0
@@ -3779,6 +3957,117 @@
       /* =========================================================
          渲染右侧默认视图：「今日稿」主工作台
          ========================================================= */
+      // 独立于稿包，按北京时间记录实际操作。墙内发布记录与稿包通过 ID 去重。
+      const writingGuides = [
+        ['自然开口 · 接住对方的一句话','经历或观察 · 只说一个具体细节','轻问题 · 有用时补一句能直接试的 GPT 指令'],
+        ['自然开口 · 谁正卡在哪一步？','示范 · 给出输入材料和一句可复制的指令','收尾 · 告诉读者怎么判断结果能用'],
+        ['自然开口 · 我本来以为……','实测 · 给了什么、得到什么、哪里不对','收尾 · 下次改哪一步？结果只说亲自验证的部分']
+      ];
+      const deskExamples = [
+        ['我也卡在这儿。备了 40 条稿，打开却一条都不想发。你会让 GPT 直接写，还是让它先采访你？','先别写稿。像采访一样，每次只问我一个问题，追问今天最让我意外的细节。'],
+        ['你说改完以后不像自己，我想到一个办法。挑两段你真发过的文字，让 GPT 先圈出草稿里你绝不会说的句子。哪句最别扭？','对照我的两段原文，标出草稿里最不像我说的三句话，逐句说明依据，先不要改写。'],
+        ['GPT 写出来太像工作汇报？贴两段旧帖和一段新稿，试试这句话。','只用旧帖里的用词习惯改写新稿的第一句，给两个版本，不补充任何经历。','读出声，选你真会跟朋友说的那句。'],
+        ['想知道一条帖子为什么涨粉？先把曝光和新增关注两列一起交给 GPT。','按每千次曝光带来的关注数排序，同时列出原始曝光和关注数。曝光为零的跳过，缺失值单列。','挑第一条自己算一遍，别只看排名。'],
+        ['备好 40 条稿，我以为最难的部分结束了。结果打开网站，我连第一条都不想发。','把这段对话中我亲口说过的观察列出来，保留原话，每条附一个可以继续追问的问题。','下次我想先聊出一句真话，再让 GPT 帮我整理。'],
+        ['我说每小时能回 50 条。如果 GPT 把它写成每天稳定回 400 条，意思就变了。','检查文中的数字，逐个标明哪些是实测、哪些是推算、哪些只是计划，找不到依据就标待核实。','发之前，我会回头看一眼数字的出处。']
+      ];
+      const deskEl = id => document.getElementById(id);
+      const countValue = n => Number.isSafeInteger(Number(n)) && Number(n)>0 ? Number(n) : 0;
+      let exampleIndex = 0;
+      function deskTotals() {
+        const day = getBeijingDateStr();
+        const extra = state.gptDesk.days[day] || {};
+        let posts = countValue(extra.posts), replies = countValue(extra.replies);
+        const linked = new Set();
+        function add(ts, form) {
+          if (!ts || getBeijingDateStr(new Date(ts)) !== day) return;
+          if (form === 'reply') replies++; else posts++;
+        }
+        Object.values(state.daily.packs).forEach(pack => (pack.items || []).forEach(it => {
+          if (it.status !== 'published' || it.movedToDate || !it.publishedAt) return;
+          if (it.publishedRecordId) linked.add(it.publishedRecordId);
+          add(it.publishedAt, it.form);
+        }));
+        state.records.forEach(r => {
+          if (r.status === 'published' && !linked.has(r.id)) add(r.publishedAt, r.form);
+        });
+        const score = (posts * 5 + replies) / 5;
+        deskEl('gptScore').textContent = '今日 ' + score + ' / 40';
+        deskEl('gptTotals').textContent = day.slice(5) + ' 北京时间 · 主帖含引用 ' + posts + ' · 回复 ' + replies + ' · 按 50 条/小时约 ' + Math.round(replies*1.2) + ' 分钟';
+        deskEl('gptFill').style.width = Math.min(100,score*2.5) + '%';
+      }
+      function drawGuide() {
+        const d = state.gptDesk, m = d.mode;
+        document.querySelectorAll('[data-guide]').forEach(btn => btn.setAttribute('aria-pressed',Number(btn.dataset.guide)===m));
+        const custom = d.guides[m];
+        const lines = typeof custom === 'string' ? custom.split('\n') : writingGuides[m];
+        deskEl('gptSteps').innerHTML = lines.map((line,i)=>'<div><b>0'+(i+1)+'</b>　'+escapeHtml(line)+'</div>').join('');
+        const e = deskExamples[m*2+exampleIndex];
+        deskEl('gptExample').textContent = m === 1 ? [e[0],'「'+e[1]+'」',e[2]].join('\n') : [e[0],e[2]].filter(Boolean).join('\n');
+        deskEl('gptCopy').textContent = m === 1 ? '复制提示词' : '复制配套提示词';
+        deskEl('gptPrompt').textContent = e[1];
+        deskEl('gptPrompt').hidden = true;
+        deskEl('gptPreview').hidden = m === 1;
+        deskEl('gptPreview').textContent = '看提示词';
+      }
+      function initDesk() {
+        const el = deskEl('gptDesk');
+        el.ontoggle = () => {state.gptDesk.closed = !el.open; saveState();};
+        deskEl('gptNote').oninput = e => {state.gptDesk.note = e.target.value; saveState();};
+        el.onclick = e => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          const d = state.gptDesk, day = getBeijingDateStr();
+          const v = d.days[day] || {}, fields = deskEl('gptCounts');
+          let posts = countValue(v.posts), replies = countValue(v.replies);
+          if (btn.dataset.add || btn.id === 'gptApply') {
+            if (btn.id === 'gptApply') {
+              if (fields.dataset.day !== day) return showToast('已跨天，请重新打开校正');
+              const values = ['gptPosts','gptReplies'].map(id=>deskEl(id).valueAsNumber);
+              if (values.some(n=>!Number.isSafeInteger(n)||n<0)) return showToast('请填写非负整数');
+              [posts,replies] = values;
+            } else if (btn.dataset.add === 'post') posts++;
+            else replies += Number(btn.dataset.add);
+            d.days[day] = {posts,replies};
+            fields.hidden = true;
+            deskEl('gptAdjust').setAttribute('aria-expanded','false');
+            saveState(); deskTotals();
+          } else if (btn.id === 'gptAdjust') {
+            fields.hidden = !fields.hidden;
+            fields.dataset.day = day;
+            btn.setAttribute('aria-expanded',!fields.hidden);
+            deskEl('gptPosts').value = posts; deskEl('gptReplies').value = replies;
+          } else if (btn.dataset.guide !== undefined) {
+            d.mode = Number(btn.dataset.guide); exampleIndex = 0; saveState(); drawGuide();
+          } else if (btn.id === 'gptNext') {
+            exampleIndex = 1-exampleIndex; drawGuide();
+          } else if (btn.id === 'gptPreview') {
+            const promptBox = deskEl('gptPrompt');
+            promptBox.hidden = !promptBox.hidden;
+            btn.textContent = promptBox.hidden ? '看提示词' : '收起提示词';
+          } else if (btn.id === 'gptCopy') {
+            copyTextSafe(deskExamples[d.mode*2+exampleIndex][1]);
+          } else if (btn.id === 'gptEdit') {
+            const text = prompt('自定义三步写法，用 / 隔开。清空可恢复默认。',(d.guides[d.mode] || writingGuides[d.mode].join('\n')).replaceAll('\n',' / '));
+            if (text === null) return;
+            const lines = text.split('/').map(x=>x.trim()).filter(Boolean);
+            if (!text.trim()) delete d.guides[d.mode];
+            else if (lines.length === 3) d.guides[d.mode] = lines.join('\n');
+            else return showToast('请用 / 分隔三步');
+            saveState(); drawGuide();
+          } else if (btn.id === 'gptStart') {
+            if (!d.note.trim()) { deskEl('gptNote').focus(); return showToast('先留下一句真实对话'); }
+            startNewRecord({quote:d.note.trim()});
+            d.note = ''; d.mode = d.mode || 1;
+            state.viewMode = 'flow'; currentNode = state.lastNode = 'respond';
+            showResumeBanner = false;
+            saveState(); updateNavActive(); updateFlowNodes(); renderWorkspace(); renderQuotesSection();
+            deskEl('inputDraft')?.focus();
+          }
+        };
+        window.addEventListener('focus',deskTotals);
+      }
+
       function renderDailyWorkbench() {
         const dateStr = getSelectedDate();
         const pack = getPack(dateStr);
@@ -3808,7 +4097,7 @@
               '<div class="daily-date-title">' + escapeHtml(getRelativeDateTitle(dateStr)) + '</div>' +
               '<span class="daily-stat-inline">' + preparedText + '</span>' +
               '<button type="button" class="daily-stat-toggle" id="btnToggleBreakdown" aria-expanded="' + String(dailyShowBreakdown) + '">' +
-                '<span class="daily-stat-inline' + (isAllDone ? ' is-done' : '') + '">已发 <strong>' + stats.published + '/' + publishedDenom + '</strong> ' + (dailyShowBreakdown ? '▴' : '▾') + '</span>' +
+                '<span class="daily-stat-inline' + (isAllDone ? ' is-done' : '') + '">稿包已发 <strong>' + stats.published + '/' + publishedDenom + '</strong> ' + (dailyShowBreakdown ? '▴' : '▾') + '</span>' +
               '</button>' +
             '</div>' +
             '<div class="daily-head-actions">' +
@@ -5263,6 +5552,9 @@
          渲染右侧工作区（入口：renderWorkspace）
          ========================================================= */
       function renderWorkspace() {
+        deskEl('gptDesk').open = !state.gptDesk.closed;
+        deskEl('gptNote').value = state.gptDesk.note;
+        deskTotals(); drawGuide();
         const container = document.getElementById('workspaceArea');
         if (!container) return;
 
@@ -5456,7 +5748,7 @@
       }
 
       /* =========================================================
-         渲染「周日 · 三问复盘」面板
+         渲染「创作复盘」面板
          ========================================================= */
       function renderReviewPanel(backDailyBtn) {
         const groups = {};
@@ -5539,11 +5831,19 @@
           '<div class="panel-card">' +
             '<div class="panel-header">' +
               '<div>' +
-                '<div class="panel-title">一周之后，我们只需要坐下来回答三个问题。</div>' +
-                '<div class="panel-desc">由本人作答，自动保存，随时可回看。允许结论是「还不知道」。</div>' +
+                '<div class="panel-title">GPT 创作复盘 · X</div>' +
+                '<div class="panel-desc">挑一条表现好的和一条普通的帖子，聊聊差别。点开有感触的问题随手记，自动保存。</div>' +
               '</div>' +
               (backDailyBtn || '') +
             '</div>' +
+            GPT_REVIEW.map(function(q,idx) {
+              const note = state.gptReview[idx];
+              return '<details class="review-fold' + (note.trim() ? ' has-note' : '') + '">' +
+                '<summary>' + (idx+1) + '　' + escapeHtml(q) + '</summary>' +
+                '<textarea class="textarea-field" aria-label="' + escapeHtml(q) + '" data-gpt-review="' + idx + '" placeholder="可以贴下帖子链接、读者原话或自己的发现…">' + escapeHtml(note) + '</textarea></details>';
+            }).join('') +
+            '<div class="panel-desc" style="margin:16px 0">除了曝光和涨粉，也留意谁带着 GPT 问题回来找你、把你介绍给朋友，或找你演示真实用法。</div>' +
+            '<details class="review-fold"><summary>原来的每周三问 · 观众、选题与持续交流</summary>' +
             REVIEW_QUESTIONS.map(function (q, idx) {
               return (
                 '<div class="form-group">' +
@@ -5553,6 +5853,7 @@
               );
             }).join('') +
             '<div class="divider"></div>' +
+            '</details>' +
             '<div class="panel-title" style="font-size:16px; margin-bottom:4px;">这一周留下的原话、已发帖子与后续交流</div>' +
             '<div style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">按问题自动归在一起</div>' +
             groupedHtml +
@@ -5738,6 +6039,13 @@
           });
         });
 
+        document.querySelectorAll('[data-gpt-review]').forEach(function(ta) {
+          ta.addEventListener('input', function() {
+            state.gptReview[Number(ta.dataset.gptReview)] = ta.value;
+            ta.closest('details').classList.toggle('has-note', Boolean(ta.value.trim()));
+            saveState();
+          });
+        });
         document.querySelectorAll('[data-review-idx]').forEach(function (ta) {
           ta.addEventListener('input', function () {
             const idx = Number(ta.getAttribute('data-review-idx'));
@@ -6296,6 +6604,7 @@
         renderOriginalsModal();
         renderFrictions();
         startPacerLoop();
+        initDesk();
 
         // 默认优先进入今日稿（首次打开无需从头读流程）
         if (!isValidDateStr(state.daily.currentDate)) {
@@ -6321,6 +6630,7 @@
           if (nowBj !== lastCheckedBeijingDate) {
             const wasViewingOldToday = state.daily.currentDate === lastCheckedBeijingDate;
             lastCheckedBeijingDate = nowBj;
+            deskTotals();
             if (wasViewingOldToday) {
               state.daily.currentDate = nowBj;
               saveState();
@@ -6336,6 +6646,26 @@
         window.addEventListener('beforeunload', function () { saveState(); });
         window.addEventListener('pagehide', function () { saveState(); });
 
+        const book = deskEl('guideBook');
+        GPT_REVIEW.forEach(q => {
+          const li = document.createElement('li');
+          li.textContent = q;
+          deskEl('bookQuestions').append(li);
+        });
+        document.querySelectorAll('[data-book]').forEach(btn => {
+          btn.onclick = () => {
+            const n = Number(btn.dataset.book);
+            book.querySelectorAll('article').forEach((a,i) => { a.hidden = i !== n; });
+            book.querySelectorAll('[data-book]').forEach((tab,i) => tab.setAttribute('aria-current', String(i === n)));
+            if (!book.open) book.showModal();
+            book.scrollTop = 0;
+          };
+        });
+        deskEl('goReview').onclick = () => {
+          book.close();
+          selectNode('review', false);
+          deskEl('workspaceArea').scrollIntoView({block:'start'});
+        };
         // 顶部导航
         document.getElementById('btnNavDaily').addEventListener('click', function () {
           returnToDailyView();
