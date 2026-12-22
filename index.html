@@ -613,9 +613,180 @@
     .workspace-column {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       min-width: 0;
       scroll-margin-top: 84px;
+    }
+
+    /* =========================================================
+       独立发帖节奏器（轻量、不绑具体条目、零焦虑提醒）
+       ========================================================= */
+    .pacer-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pacer-bar.is-ready {
+      border-color: var(--sage-border);
+      background: linear-gradient(180deg, var(--sage-soft), var(--bg-surface) 75%);
+    }
+
+    .pacer-bar.is-counting {
+      border-color: var(--accent-border);
+    }
+
+    .pacer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pacer-status-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pacer-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pacer-bar.is-counting .pacer-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .pacer-bar.is-ready .pacer-dot {
+      background: var(--sage);
+      box-shadow: 0 0 0 4px var(--sage-soft);
+    }
+
+    .pacer-texts {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pacer-main {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .pacer-bar.is-ready .pacer-main {
+      color: var(--sage);
+    }
+
+    .pacer-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .pacer-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pacer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .pacer-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pacer-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .pacer-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      color: var(--text-sub);
+      font-size: 12px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pacer-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .pacer-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pacer-pill.toggle-on {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    .pacer-mini-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      color: var(--text-sub);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pacer-mini-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .pacer-mini-btn.is-accent {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pacer-mini-btn.is-accent:hover {
+      filter: brightness(0.97);
     }
 
     .panel-card {
@@ -2206,8 +2377,11 @@
         </div>
       </section>
 
-      <!-- 右侧：默认展示「今日稿」，也可切换至原流程节点 / 自由写 -->
-      <section class="workspace-column" id="workspaceArea" aria-live="polite"></section>
+      <!-- 右侧：独立发帖节奏器 + 默认展示「今日稿」，也可切换至原流程节点 / 自由写 -->
+      <div class="workspace-column">
+        <section class="pacer-bar" id="pacerArea" aria-label="发帖节奏器"></section>
+        <section id="workspaceArea" aria-live="polite"></section>
+      </div>
     </main>
 
     <!-- 下半区：停下来的话（浮卡墙 & 时间线，支持「加入今日」） -->
@@ -2560,6 +2734,18 @@
         };
       }
 
+      function createDefaultPacer() {
+        return {
+          intervalMin: 15,
+          jitter: true,
+          sound: true,
+          desktopNotify: false,
+          lastPostedAt: null,
+          nextDueAt: null,
+          notifiedForDueAt: null
+        };
+      }
+
       function createEmptyState() {
         return {
           records: [],
@@ -2569,6 +2755,7 @@
           frictions: [],
           quoteViewMode: 'cards',
           covenant: createDefaultCovenant(),
+          pacer: createDefaultPacer(),
           daily: {
             packs: {},
             currentDate: null,
@@ -2604,6 +2791,20 @@
             quotes: Array.isArray(rawObj.covenant.quotes) && rawObj.covenant.quotes.length > 0
               ? rawObj.covenant.quotes.map(function (q) { return String(q || ''); })
               : DEFAULT_COVENANT.quotes.slice()
+          };
+        }
+
+        if (rawObj.pacer && typeof rawObj.pacer === 'object') {
+          const validIntervals = [0, 5, 10, 15, 20, 30];
+          const iv = Number(rawObj.pacer.intervalMin);
+          base.pacer = {
+            intervalMin: validIntervals.indexOf(iv) !== -1 ? iv : 15,
+            jitter: rawObj.pacer.jitter !== false,
+            sound: rawObj.pacer.sound !== false,
+            desktopNotify: Boolean(rawObj.pacer.desktopNotify),
+            lastPostedAt: (typeof rawObj.pacer.lastPostedAt === 'number' && rawObj.pacer.lastPostedAt > 0) ? rawObj.pacer.lastPostedAt : null,
+            nextDueAt: (typeof rawObj.pacer.nextDueAt === 'number' && rawObj.pacer.nextDueAt > 0) ? rawObj.pacer.nextDueAt : null,
+            notifiedForDueAt: (typeof rawObj.pacer.notifiedForDueAt === 'number' && rawObj.pacer.notifiedForDueAt > 0) ? rawObj.pacer.notifiedForDueAt : null
           };
         }
 
@@ -3277,7 +3478,9 @@
           setActiveDailyItem(dateStr, nextItem);
         }
 
+        triggerPacerOnPost(now, true);
         saveState();
+        renderPacer();
         renderWorkspace();
         renderQuotesSection();
 
@@ -5633,7 +5836,9 @@
             rec.publishedAt = rec.publishedAt || Date.now();
             rec.updatedAt = Date.now();
             state.lastNode = 'publish';
+            triggerPacerOnPost(rec.publishedAt, true);
             saveState();
+            renderPacer();
             renderWorkspace();
             renderQuotesSection();
             showToast('已确认发布，进入「等反馈」');
@@ -5742,6 +5947,346 @@
       }
 
       /* =========================================================
+         独立发帖节奏器（自动联动「确认已发」+ 手动兜底 + 桌面弹窗/轻提示音/标签页倒计时）
+         ========================================================= */
+      const BASE_PAGE_TITLE = 'X 一周创作实验 · 2026.12.21 — 12.27';
+      const PACER_INTERVALS = [
+        { min: 0, label: '关闭' },
+        { min: 5, label: '5分' },
+        { min: 10, label: '10分' },
+        { min: 15, label: '15分' },
+        { min: 20, label: '20分' },
+        { min: 30, label: '30分' }
+      ];
+      let pacerTickTimer = null;
+
+      function ensurePacerState() {
+        if (!state.pacer || typeof state.pacer !== 'object') {
+          state.pacer = createDefaultPacer();
+        }
+        return state.pacer;
+      }
+
+      function computeNextDueAt(baseTs, intervalMin, useJitter) {
+        if (!intervalMin || intervalMin <= 0) return null;
+        let offsetSec = 0;
+        if (useJitter) {
+          const maxJitterSec = intervalMin <= 5 ? 60 : 120;
+          offsetSec = Math.round((Math.random() * 2 - 1) * maxJitterSec);
+        }
+        return baseTs + Math.max(60, intervalMin * 60 + offsetSec) * 1000;
+      }
+
+      function triggerPacerOnPost(ts, silentToast) {
+        const p = ensurePacerState();
+        const now = ts || Date.now();
+        p.lastPostedAt = now;
+        if (p.intervalMin > 0) {
+          p.nextDueAt = computeNextDueAt(now, p.intervalMin, p.jitter);
+          p.notifiedForDueAt = null;
+          if (!silentToast) {
+            showToast('已重置节奏器：建议 ' + formatClock(p.nextDueAt) + ' 后发下一条');
+          }
+        } else {
+          p.nextDueAt = null;
+          p.notifiedForDueAt = null;
+        }
+      }
+
+      function playPacerChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [523.25, 659.25].forEach(function (freq, idx) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.13);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.13 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.13 + 0.34);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.13);
+            osc.stop(now + idx * 0.13 + 0.36);
+          });
+          setTimeout(function () {
+            try { ctx.close(); } catch (e) {}
+          }, 900);
+        } catch (e) {}
+      }
+
+      function firePacerAlert(dueAt) {
+        const p = ensurePacerState();
+        if (p.notifiedForDueAt === dueAt) return;
+        p.notifiedForDueAt = dueAt;
+        saveState();
+
+        if (p.sound) {
+          playPacerChime();
+        }
+        if (p.desktopNotify && 'Notification' in window && Notification.permission === 'granted') {
+          try {
+            const curDate = state.daily.currentDate || getBeijingDateStr();
+            const pack = getPack(curDate);
+            const stats = pack ? getPackStats(pack) : null;
+            const remainText = stats ? ('今日进度 ' + stats.published + '/' + stats.total + '，点我切回工作台') : '点我切回工作台发下一条';
+            const n = new Notification('到点啦 · 可以发下一条 X 了', {
+              body: remainText,
+              tag: 'x-week-52-pacer'
+            });
+            n.onclick = function () {
+              window.focus();
+              n.close();
+            };
+          } catch (e) {}
+        }
+      }
+
+      function formatMmSs(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function getPacerDisplayState(now) {
+        const p = ensurePacerState();
+        if (!p.intervalMin || p.intervalMin <= 0) {
+          return {
+            mode: 'off',
+            main: '发帖节奏 · 已关闭',
+            sub: '选一个间隔（如 10 分或 15 分），发完一条会自动开始倒计时',
+            title: BASE_PAGE_TITLE
+          };
+        }
+        if (!p.lastPostedAt || !p.nextDueAt) {
+          return {
+            mode: 'idle',
+            main: '发帖节奏 · 待启动（每 ' + p.intervalMin + ' 分钟' + (p.jitter ? ' ±' + (p.intervalMin <= 5 ? '1' : '2') + '分' : '') + '）',
+            sub: '点任意一条的「确认已发」或右侧「刚发过」，自动开始下一轮倒计时',
+            title: BASE_PAGE_TITLE
+          };
+        }
+
+        const remainMs = p.nextDueAt - now;
+        const curDate = state.daily.currentDate || getBeijingDateStr();
+        const pack = getPack(curDate);
+        const stats = pack ? getPackStats(pack) : null;
+        const remainingItems = stats ? Math.max(0, stats.total - stats.published) : 0;
+
+        if (remainMs > 0) {
+          const mmss = formatMmSs(remainMs);
+          let etaPart = '';
+          if (remainingItems > 1) {
+            const etaTs = p.nextDueAt + (remainingItems - 1) * p.intervalMin * 60 * 1000;
+            etaPart = ' · 余 ' + remainingItems + ' 条约 ' + formatClock(etaTs) + ' 发完';
+          }
+          return {
+            mode: 'counting',
+            main: '距下一条建议时间还有 ' + mmss,
+            sub: '上一条 ' + formatClock(p.lastPostedAt) + ' · 建议 ' + formatClock(p.nextDueAt) + ' 后发（不锁按钮，随时可发）' + etaPart,
+            title: '[' + mmss + '] X 一周创作实验'
+          };
+        }
+
+        const elapsedMin = Math.max(1, Math.floor((now - p.lastPostedAt) / 60000));
+        return {
+          mode: 'ready',
+          main: '已就绪 · 现在可以发下一条了',
+          sub: '距上一条（' + formatClock(p.lastPostedAt) + '）已过 ' + elapsedMin + ' 分钟 · 发完自动开启下一轮',
+          title: '🔔 可发下一条 · X 一周创作实验'
+        };
+      }
+
+      function updatePacerLiveText(allowAlert) {
+        const p = ensurePacerState();
+        const now = Date.now();
+        if (allowAlert && p.intervalMin > 0 && p.nextDueAt && now >= p.nextDueAt && p.notifiedForDueAt !== p.nextDueAt) {
+          firePacerAlert(p.nextDueAt);
+        }
+        const info = getPacerDisplayState(now);
+        document.title = info.title;
+
+        const bar = document.getElementById('pacerArea');
+        if (!bar) return;
+        bar.classList.toggle('is-counting', info.mode === 'counting');
+        bar.classList.toggle('is-ready', info.mode === 'ready');
+
+        const mainEl = document.getElementById('pacerMainText');
+        const subEl = document.getElementById('pacerSubText');
+        if (mainEl) mainEl.textContent = info.main;
+        if (subEl) subEl.textContent = info.sub;
+      }
+
+      function renderPacer() {
+        const container = document.getElementById('pacerArea');
+        if (!container) return;
+        const p = ensurePacerState();
+        const info = getPacerDisplayState(Date.now());
+        const notifySupported = ('Notification' in window);
+        const notifyActive = p.desktopNotify && notifySupported && Notification.permission === 'granted';
+        const jitterRange = p.intervalMin <= 5 ? '±1分' : '±2分';
+
+        container.classList.toggle('is-counting', info.mode === 'counting');
+        container.classList.toggle('is-ready', info.mode === 'ready');
+
+        container.innerHTML =
+          '<div class="pacer-top">' +
+            '<div class="pacer-status-group">' +
+              '<span class="pacer-dot" aria-hidden="true"></span>' +
+              '<div class="pacer-texts">' +
+                '<div class="pacer-main tabular" id="pacerMainText">' + escapeHtml(info.main) + '</div>' +
+                '<div class="pacer-sub tabular" id="pacerSubText">' + escapeHtml(info.sub) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pacer-quick-actions">' +
+              '<button type="button" class="pacer-mini-btn is-accent" id="btnPacerPostedNow" title="刚在 X 发完一条，立刻按当前间隔重算下一条时间">刚发过</button>' +
+              (p.nextDueAt
+                ? '<button type="button" class="pacer-mini-btn" id="btnPacerClear" title="停止当前倒计时">暂停</button>'
+                : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="pacer-controls">' +
+            '<div class="pacer-pills" role="group" aria-label="发帖间隔">' +
+              '<span class="pacer-label">间隔</span>' +
+              PACER_INTERVALS.map(function (opt) {
+                return '<button type="button" class="pacer-pill' + (p.intervalMin === opt.min ? ' active' : '') + '" data-pacer-interval="' + opt.min + '">' + opt.label + '</button>';
+              }).join('') +
+            '</div>' +
+            '<div class="pacer-pills">' +
+              '<button type="button" class="pacer-pill' + (p.jitter ? ' toggle-on' : '') + '" id="btnPacerJitter" title="在基础间隔上随机加减 1~2 分钟，发帖时间更自然">' + jitterRange + '浮动 ' + (p.jitter ? '开' : '关') + '</button>' +
+              '<button type="button" class="pacer-pill' + (p.sound ? ' toggle-on' : '') + '" id="btnPacerSound">提示音 ' + (p.sound ? '开' : '关') + '</button>' +
+              '<button type="button" class="pacer-pill' + (notifyActive ? ' toggle-on' : '') + '" id="btnPacerNotify">桌面弹窗 ' + (notifyActive ? '开' : '关') + '</button>' +
+            '</div>' +
+          '</div>';
+
+        container.querySelectorAll('[data-pacer-interval]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const nextMin = Number(btn.getAttribute('data-pacer-interval'));
+            p.intervalMin = nextMin;
+            if (nextMin === 0) {
+              p.nextDueAt = null;
+              p.notifiedForDueAt = null;
+            } else if (p.lastPostedAt) {
+              p.nextDueAt = computeNextDueAt(p.lastPostedAt, nextMin, p.jitter);
+              p.notifiedForDueAt = (p.nextDueAt <= Date.now()) ? p.nextDueAt : null;
+            }
+            saveState();
+            renderPacer();
+            updatePacerLiveText(false);
+          });
+        });
+
+        const btnNow = document.getElementById('btnPacerPostedNow');
+        if (btnNow) {
+          btnNow.addEventListener('click', function () {
+            if (p.intervalMin <= 0) {
+              p.intervalMin = 15;
+            }
+            triggerPacerOnPost(Date.now(), false);
+            saveState();
+            renderPacer();
+            updatePacerLiveText(false);
+          });
+        }
+
+        const btnClear = document.getElementById('btnPacerClear');
+        if (btnClear) {
+          btnClear.addEventListener('click', function () {
+            p.lastPostedAt = null;
+            p.nextDueAt = null;
+            p.notifiedForDueAt = null;
+            saveState();
+            renderPacer();
+            updatePacerLiveText(false);
+            showToast('已暂停本轮计时');
+          });
+        }
+
+        const btnJitter = document.getElementById('btnPacerJitter');
+        if (btnJitter) {
+          btnJitter.addEventListener('click', function () {
+            p.jitter = !p.jitter;
+            if (p.intervalMin > 0 && p.lastPostedAt && p.nextDueAt && p.nextDueAt > Date.now()) {
+              p.nextDueAt = computeNextDueAt(p.lastPostedAt, p.intervalMin, p.jitter);
+              p.notifiedForDueAt = null;
+            }
+            saveState();
+            renderPacer();
+            updatePacerLiveText(false);
+          });
+        }
+
+        const btnSound = document.getElementById('btnPacerSound');
+        if (btnSound) {
+          btnSound.addEventListener('click', function () {
+            p.sound = !p.sound;
+            if (p.sound) playPacerChime();
+            saveState();
+            renderPacer();
+          });
+        }
+
+        const btnNotify = document.getElementById('btnPacerNotify');
+        if (btnNotify) {
+          btnNotify.addEventListener('click', function () {
+            if (!('Notification' in window)) {
+              showToast('当前浏览器不支持桌面弹窗，可使用提示音和标签页倒计时');
+              return;
+            }
+            if (p.desktopNotify && Notification.permission === 'granted') {
+              p.desktopNotify = false;
+              saveState();
+              renderPacer();
+              showToast('已关闭桌面弹窗提醒');
+              return;
+            }
+            if (Notification.permission === 'denied') {
+              showToast('浏览器已拦截本站通知，请在地址栏左侧图标里允许通知');
+              return;
+            }
+            Notification.requestPermission().then(function (perm) {
+              if (perm === 'granted') {
+                p.desktopNotify = true;
+                saveState();
+                renderPacer();
+                try {
+                  new Notification('已开启发帖节奏桌面提醒', {
+                    body: '到点时会在这里轻轻提醒你，不会连环刷屏。',
+                    tag: 'x-week-52-pacer-test'
+                  });
+                } catch (e) {}
+                showToast('已开启桌面弹窗提醒');
+              } else {
+                p.desktopNotify = false;
+                saveState();
+                renderPacer();
+                showToast('未获得通知权限，仍可使用提示音与标签页倒计时');
+              }
+            });
+          });
+        }
+      }
+
+      function startPacerLoop() {
+        if (pacerTickTimer) clearInterval(pacerTickTimer);
+        // 首次加载时如果早已过点，静默标记已通知以免刷新页面突然响铃
+        const p = ensurePacerState();
+        if (p.nextDueAt && Date.now() >= p.nextDueAt && p.notifiedForDueAt !== p.nextDueAt) {
+          p.notifiedForDueAt = p.nextDueAt;
+          saveState();
+        }
+        renderPacer();
+        updatePacerLiveText(false);
+        pacerTickTimer = setInterval(function () {
+          updatePacerLiveText(true);
+        }, 1000);
+      }
+
+      /* =========================================================
          初始化与全局事件绑定
          ========================================================= */
       function init() {
@@ -5750,6 +6295,7 @@
         renderCovenant();
         renderOriginalsModal();
         renderFrictions();
+        startPacerLoop();
 
         // 默认优先进入今日稿（首次打开无需从头读流程）
         if (!isValidDateStr(state.daily.currentDate)) {
@@ -5968,6 +6514,8 @@
               applyTheme(state.theme);
               renderCovenant();
               renderFrictions();
+              renderPacer();
+              updatePacerLiveText(false);
               updateNavActive();
               updateFlowNodes();
               renderWorkspace();
