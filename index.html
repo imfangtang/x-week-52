@@ -2330,13 +2330,13 @@
 
       const GROUP_CONFIG = [
         { key: 'history', label: '历史改写', target: 10 },
-        { key: 'wall', label: '创作墙', target: 10 },
-        { key: 'gpt', label: 'GPT', target: 20 }
+        { key: 'wall', label: '创作墙', target: 20 },
+        { key: 'gpt', label: 'GPT', target: 10 }
       ];
       const GROUP_MAP = {
         history: { key: 'history', label: '历史改写', target: 10 },
-        wall: { key: 'wall', label: '创作墙', target: 10 },
-        gpt: { key: 'gpt', label: 'GPT', target: 20 }
+        wall: { key: 'wall', label: '创作墙', target: 20 },
+        gpt: { key: 'gpt', label: 'GPT', target: 10 }
       };
       const FORM_LABELS = {
         post: '独立帖',
@@ -2345,9 +2345,10 @@
       };
       const TOTAL_DAILY_TARGET = 40;
 
+      const LEGACY_COVENANT_XLINE = 'X 平台  10＋10＋20　10 条历史改写 · 10 条创作墙回应 · 20 条 GPT 内容';
       const DEFAULT_COVENANT = {
         douyinLine: '抖音  1＋1＋X　1 张观点卡 · 1 张热点卡 · 1 条热点视频',
-        xLine: 'X 平台  10＋10＋20　10 条历史改写 · 10 条创作墙回应 · 20 条 GPT 内容',
+        xLine: 'X 平台  10＋20＋10　10 条历史改写 · 20 条创作墙回应 · 10 条 GPT 内容',
         quotes: [
           '抖音走精品路线，一个东西一定是我反复打磨、精选出来的。',
           '我抱着做1000条内容、全部没人看、全部被算法打死、全部是垃圾的那种心态去做，心无旁骛，全身心地做。'
@@ -2597,7 +2598,7 @@
             douyinLine: typeof rawObj.covenant.douyinLine === 'string' && rawObj.covenant.douyinLine.trim()
               ? rawObj.covenant.douyinLine
               : DEFAULT_COVENANT.douyinLine,
-            xLine: typeof rawObj.covenant.xLine === 'string' && rawObj.covenant.xLine.trim()
+            xLine: (typeof rawObj.covenant.xLine === 'string' && rawObj.covenant.xLine.trim() && rawObj.covenant.xLine !== LEGACY_COVENANT_XLINE)
               ? rawObj.covenant.xLine
               : DEFAULT_COVENANT.xLine,
             quotes: Array.isArray(rawObj.covenant.quotes) && rawObj.covenant.quotes.length > 0
@@ -3156,7 +3157,16 @@
         return { added: added, updated: updated, kept: kept, total: target.items.length };
       }
 
-      function tryAutoFetchDailyPack(dateStr, silent) {
+      function buildSmartConflictSelections(conflicts) {
+        const selections = {};
+        (conflicts || []).forEach(function (c) {
+          const isProtected = c.local && (c.local.status === 'published' || c.local.status === 'deferred' || c.local.userEdited);
+          selections[c.id] = isProtected ? 'local' : 'incoming';
+        });
+        return selections;
+      }
+
+      function tryAutoFetchDailyPack(dateStr, silent, interactiveConflicts) {
         if (location.protocol !== 'http:' && location.protocol !== 'https:') {
           return Promise.resolve({ loaded: false, reason: 'file-protocol' });
         }
@@ -3175,7 +3185,16 @@
               if (analysis.toAdd.length === 0 && analysis.conflicts.length === 0) {
                 return { loaded: false, reason: 'already-loaded' };
               }
-              // 自动拉取永远默认保留本地编辑，绝不覆盖冲突项
+              if (interactiveConflicts && analysis.conflicts.length > 0) {
+                return {
+                  loaded: false,
+                  reason: 'conflicts',
+                  pack: check.pack,
+                  analysis: analysis,
+                  warnings: check.warnings || []
+                };
+              }
+              // 静默自动拉取默认保留本地编辑，绝不私自覆盖冲突项
               const result = applyPackMerge(check.pack, '本地 daily/' + dateStr + '.json', {}, false);
               if (!silent && result.added > 0) {
                 showToast('已自动载入 ' + formatChineseMonthDay(dateStr) + ' 稿件（' + result.added + ' 条）');
@@ -4322,21 +4341,23 @@
             lastImportReportHtml +
           '</div>';
 
-        // 冲突预览（顶部直接提供一键全选与确认按钮，不必翻过 40 张卡）
+        // 冲突预览（未发未改草稿默认预设采用新包，已发/已改默认保留本地，顶部直接确认）
         if (pendingImportConflict) {
           const pc = pendingImportConflict;
           const incomingSelectedCount = pc.conflicts.filter(function (c) { return pc.selections[c.id] === 'incoming'; }).length;
+          const localKeptCount = pc.conflicts.length - incomingSelectedCount;
+          const confirmBtnLabel = '确认并合并导入（更新 ' + incomingSelectedCount + ' 条 / 保留 ' + localKeptCount + ' 条）';
           html +=
             '<div class="conflict-card">' +
-              '<div style="font-weight:600; color:var(--accent);">检测到 ' + pc.conflicts.length + ' 条同 ID 内容差异（已选采用新包 ' + incomingSelectedCount + ' 条）</div>' +
-              '<div style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">默认保留本地版本以免误覆盖；如果你是要把旧版初稿整体换成新版审稿，点下方「未发项全用新包」即可。</div>' +
+              '<div style="font-weight:600; color:var(--accent);">检测到 ' + pc.conflicts.length + ' 条同 ID 内容差异（已选采用新包 ' + incomingSelectedCount + ' 条，保留本地 ' + localKeptCount + ' 条）</div>' +
+              '<div style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">已自动预设：未修改的草稿采用新包，已发布或手动改过的稿件保留本地。直接点下方确认即可。</div>' +
               '<div class="action-row" style="margin-top:10px;">' +
                 '<button type="button" class="btn-outline-accent" id="btnConflictUseIncomingDrafts">未发项全用新包（保留已发）</button>' +
                 '<button type="button" class="btn-subtle" id="btnConflictUseAllIncoming">全部采用新包</button>' +
                 '<button type="button" class="btn-subtle" id="btnConflictKeepAllLocal">全部保留本地</button>' +
               '</div>' +
               '<div class="action-row" style="margin-top:10px;">' +
-                '<button type="button" class="btn-primary" id="btnApplyConflictImportTop">确认并合并导入</button>' +
+                '<button type="button" class="btn-primary" id="btnApplyConflictImportTop">' + confirmBtnLabel + '</button>' +
                 '<button type="button" class="btn-subtle" id="btnCancelConflictImportTop">取消本次导入</button>' +
               '</div>' +
               '<div style="max-height:260px; overflow-y:auto; margin-top:12px; padding-right:4px;">' +
@@ -4360,7 +4381,7 @@
               }).join('') +
               '</div>' +
               '<div class="action-row">' +
-                '<button type="button" class="btn-primary" id="btnApplyConflictImport">确认并合并导入</button>' +
+                '<button type="button" class="btn-primary" id="btnApplyConflictImport">' + confirmBtnLabel + '</button>' +
                 '<button type="button" class="btn-subtle" id="btnCancelConflictImport">取消本次导入</button>' +
               '</div>' +
             '</div>';
@@ -4426,9 +4447,20 @@
         const btnAuto = document.getElementById('btnModalAutoFetch');
         if (btnAuto) {
           btnAuto.addEventListener('click', function () {
-            tryAutoFetchDailyPack(curDate, true).then(function (res) {
+            tryAutoFetchDailyPack(curDate, true, true).then(function (res) {
               if (res.loaded) {
                 lastImportReportHtml = '<div class="validation-list" style="color:var(--sage);">已从本地 daily/' + escapeHtml(curDate) + '.json 载入新增 ' + res.result.added + ' 条（保留已有 ' + res.result.kept + ' 条）。</div>';
+              } else if (res.reason === 'conflicts') {
+                pendingImportConflict = {
+                  pack: res.pack,
+                  sourceLabel: 'daily/' + curDate + '.json',
+                  conflicts: res.analysis.conflicts,
+                  selections: buildSmartConflictSelections(res.analysis.conflicts)
+                };
+                lastImportReportHtml =
+                  '<div class="validation-list">' +
+                    '<div>已读取 daily/' + escapeHtml(curDate) + '.json（共 ' + res.pack.items.length + ' 条）：新增 ' + res.analysis.toAdd.length + ' 条，已存在 ' + res.analysis.skippedSame.length + ' 条，内容差异 ' + res.analysis.conflicts.length + ' 条。</div>' +
+                  '</div>';
               } else if (res.reason === 'already-loaded') {
                 lastImportReportHtml = '<div class="validation-list">本地 daily/' + escapeHtml(curDate) + '.json 已全部合并，无需重复导入。</div>';
               } else if (res.reason === 'invalid') {
@@ -4447,6 +4479,7 @@
             if (!pendingImportConflict) return;
             const cid = radio.getAttribute('data-conflict-id');
             pendingImportConflict.selections[cid] = radio.value;
+            renderDailyManageModal();
           });
         });
 
@@ -4568,13 +4601,11 @@
             : '';
 
           if (analysis.conflicts.length > 0) {
-            const defaultSelections = {};
-            analysis.conflicts.forEach(function (c) { defaultSelections[c.id] = 'local'; });
             pendingImportConflict = {
               pack: check.pack,
               sourceLabel: file.name,
               conflicts: analysis.conflicts,
-              selections: defaultSelections
+              selections: buildSmartConflictSelections(analysis.conflicts)
             };
             lastImportReportHtml =
               '<div class="validation-list">' +
