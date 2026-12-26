@@ -2317,7 +2317,9 @@
     #guideBook th:first-child {white-space:nowrap;color:var(--accent)}
     #workspaceArea {scroll-margin-top:125px}
     @media(max-width:600px){#guideBook header,#guideBook article{padding:14px}#guideBook nav{grid-template-columns:1fr 1fr}#guideBook button,#guideBook table{font-size:13px}}
-    #ft-hub-bar { height: 36px; background: #141312; border-bottom: 1px solid rgba(244, 238, 228, 0.08); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    #ft-hub-bar { position: sticky; top: 0; z-index: 50; height: 36px; background: #141312; border-bottom: 1px solid rgba(244, 238, 228, 0.08); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    .topbar { top: 36px !important; }
+    .flow-column { top: 108px !important; }
     html[data-theme="light"] #ft-hub-bar { background: #EFECE4; border-bottom-color: rgba(28, 25, 21, 0.09); }
     #ft-hub-bar .ft-hub-in { max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     #ft-hub-bar .ft-hub-in::-webkit-scrollbar { display: none; }
