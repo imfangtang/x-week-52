@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>X 一周创作实验 ｜ 2026.12.21 — 12.27</title>
+  <title>X · 创作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181B'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='36' font-weight='800' fill='%23FFFFFF'%3EX%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
       try {
@@ -2328,7 +2329,7 @@
   <!-- 顶部极简导航 -->
   <header class="topbar">
     <div class="topbar-left">
-      <div class="brand-title">X 一周创作实验</div>
+      <div class="brand-title">X · 创作台</div>
       <span class="brand-date">12.21 — 12.27</span>
       <span class="local-note">仅当前浏览器本地保存</span>
     </div>
@@ -6257,7 +6258,7 @@
       /* =========================================================
          独立发帖节奏器（自动联动「确认已发」+ 手动兜底 + 桌面弹窗/轻提示音/标签页倒计时）
          ========================================================= */
-      const BASE_PAGE_TITLE = 'X 一周创作实验 · 2026.12.21 — 12.27';
+      const BASE_PAGE_TITLE = 'X · 创作台';
       const PACER_INTERVALS = [
         { min: 0, label: '关闭' },
         { min: 5, label: '5分' },
@@ -6396,7 +6397,7 @@
             mode: 'counting',
             main: '距下一条建议时间还有 ' + mmss,
             sub: '上一条 ' + formatClock(p.lastPostedAt) + ' · 建议 ' + formatClock(p.nextDueAt) + ' 后发（不锁按钮，随时可发）' + etaPart,
-            title: '[' + mmss + '] X 一周创作实验'
+            title: '[' + mmss + '] X · 创作台'
           };
         }
 
@@ -6405,7 +6406,7 @@
           mode: 'ready',
           main: '已就绪 · 现在可以发下一条了',
           sub: '距上一条（' + formatClock(p.lastPostedAt) + '）已过 ' + elapsedMin + ' 分钟 · 发完自动开启下一轮',
-          title: '🔔 可发下一条 · X 一周创作实验'
+          title: '🔔 可发下一条 · X · 创作台'
         };
       }
 
